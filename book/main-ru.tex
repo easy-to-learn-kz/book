@@ -20,39 +20,28 @@
   \begin{center}
     \titlespacing{0}{10pt}{20pt}
     \chapter{\textbf{\LARGE #1}}
+    \if\relax\detokenize{#2}\relax\else
 
     \vspace{0.5em}
 
-    {\large #2}
+    {\large #2}\fi
   \end{center}}
-% Intro and interlude pages (translations/ru/*.md via md2tex.py): one level below a chapter
-% (TG 8713): left-aligned, \Large instead of \LARGE, a short V rule, author in italics. In the
-% contents they are regular weight (chapters are bold).
+% Intro and interlude pages (translations/ru/*.md via md2tex.py) are chapters of the book like
+% the others (TG 8877): the same centred \chap title and the same entry in the contents. They do
+% not step the chap counter, so problem numbering inside the math chapters stays as it was.
 \newcommand{\interlude}[2]{
   \clearpage
   \fancyhead[LO]{\EtoLheadtitle{#1}}
-  \phantomsection\addcontentsline{toc}{interlude}{#1}
-  \vspace*{10pt}
-  {\raggedright\Large\bfseries #1\par}
-  \vspace{4pt}
-  {\color{V}\rule{3em}{1.2pt}}\par
-  \vspace{4pt}
-  {\itshape #2\par}
-  \vspace{1.2em}}
-\def\toclevel@interlude{0}
-\newcommand*\l@interlude[2]{%
-  \ifnum\c@tocdepth>\m@ne
-    \addpenalty{-\@highpenalty}%
-    \vskip 0.6em \@plus\p@
-    \begingroup
-      \parindent\z@ \rightskip\@pnumwidth \parfillskip -\@pnumwidth
-      \leavevmode #1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss #2\kern-\p@\kern\p@}\par
-      \penalty\@highpenalty
-    \endgroup
-  \fi}
-% contents grouping: the heading "Главы" before the chapters, a short V rule before the closing pages
-\newcommand{\EtoLtocgroup}[1]{\addvspace{1.4em}\noindent{\color{V}\large\bfseries #1}\par\nopagebreak\vskip 0.2em}
-\newcommand{\EtoLtocrule}{\addvspace{1.4em}\noindent{\color{V}\rule{3em}{1.2pt}}\par\nopagebreak}
+  \phantomsection\addcontentsline{toc}{chapter}{#1}
+  \begin{center}
+    \titlespacing{0}{10pt}{20pt}
+    \chapter{\textbf{\LARGE #1}}
+    \if\relax\detokenize{#2}\relax\else
+
+    \vspace{0.5em}
+
+    {\large #2}\fi
+  \end{center}}
 \newcommand{\etolcheck}{{\color{V}\(\checkmark\)}~}
 \newcommand{\etolplaceholder}[1]{\par\begin{center}\fcolorbox{srcgray}{white}{\parbox{0.8\linewidth}{\centering\footnotesize\color{srcgray}\textit{[#1]}}}\end{center}\par}
 \newcommand{\etolhead}[1]{\sect{#1}}
@@ -143,9 +132,7 @@
 
 \mainmatter
 \input{book-interludes-start.tex}
-\addtocontents{toc}{\protect\EtoLtocgroup{Главы}}
 \input{book-chapters.tex}
-\addtocontents{toc}{\protect\EtoLtocrule}
 \input{book-interludes-end.tex}
 
 \clearpage

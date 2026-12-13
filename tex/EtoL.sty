@@ -134,10 +134,11 @@
   \begin{center}
     \titlespacing{0}{10pt}{20pt}
     \chapter{\textbf{\LARGE #1}}
+    \if\relax\detokenize{#2}\relax\else
 
     \vspace{0.5em}
 
-    {\large #2}
+    {\large #2}\fi
   \end{center}}
 \newcommand{\sect}[1]{
   \vspace{0.5em}
@@ -343,4 +344,4 @@
         \global\defh=\dimeval{\yfn-\yfs}}]
         Easy to Learn
       \end{tcolorbox}}
-  \endgroup}
+  \endgroup}
