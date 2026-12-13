@@ -1,0 +1,28 @@
+name: Переведу главу
+description: Возьми главу на перевод на казахский или английский
+title: "Перевод главы "
+body:
+  - type: markdown
+    attributes:
+      value: Статус переводов всех глав на странице https://easytolearn.kz/translate/. Напиши, какую главу берёшь, чтобы двое не переводили одно и то же.
+  - type: input
+    id: glava
+    attributes:
+      label: Глава
+      placeholder: Например, Подсчёт
+    validations:
+      required: true
+  - type: dropdown
+    id: yazyk
+    attributes:
+      label: Язык
+      options: ["Казахский", "Английский", "Другой (напиши ниже)"]
+    validations:
+      required: true
+  - type: textarea
+    id: kommentariy
+    attributes:
+      label: Комментарий
+      description: Когда планируешь закончить, есть ли опыт перевода математических текстов.
+    validations:
+      required: false

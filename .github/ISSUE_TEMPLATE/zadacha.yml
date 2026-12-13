@@ -1,0 +1,40 @@
+name: Добавь задачу
+description: Предложи задачу с решением для одной из глав
+title: "Задача: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: uslovie
+    attributes:
+      label: Условие
+      description: Формулы можно писать в LaTeX, например $a^2+b^2$.
+    validations:
+      required: true
+  - type: textarea
+    id: reshenie
+    attributes:
+      label: Решение
+    validations:
+      required: true
+  - type: input
+    id: istochnik
+    attributes:
+      label: Источник
+      placeholder: Например, ВсОШ 2019, 9 класс, задача 3, или "своя задача"
+    validations:
+      required: true
+  - type: input
+    id: glava
+    attributes:
+      label: Глава
+      placeholder: Например, Инварианты
+    validations:
+      required: true
+  - type: dropdown
+    id: uroven
+    attributes:
+      label: Уровень
+      description: Сложность от 1 (первые шаги) до 10 (международные олимпиады)
+      options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Не знаю"]
+    validations:
+      required: false

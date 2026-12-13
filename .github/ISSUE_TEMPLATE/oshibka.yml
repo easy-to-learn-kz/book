@@ -1,0 +1,35 @@
+name: Нашёл ошибку
+description: Опечатка, неверное решение или ответ, битая ссылка в книге
+title: "Ошибка: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Спасибо, что помогаешь сделать книгу точнее. Хватит нескольких строк.
+  - type: input
+    id: glava
+    attributes:
+      label: Глава
+      placeholder: Например, Принцип Дирихле
+    validations:
+      required: true
+  - type: input
+    id: mesto
+    attributes:
+      label: Страница или задача
+      placeholder: Например, задача 7 или стр. 112 в PDF
+    validations:
+      required: true
+  - type: textarea
+    id: chto
+    attributes:
+      label: Что не так
+      description: Можно вставить скриншот.
+    validations:
+      required: true
+  - type: textarea
+    id: kak
+    attributes:
+      label: Как должно быть
+    validations:
+      required: false
