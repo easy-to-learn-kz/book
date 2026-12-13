@@ -1,0 +1,642 @@
+\documentclass[10pt]{book}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+
+\begin{filecontents*}{Functional_Equations.bib}
+  @online{Functional_Equations-1,
+    author   = {Kırcak, Özgür},
+    title    = {Functional Equations},
+    date     = {2011-04-08},
+    url      = {https://ozgurmath.wordpress.com/wp-content/uploads/2011/12/functional-equations-book.pdf},
+    urldate  = {2025-12-15},
+    langid   = {english},
+    keywords = {Functional Equations}
+  }
+
+  @online{Functional_Equations-2,
+    organization = {МЦНМО},
+    url          = {https://problems.ru},
+    urldate      = {2025-12-15},
+    addendum     = {ID: 66354, 109577},
+    langid       = {russian},
+    keywords     = {Functional Equations}
+  }
+
+  @online{Functional_Equations-3,
+    author   = {Wu, Pang-Cheng},
+    title    = {Functional Equation -- Part 1},
+    date     = {2018-02-15},
+    url      = {https://services.artofproblemsolving.com/download.php?id=YXR0YWNobWVudHMvYi8xLzBhNjg2ZWNkOGE2ZmUzN2NkNGRmY2RhOGYyYmZhYTY0OTgxNWI0LnBkZg==&rn=cGFydDEucGRm},
+    urldate  = {2025-12-15},
+    langid   = {english},
+    keywords = {Functional Equations}
+  }
+
+  @online{Functional_Equations-4,
+    author   = {Chen, Evan},
+    title    = {Introduction to Functional Equations},
+    date     = {2016-10-18},
+    url      = {https://web.evanchen.cc/handouts/FuncEq-Intro/FuncEq-Intro.pdf},
+    urldate  = {2025-12-15},
+    langid   = {english},
+    keywords = {Functional Equations}
+  }
+
+  @online{Functional_Equations-5,
+    author   = {ВикипедиЯ},
+    title    = {Биекция},
+    url      = {https://ru.wikipedia.org/wiki/Биекция},
+    urldate  = {2025-12-15},
+    langid   = {russian},
+    keywords = {Functional Equations}
+  }
+\end{filecontents*}
+
+\addbibresource{Functional_Equations.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Функциональные уравнения}{Өтеу Қуаныш, Юркевич Мирон}
+
+\begin{quote}
+  Решение функциональных уравнений похоже на \\ вычисление \textbf{полицейских расследований}.
+\end{quote}
+
+\EtoLcover{Functional Equations-1-pixel.png}
+
+Отправляясь на место преступления, мы можем сразу проанализировать несколько \textit{улик} (значения для определённых переменных). Собрав первоначальные подсказки и увидев, как они сочетаются друг с другом, мы можем провести повторный поиск \textit{улик}, не обязательно сразу, но находя продвижение к \textbf{разгадке}.
+
+Мы довольны расширением области характеристики и информации, которой мы располагаем о преступнике. Теперь наступает момент, когда подсказки объединяются, чтобы привлечь наше внимание. Профиль преступника и сходство с известными преступлениями начинают проявляться, и наш круг подозреваемых сужается. На данном этапе мы сосредоточимся только на тех уликах, которые, кажется, ведут к формирующемуся \textbf{криминальному профилю}. Так продолжается вплоть до обнаружения преступника.
+
+\addcontentsline{toc}{section}{Введение в фуры}
+
+В мире функциональных уравнений я добавляю \textit{дополнительный шаг}, после которого мы официально покидаем мир \textbf{полицейских расследований}:
+\begin{quote}
+  Что привело меня к решению?
+\end{quote}
+Я упрощаю этот путь, ищу более короткие пути и по сути, оптимизируя его. Этот шаг приносит интеллектуальное удовлетворение, поскольку он производит решения, которые кажутся \textit{волшебными}, но это не очень удовлетворительно для такой книги, как эта. С точки зрения образования более целесообразно раскрывать весь процесс, включая бесполезные ветви рассуждений.
+
+\newpage
+
+\sect{Фуры, начало: теория (потно)}
+
+\begin{note}
+  Когда встречается функция с несколькими переменными, то часто встречаются фразы вроде:
+  \begin{quote}
+    Пусть \(P(x,y)\) определяется как выражение: \[f(x+y)=f(x)+f(y)\] для всех \(x,y\in\mathbb{R}\).
+  \end{quote}
+  Это потому, что мы не хотим каждый раз писать уравнение \[f(x+y)=f(x)+f(y)\] когда подставляем в него новые значения \(x\) и \(y\). Например, вместо того чтобы писать:
+  \begin{quote}
+    Подставив \(x=1\) и \(y=2\) в уравнение: \[f(x+y)=f(x)+f(y)\] мы получаем, что \(\ldots\)
+  \end{quote}
+  мы пишем:
+  \begin{quote}
+    Используя \(P(1,2)\), получаем \(\ldots\)
+  \end{quote}
+\end{note}
+
+Надеюсь, вы не пропустили главу про \hyperlink{Set}{множества}, поэтому сразу будем считать, что у нас есть \(2\) множества \(A\) и \(B\).
+
+\textbf{Функцией} \(f\) из \(A\) в \(B\) называют, такое отображение (построение соответствия), что каждому элементу из \(A\) соответствует ровно \(1\) элемент из \(B\).
+
+\(A\) в данном случае называют \hypertarget{Domain}{\textit{областью определения}} \(f\), а \(B\) \hypertarget{Range}{\textit{областью значений}}.
+
+\newpage
+
+\(f:A \to B\) называют \(\ldots\)
+
+\begin{itemize}
+  \item \textit{возрастающей} на интервале \(I \subseteq A\), если \[\forall\, a_{1},a_{2} \in I,\, a_{1}>a_{2}: f(a_{1}) \geqslant f(a_{2})\]
+  \item \textit{убывающей} на интервале \(I \subseteq A\), если \[\forall\, a_{1},a_{2} \in I,\, a_{1}>a_{2}: f(a_{1}) \leqslant f(a_{2})\]
+  \item \textit{монотонной}, если она постоянно \textit{возрастающая/убывающая}.
+  \item \textit{чётной}, если \[a \in A \Leftrightarrow -a \in A,\, f(a)=f(-a)\]
+  \item \textit{нечётной}, если \[a \in A \Leftrightarrow -a \in A,\, f(a)=-f(-a) \Rightarrow f(0)=0\]
+\end{itemize}
+
+Ниже приведены примеры таких функций.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      import graph;
+      import geometry;
+      size(4cm);
+      real f(real x){
+        return 2^x;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      clipdraw(graph(f,-5,A[0].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \caption*{Монотонно возрастающая}
+  \end{minipage}
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      import graph;
+      import geometry;
+      size(4cm);
+      real f(real x){
+        return 1-x;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      clipdraw(graph(f,A[0].x,5), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \caption*{Монотонно убывающая}
+  \end{minipage}
+
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      import graph;
+      import geometry;
+      size(4cm);
+      real f(real x){
+        return x^4-3x^2-1;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      clipdraw(graph(f,A[0].x,A[1].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \caption*{Чётная}
+  \end{minipage}
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      import graph;
+      import geometry;
+      size(4cm);
+      real f(real x){
+        return x^3-2x;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      clipdraw(graph(f,-5,A[0].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \caption*{Нечётная}
+  \end{minipage}
+\end{figure}
+
+\newpage
+
+\example
+
+\hspace{2mm} Пусть \hyperlink{Domain}{область определения} \(f\) такова, что если \(x\) принадлежит ей, то \(\frac{1}{x}\) тоже ей принадлежит, и \(f\) подчиняется следующему условию: \[f(x)+f\left(\frac{1}{x}\right)=x\] Найдите максимальную \hyperlink{Size}{мощность} \hyperlink{Domain}{области определения}.
+
+Заметим, что функция \(\frac{1}{x}\) обратна сама себе, т.е. \[\frac{1}{\frac{1}{x}}=x\] поэтому подставив в оригинальное выражение получаем: \[\frac{1}{x}=f\left(\frac{1}{x}\right)+f\left(\frac{1}{\frac{1}{x}}\right)=f(x)+f\left(\frac{1}{x}\right)=x \Leftrightarrow x=\pm1\]
+
+Поэтому \(x\) может принимать не больше двух различных значений, следовательно и \hyperlink{Size}{мощность} \hyperlink{Domain}{области определения} не больше \(2\). Очевидно, что это достижимо, при \[f(1)=\frac{1}{2},\, f(-1)=-\frac{1}{2}\]
+
+\newpage
+
+\example
+
+\hspace{2mm} Найдите все функции \(f:\mathbb{R}\to\mathbb{R}\), что \[f(xf(x)+f(y))=x^{2}+y\] выполнено для всех \(x,y\in\mathbb{R}\).
+
+Назовём это равенство \(P(x,y)\). Из \(P(0,x)\) следует \(\boxed{f(f(x))=x}\) (\textit{первая улика}).
+
+Подставив \(P(f(x),y)\), получаем \[x^{2}+y=f(f(x)x+f(y))=f(f(x)f(f(x))+f(y))=f(x)^{2}+y \Rightarrow f(x)=\pm x\]
+
+\textbf{Список подозреваемых:}
+
+\begin{enumerate}
+  \item \(f(x)=x\)
+  \item \(f(x)=-x\)
+  \item \(f(x)=x\) для некоторых \(x\) и \(f(x)=-x\) для других \(x\)
+\end{enumerate}
+
+Первые \(2\) подходят под все описания и являются ответами, рассмотрим третьего.
+
+Проведём \textit{суд}, адвокатами будут такие \(0 \neq a \neq b \neq 0\), что \[f(a)=a,\, f(b)=-b\] тогда подстановка \(P(a,b)\) даёт: \[\pm a^{2} \mp b=f(a^{2}-b)=f(af(a)+f(b))=a^{2}+b\]
+
+В обоих случаях выходит, что кто-то из \(a\) или \(b\) равен \(0\), что невозможно по изначальному предположению, следовательно вердикт \textbf{не виновен}.
+
+\textbf{Проверка:} \begin{align*}
+  f(x)=x:\, & x^{2}+y=f(xf(x)+f(y))=f(x \cdot x+y)=x^{2}+y \\
+  f(x)=-x:\, & x^{2}+y=f(xf(x)+f(y))=f(x \cdot -x-y)=x^{2}+y
+\end{align*}
+
+\problems
+
+\begin{problem}
+  Определите, являются ли следующие функции возрастающими или убывающими в своих областях определения:
+
+  \begin{itemize}
+    \item [\((a)\)] \(f(x)=2x-3\)
+    \addtocounter{square}{1} \item [\((b)\)] \(f(x)=5-3x\)
+    \addtocounter{square}{1} \item [\((c)\)] \(f(x)=2^{x}+x\)
+  \end{itemize}
+\end{problem}
+
+\begin{problem}
+  Определите, являются ли следующие функции чётными или нечётными в своих областях определения:
+
+  \begin{itemize}
+    \item [\((a)\)] \(f(x)=2x^{3}+x\)
+    \addtocounter{square}{1} \item [\((b)\)] \(f(x)=2x^{4}+3x^{2}+7\)
+    \addtocounter{square}{1} \item [\((c)\)] \(f(x)=\frac{2|x|+1}{x^{4}-1}\)
+  \end{itemize}
+\end{problem}
+
+\begin{problem}
+  Найдите все функции \(f:\mathbb{R}\to\mathbb{R}\), что \[f(2x+1) = 3x+2\]
+\end{problem}
+
+\begin{problem}
+  Найдите все функции \(f:\mathbb{R}^{*}\to\mathbb{R}\), что \[f(x)+3f\left(\frac{1}{x}\right)=3x+2\]
+\end{problem}
+
+\begin{problem}[problems.ru 35379]
+  Найдите все функции \(f:\mathbb{R}\to\mathbb{R}\), что \[2f(x) + f(1-x)= x^2\]
+\end{problem}
+
+\begin{problem}[ВсОШ МЭ 2020-21/10/1]
+  Функция \(f:\mathbb{R}\to\mathbb{R}\) такова, что для всех \(x,y\in\mathbb{R}\) выполнено: \[f(x^{2}+y)=f(x)+f(y^{2})\] Найдите \(f(-1)\).
+\end{problem}
+
+\begin{problem}
+  Найдите все функции \(f:\mathbb{R}\to\mathbb{R}\), что для всех \(x\neq1\) выполняется: \[(x-1)f\left(\frac{x+1}{x-1}\right)-f(x)=x\]
+\end{problem}
+
+\begin{problem}[Киргизия 2012/4]
+  Найдите все функции \(f:\mathbb{R}\to\mathbb{R}\), что \[f(f(x)^{2}+f(y))=xf(x)+y\] выполнено для всех \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  У всех них одна и та же идея доказательства, подставить числа \(x_{1}>x_{2}\) и посмотреть увеличиться значение функции или нет:
+
+  \begin{center}
+    \begin{tabular}{crcl}
+      & \multicolumn{1}{c}{\(f(x_{1})\)} & & \multicolumn{1}{c}{\(f(x_{2})\)} \\
+      \((a)\) & \(2x_{1}-3\) & \(>\) & \(2x_{2}-3\) \\
+      \((b)\) & \(5-3x_{1}\) & \(<\) & \(5-3x_{2}\) \\
+      \((c)\) & \(2^{x_{1}}+x_{1}\) & \(>\) & \(2^{x_{2}}+x_{2}\) \\
+    \end{tabular}
+  \end{center}
+
+  \textbf{Ответы:} \((a)\) -- возрастающая, \((b)\) -- убывающая, \((c)\) -- возрастающая.
+\end{solution}
+
+\begin{solution}
+  Идея тут, подставить числа \(x\) и \(-x\), а потом посмотреть на знак функции:
+
+  \begin{center}
+    \begin{tabular}{crcl}
+      & \multicolumn{1}{c}{\(f(x)\)} & & \multicolumn{1}{c}{\(f(-x)\)} \\
+      \((a)\) & \(2x^{3}+x\) & \(\neq\) & \(2(-x)^{3}+(-x) = -2x^{3}-x\) \\
+      \((b)\) & \(2x^{4}+3x^{2}+7\) & \(=\) & \(2(-x)^{4}+3(-x)^{2}+7\) \\
+      \((c)\) & \(\frac{2|x|+1}{x^{4}-1}\) & \(=\) & \(\frac{2|-x|+1}{(-x)^{4}-1}\) \\
+    \end{tabular}
+  \end{center}
+
+  \textbf{Ответы:} \((a)\) -- нечётная, \((b)\) -- чётная, \((c)\) -- чётная.
+\end{solution}
+
+\begin{solution}
+  Подставив \(\frac{x-1}{2}\) получим: \[f(x)=f\left(2\cdot\frac{x-1}{2}+1\right)=3\cdot\frac{x-1}{2}+2=\frac{3x+1}{2}\]
+\end{solution}
+
+\begin{solution}
+  Подставив \(\frac{1}{x}\), получим систему: \[\left\{\begin{aligned}
+    & f(x)+3f\left(\frac{1}{x}\right)=3x+2 \\
+    & f\left(\frac{1}{x}\right)+3f(x)=f\left(\frac{1}{x}\right)+3f\left(\frac{1}{\frac{1}{x}}\right)=\frac{3}{x}+2 \\
+  \end{aligned}\right. \Rightarrow f(x)=\frac{-3x^{2}+4x+9}{8x}\]
+  \textbf{Проверка:} \begin{multline*}3x+2=f(x)+3f\left(\frac{1}{x}\right)= \\
+  =\frac{-3x^{2}+4x+9}{8x}+3\cdot\frac{-3\cdot\left(\frac{1}{x}\right)^{2}+4\cdot\frac{1}{x}+9}{8\cdot\frac{1}{x}}=\frac{24x^{2}+16x}{8x}\end{multline*}
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  Подставив \(1-x\), получим систему: \begin{gather*}\left\{\begin{aligned}
+    & 2f(x)+f(1-x)=x^{2} \\
+    & 2f(1-x)+f(1-(1-x))=2f(1-x)+f(x)=(1-x)^{2} \\
+  \end{aligned}\right. \Rightarrow \\
+  \Rightarrow f(x)=\frac{x^{2}+2x-1}{3}\end{gather*}
+  \textbf{Проверка:} \[x^{2}=2f(x)+f(1-x)=2\cdot\frac{x^{2}+2x-1}{3}+\frac{(1-x)^{2}+2(1-x)-1}{3}=\frac{3x^{2}}{3}\]
+\end{solution}
+
+\begin{solution}
+  Назовём равенство \(P(x,y)\). Сделаем пару удобных подстановок:
+  \begin{align*}
+    P(0,0):\, & f(0^{2}+0)=f(0)+f(0^{2})=f(0)+f(0)=2f(0) \Leftrightarrow f(0)=0\\
+    P(0,-1):\, & f(-1)=f(0^{2}-1)=f(0)+f((-1)^{2})=f(0)+f(1)=f(1) \\
+    P(-1,-1):\, & 0=f(0)=f((-1)^{2}-1)=f(-1)+f((-1)^{2})= \\
+     & =f(-1)+f(1)=2f(-1)
+  \end{align*}
+  Из последнего следует, что \(\boxed{f(-1)=0}\).
+\end{solution}
+
+\begin{solution}
+  Подставив \(\frac{x+1}{x-1}\), получим систему: \[\left\{\begin{aligned}
+    & (x-1)f\left(\frac{x+1}{x-1}\right)-f(x)=x \\
+    & \frac{2}{x-1} \cdot f(x)-f\left(\frac{x+1}{x-1}\right)= \\
+    & \quad =\left(\frac{x+1}{x-1}-1\right)f\left(\frac{\frac{x+1}{x-1}+1}{\frac{x+1}{x-1}-1}\right)-f\left(\frac{x+1}{x-1}\right)=\frac{x+1}{x-1} \\
+  \end{aligned}\right. \Rightarrow\]
+  \[\Rightarrow f(x)=2x+1 \text{ при } x\neq1\]
+  Значение \(f(1)\) в условие не входит (\(\frac{x+1}{x-1}\neq1\)), поэтому \(f(1)\) -- любое число.
+  \textbf{Проверка:} \begin{multline*}x=(x-1)f\left(\frac{x+1}{x-1}\right)-f(x)= \\
+  =(x-1)\left(2\cdot\frac{x+1}{x-1}+1\right)-(2x+1)=2x+2+x-1-2x-1\end{multline*}
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  Назовём равенство \(P(x,y)\). Докажем, что \(f(a)=f(b) \Leftrightarrow a=b\), допустим нет и нашлись такие различные \(a\) и \(b\), что \(f(a)=f(b)\), тогда \[xf(x)+b=f(f(x)^{2}+f(b))=f(f(x)^{2}+f(a))=xf(x)+a \Rightarrow a=b \Contradiction\]
+  \begin{align*}
+    P(0,0):\, & f(\underbrace{f(0)^{2}+f(0)}_{c})=0 \cdot f(0)+0=0 \Leftrightarrow \boxed{f(c)=0} \\
+    P(c,x):\, & f(f(x))=f(f(c)^{2}+f(x))=c \cdot f(c)+x=x \Leftrightarrow \boxed{f(f(x))=x}
+  \end{align*}
+  \[\underbrace{f(f(f(x))^{2}+f(y))=f(x) \cdot f(f(x))+y}_{P(f(x),y)}=\underbrace{xf(x)+y=f(f(x)^{2}+f(y))}_{P(x,y)}\]
+  \begin{multline*}f(x^{2}+f(y))=f(f(f(x))^{2}+f(y))=f(f(x)^{2}+f(y)) \Leftrightarrow \\
+  \Leftrightarrow x^{2}+f(y)=f(x)^{2}+f(y) \Leftrightarrow\end{multline*}
+  \[\Leftrightarrow f(x)=\pm x\]
+  Допустим существуют такие \(0 \neq a \neq b \neq 0\), что \[f(a)=a,\, f(b)=-b\] тогда подстановка \(P(a,b)\) даёт: \[\pm a^{2} \mp b=f(a^{2}-b)=f(f(a)^{2}+f(b))=af(a)+b=a^{2}+b\]
+  В обоих случаях выходит, что кто-то из \(a\) или \(b\) равен \(0\), что невозможно по изначальному предположению.
+  
+  \textbf{Проверка:} \begingroup\thickmuskip=4mu % a narrower space around = keeps the longer line inside the text block
+  \begin{align*}
+    f(x)=x:\, & xf(x)+y=f(f(x)^{2}+f(y))=f(x^{2}+y)=x^{2}+y=xf(x)+y \\
+    f(x)=-x:\, & xf(x)+y=f(f(x)^{2}+f(y))=f(x^{2}-y)=-x^{2}+y=xf(x)+y
+  \end{align*}\endgroup
+\end{solution}
+
+\newpage
+
+\addcontentsline{toc}{section}{Инъективность, сюръективность и биективность}
+\sect{Инъективность, сюръективность и биективность}
+
+\textit{Функциональные уравнения}, на самом деле, не имеют других методов решения, кроме как \textbf{метод подстановок}. С ним и со свойствами функций мы познакомились ранее. Всё, о чём мы будем рассуждать в этой главе, -- это модификации и упрощения этого метода, а также полезные приёмы и трюки, которые можно и нужно использовать при решении данного типа задач.
+
+\newpage
+
+\textbf{Пока, парочка новых определений:} Функция \(f:A \to B\) называется \(\ldots\)
+
+\begin{itemize}
+  \item  \hypertarget{Injective}{\textit{инъективной}}, если \[f(a)=f(b) \Leftrightarrow a=b\]
+  Например, \(f(x)=x\) -- \textit{инъективна}, а \(f(x)=x^{2}\) -- нет, так как является чётной
+  \item \hypertarget{Surjective}{\textit{сюръективной}}, если \[\forall\, b \in B,\, \exists\, a \in A: f(a)=b\]  
+  Например, \(f(x)=x\) -- \hypertarget{Bijective}{\textit{сюръективна}} на множестве \(\mathbb{R}\), а \(f(x)=x^{2}\) -- нет, так как она не принимает никакие отрицательные значения. Зато, стоит упомянуть, что она \textit{сюръективна} на множестве \(\mathbb{R}_{\geqslant0}\), так как принимает все неотрицательные значения.
+  \item и наконец, \textit{биективной}, если она \hyperlink{Surjective}{\textit{сюръективна}} и \hyperlink{Injective}{\textit{инъективна}}.
+  
+  Примерами на множестве действительных чисел служат функции: \\ \(f(x)=x^{2023},\, f(x)=x\) несложно проверить, что они принимают все действительные значения, но не принимают никакое значение дважды.
+  
+  Функция \(f(x)=2^{x}\) является \textit{биективной} на \(\mathbb{R}\to\mathbb{R}^{+}\), потому что принимает все положительные значения и не принимает никакого значения дважды в разных точках. Но эта функция не является \textit{биективной} на всём множестве действительных чисел, потому что не принимает неположительные значения; на этом множестве она просто \textit{инъективна}.
+\end{itemize}
+
+Поэтому тут всё зависит от \hyperlink{Domain}{области определения} и \hyperlink{Range}{значений}, которые мы задаём, но идея, надеюсь, понятна. Всё-таки все эти технические детали не нужны для успешного решения задач.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{asy}
+      import graph;
+      size(3.9cm);
+      real f(real x){
+        return x;}
+
+      draw(graph(f,-5,5), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \end{adjustbox}
+    \caption*{\(f(x)=x\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{asy}
+      import graph;
+      
+      size(3.9cm);
+      real f(real x){
+        return x^2;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      draw(graph(f,A[0].x,A[1].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \end{adjustbox}
+    \caption*{\(f(x)=x^{2}\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{asy}
+      import graph;
+      
+      size(3.9cm);
+      real f(real x){
+        return 2^x;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      draw(graph(f,-5,A[0].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \end{adjustbox}
+    \caption*{\(f(x)=2^{x}\)}
+  \end{minipage}
+\end{figure}
+
+\newpage
+
+Для тренировки визуального восприятия и понимания ответим на следующее:
+
+\textbf{Какими являются отображения \(X \to Y,\, Y \to Z,\, X \to Z\) приведённые на рисунке ниже?}
+
+\begin{center}
+  \begin{asy}
+    size(8cm);
+    pair[][] V={{(0,4), (0,0), (0,-4)}, {(10,6), (10,2), (10,-2), (10,-6)}, {(20,4), (20,0), (20,-4)}};
+    path p=ellipse((0,0),4,sqrt(65));
+
+    draw(p);
+    draw(shift(10,0)*p);
+    draw(shift(20,0)*p);
+    for(int i=0; i<3; ++i){
+      draw(V[0][i]+(0.75,0)--V[1][i]-(0.75,0), arrow=ArcArrow(SimpleHead));
+      draw(V[1][i]+(0.75,0)--V[2][i]-(0.75,0), arrow=ArcArrow(SimpleHead));}
+    draw(V[1][3]+(0.75,0)--V[2][2]-(0.75,0), arrow=ArcArrow(SimpleHead));
+
+    label("\(X\)", (0,sqrt(65)+1));
+    label("\(1\)", V[0][0]);
+    label("\(2\)", V[0][1]);
+    label("\(3\)", V[0][2]);
+    label("\(Y\)", (10,sqrt(65)+1));
+    label("\(A\)", V[1][0]);
+    label("\(B\)", V[1][1]);
+    label("\(C\)", V[1][2]);
+    label("\(D\)", V[1][3]);
+    label("\(Z\)", (20,sqrt(65)+1));
+    label("\(P\)", V[2][0]);
+    label("\(Q\)", V[2][1]);
+    label("\(R\)", V[2][2]);
+  \end{asy}
+\end{center}
+
+\textbf{Ответы:} \hyperlink{Injective}{инъективное}, \hyperlink{Surjective}{сюръективное}, \hyperlink{Bijective}{биективное} (обязательно подумайте, \\ почему это так!).
+
+\medskip
+
+\example
+
+\hspace{2mm} Как пример, попробуем разобрать полезный факт, что из того, что функция удовлетворяет: \[\forall\, x \in A: f(f(x))=x\] следует, что она является \hyperlink{Bijective}{биективной} на множестве \(A\).
+
+\hyperlink{Surjective}{Сюръективность} выходит очевидно. И вправду, для любого числа \(x \in A\), функция принимает такое значение в точке \(f(x)\).
+
+Для доказательства \hyperlink{Injective}{инъективности} воспользуемся стандартным для подобного рода задач методом -- \textbf{от противного}. Предположим, что функция не \hyperlink{Injective}{инъективна}, тогда \[\exists\, a \neq b \in A: f(a)=f(b) \Rightarrow a=f(f(a))=f(f(b))=b \Contradiction\]
+Значит это условие означает \hyperlink{Bijective}{биективность} функции на области определения. Это условие по другому называют просто \hypertarget{Involution}{\textit{«инволюция»}} (т.е. преобразование обратное самому себе).
+
+Теперь приступим к применению полученных знаний
+
+\problems
+
+\begin{problem}[Pang-Cheng Wu, Functional Equation, пример 9]
+  Найдите все функции \(f:\mathbb{Z}\to\mathbb{Z}\), что \[f(x+f(y))=f(x)+y\] выполнено для всех \(x,y\in\mathbb{Z}\).
+\end{problem}
+
+\begin{problem}[Pang-Cheng Wu, Functional Equation, пример 10]
+  Найдите все функции \(f,g:\mathbb{R}\to\mathbb{R}\), что \(g\) инъективна и \[f(g(x)+y)=g(x+f(y))\] выполнено для всех \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\hypertarget{Functional Equations-3}{}\begin{problem}[IMO SL 2002 A1]
+  Найдите все функции \(f:\mathbb{R}\to\mathbb{R}\), что \[f(f(x)+y)=2x+f(f(y)-x)\] выполнено для всех \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\begin{problem}[Швейцария 2015]
+  Найдите все функции \(f:\mathbb{R}\to\mathbb{R}\), что \[(y+1)f(x)+f(xf(y)+f(x+y))=y\] выполнено для всех \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\begin{quote}
+  Закончим наш разговор невероятно красивой и сложной задачей, предложенной школьникам на МЖО в 2011 году (умолчим, что задача эквивалентна задаче с Балканской Математической Олимпиадой 2007 :p -- её красоты это не отменяет), в которой идеи сюръективности используются очень необычным образом.
+\end{quote}
+
+\begin{problem}[IZhO 2011/2]
+  Найдите все функции \(f:\mathbb{R}\to\mathbb{R}\), что \[f(x+f(y))=f(x-f(y))+4xf(y)\] выполнено для всех \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  Если \(f(a)=f(b)\) для каких то \(a,b\in\mathbb{Z}\), то подставим последовательно \(y=a\) и \(y=b\) в уравнение: \[f(x)+a=f(x+f(a))=f(x+f(b))=f(x)+b \Rightarrow a=b\]
+  Значит \(f\) -- \hyperlink{Injective}{инъективна}. Чтобы эффективно использовать инъективность, нам нужно получить уравнение вида: \[f(\text{что-то }2)=f(\text{что-то }1)\]
+  В самом деле, давайте подставим \(y=0\) в изначальное уравнение \[f(x+f(0))=f(x)\]
+  Из \hyperlink{Injective}{инъективности} выходит, что аргументы равны, откуда \(f(0)=0\). Тогда, если подставить в изначальное \(x=0\), выйдет, что \(f(f(y))=y\) -- \hyperlink{Involution}{инволюция}. Попробуем использовать \hyperlink{Involution}{инволюцию} в изначальном уравнении: для этого подставим \(f(y)\) вместо \(y\). Выйдет: \[f(x+y)=f(x)+f(y)\]
+  В частности, \(f(x+1)=f(x)+f(1)\), откуда \[f(x)=xf(1)\]
+  Теперь осталось самое простое. Мы знаем, что \(f(x)=cx\) для всех \(x\in\mathbb{Z}\) и какого-то фиксированного \(c\in\mathbb{Z}\), поэтому подставим это в изначальное уравнение, чтобы понять какие \(c\) нам подходят: \[cx+c^{2}y=y+cx \Rightarrow c=\pm1\]
+  \textbf{Проверка:} \begin{align*}
+    f(x)=x:\, & f(x+f(y))=f(x+y)=x+y=f(x)+y \\
+    f(x)=-x:\, & f(x+f(y))=f(x-y)=-x+y=f(x)+y \\
+  \end{align*}
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  Так как нам уже дано условие, что \(g\) -- \hyperlink{Injective}{инъективна}, то будем пользоваться им по уже устоявшейся стратегии: Попытаемся получить уравнение вида: \[g(\text{что-то }2)=g(\text{что-то }1)\]
+  Для этого будем пытаться фиксировать левую часть изначального уравнения подстановкой \(P(x,-g(x))\). При такой подстановке левая часть всегда будет равна \(f(0)\), а правая часть будет \(g(\text{что то зависящее от }x)\), что является тем, что нам нужно. Более строго это выглядит так: \begin{multline*}P(x,-g(x)): f(0)=f(g(x)-g(x))=g(x+f(-g(x))) \Rightarrow \\
+  \Rightarrow x+f(-g(x))=y+f(-g(y))\end{multline*}
+  Назовём это \(Q(x,y)\), теперь мы можем сказать, что \(f\) -- \hyperlink{Surjective}{сюръективна}, так как \[Q(y+f(-g(y))-z,y): f(-g(y+f(-g(y))-z))=z\]
+  Теперь, если \(f\) принимает значение \(c\) в точке \(a\), то есть \(f(a)=c\), то \[P(x,a-g(x)): c=f(a)=f(g(x)+(a-g(x)))=g(x+f(a-g(x)))\]
+  Значит \(g\) также принимает все действительные значения, то есть \hyperlink{Surjective}{сюръективна}. Следующие два шага характеризуют две важные идеи, которые мы используем, когда имеем дело с \hyperlink{Surjective}{сюръективностью}. Сначала найдём такое \(t\), что \(f(t)=0\) (оно существует), теперь \[P(x, t): f(g(x)+t)=g(x+f(t))=g(x)\]
+  Но, на самом деле, \(g(x)\) может быть любым числом, откуда выходит, что наше уравнение на самом деле выглядит, как \[f(x+t)=x \Leftrightarrow f(x)=x-t\]
+  Теперь определимся с \(g\). Для этого подставим вид \(f\), который мы уже определили: \[g(x)+y-t=f(g(x)+y)=g(x+f(y))=g(x+y-t)\]
+  Но отсюда несложно понять, что \(g(x)=x+c\).
+
+  \textbf{Проверка:} \[x+y+c-t=g(x)+y-t=f(g(x)+y)=g(x+f(y))=x+f(y)+c=x+y+c-t\]
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  Эта задача хорошо иллюстрирует идею доказательства и использования \hyperlink{Surjective}{сюръективности}, потому что других подходов я здесь не вижу, а если понять, что требуется, то задача решается быстро. Раз уж мы заговорили об этом, то докажем \hyperlink{Surjective}{сюръективность}. Что подталкивает на это, так это наличие \(2x\) в какой-то части уравнения, так как такая вещь сама по себе \hyperlink{Surjective}{сюръективна}.
+  
+  То есть нам достаточно свести уравнение к виду: \[f(\text{что-то зависящее от }x)=2x+\text{что-то не зависящее от }x\]
+  То мы получим \hyperlink{Surjective}{сюръективность}, так как сможем варьировать \(x\) и получать все действительные значения. Остаётся дело техники: \[P(x, y-f(x)): f(f(x)+(y-f(x)))=2x+f(f(y-f(x))-x)\Leftrightarrow\]
+  \[\Leftrightarrow 2x-f(y)=-f(f(y-f(x))-x)\]
+  Теперь воспользуемся уже использованной техникой и найдём \(t\), что \(f(t) = 0\), тогда \[P(t,y): f(y)=f(f(t)+y)=2t+f(f(y)-t) \Leftrightarrow x=2t+f(x-t) \Leftrightarrow f(x)=x-t\]
+  \emergencystretch=2em Для полноты картины, напишу другой возможный вариант того, как продолжить после \hyperlink{Surjective}{сюръективности}, доказывая инъективность. Стандартно, предположим, что существуют такие \(a \neq b\), что \(f(a)=f(b)\), тогда подставим сначала \(x=a\), потом \(x=b\), в надежде, что мы можем сделать \(2a=2b\), чтобы получить \hyperlink{Injective}{инъективность}: \[2a+f(f(y)-a)=f(f(a)+y)=f(f(b)+y)=2b+f(f(y)-b)\]
+  Значит нам достаточно выбрать \(y\), чтобы \[f(f(y)-a)=f(f(y)-b)\]
+  Например, можно сделать \(f(y)=a+b\), что подходит, а значит мы доказали \hyperlink{Injective}{инъективность}! Теперь, \[P(0,y): f(f(0)+y)=f(f(y)) \Leftrightarrow f(y)=y+f(0)\]
+  \textbf{Проверка:} \begin{multline*}x+y-2t=f(x-t+y)=f(f(x)+y)= \\
+  =2x+f(f(y)-x)=2x+f(y-t-x)=x+y-2t\end{multline*}
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  Для начала, перепишем условие: \[f(xf(y)+f(x+y))=(1-f(x))y-f(x)\]
+  Заметим, что это линейная функция от \(y\), значит, если \(f(x)\neq1\) для какого-то действительного \(x\), то эта функция принимает все действительные значения, а значит и \(f\) \hyperlink{Surjective}{сюръективна}. Проконтролируем, что это и вправду так, иначе функция будет константой и равна \(1\), но это неверно, иначе \(1=-1\). Предположим, что существуют действительные \(a \neq b\), что \(f(a)=f(b)\), тогда \begin{align*}
+    P(0,a):\, & f(f(a))=f(0 \cdot f(a)+f(0+a))=(1-f(0))a-f(0) \\
+    P(0,b):\, & f(f(b))=f(0 \cdot f(b)+f(0+b))=(1-f(0))b-f(0)
+  \end{align*}
+  \begin{multline*}(1-f(0))a-f(0)=f(f(a))=f(f(b))=(1-f(0))b-f(0)\Leftrightarrow \\ \Leftrightarrow(a-b)(f(0)-1)=0\end{multline*}
+  Теперь достаточно проверить, что \(f(0)\neq1\), но если это не так, то подставим: \[P(0,x): f(f(x))=-1 \Leftrightarrow f(x)=-1 \Leftrightarrow 1=f(0)=-1 \Contradiction\]
+  Значит \(f\) -- \hyperlink{Bijective}{биективна}. Найдём \(t\), что \(f(t)=0\), тогда
+  \[P(t,0): f(tf(0))=f(tf(0)+f(t+0))=(1-f(t))\cdot0-f(t)=0=f(t) \Leftrightarrow\]
+  \[\Leftrightarrow t=tf(0) \Leftrightarrow t=0\]
+  \begin{align*}
+    P(0,x):\, & f(f(x))=x \\
+    P(x,0):\, & f(f(x))=-f(x) \Leftrightarrow f(x)=-x
+  \end{align*}
+  \textbf{Проверка:} \begin{multline*}y=(y+1)f(x)+f(xf(y)+f(x+y))= \\
+  =-xy-x+f(-xy-x-y)=-xy-x+xy+x+y\end{multline*}
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  С чего опытный школьник начинает решение, так это с того, что он видит сюръективную функцию в одной из частей уравнения -- в нашем случае \(4xf(y)\). Понятно, что, чтобы это было так, мы должны проконтролировать, чтобы существовало ненулевое значение функции, но если это не так, то функция тождественно равна нулю, что является решением!
+  
+  \begin{note}
+    Такие вещи в решениях лучше не забывать, потому что они приводят к дополнительным ответам, которые многие забывают.
+  \end{note}
+  
+  Теперь предположим, что существует ненулевое значение функции, тогда утверждение про \hyperlink{Surjective}{сюръективность} \(4xf(y)\) -- верно. В отличии от \hyperlink{Functional Equations-3}{\textcolor{black}{№3.}}, \(4xf(y)\) зависит также от \(y\), поэтому изолировать её не получится, а значит и вывести \hyperlink{Surjective}{сюръективность} будет проблематично, но хотя бы мы понимаем, что \(f(a)-f(b)\) принимает все действительные значения для каких-то действительных \(a,b\), потому что \[f(x+f(y))-f(x-f(y))=4xf(y)\] а последнее принимает все значения, если варьировать \(x\).
+  
+  Теперь попробуем поделать более стандартные подстановки в надежде, что наше знание нам пригодится. Попробуем подступиться к \(f(x)\): \[P(x+f(y),y): f(x+2f(y))=f(x)+4xf(y)+4f(y)^{2}\]
+  Назовём это \(Q(x,y)\). Если бы \(f\) была \hyperlink{Surjective}{сюръективна}, то подставив в получившееся уравнение \(x=0\) и заменив \(f(y)\) на любой \(y\), мы могли бы получить вид функции, но, увы, мы этого не знаем. К счастью, у нас есть сюръективная функция \(f(y)-f(z)\), соответственно, почему бы не попытаться получить \(f(x+2f(y)-2f(z))\) в правой части \(Q\). Вот так я додумался до следующих подстановок: \begin{align*}
+    Q(x-2f(z),y):\, & f(x-2f(z)+2f(y))= \\
+     & =f(x-2f(z))+4xf(y)-8f(y)f(z)+4f(y)^{2} \\
+    Q(x-2f(z),z):\, & f(x-2f(z)+2f(z))= \\
+     & =f(x-2f(z))+4xf(z)-8f(z)^{2}+4f(z)^{2}
+  \end{align*}
+  \enlargethispage{\baselineskip}Подставив второе в первое получим: \begingroup\medmuskip=1.5mu % a narrower binary-operator space keeps the first line inside the text block
+  \begin{align*}
+    f(x+2(f(y)-f(z))) &=f(x)-4xf(z)+4f(z)^{2}+4xf(y)-8f(y)f(z)+4f(y)^{2}\\
+    &=f(x)+2x\cdot2(f(y)-f(z))+(2(f(y)-f(z)))^{2} \Rightarrow \\
+    \Rightarrow f(x+y) &=f(x)+2xy+y^{2} \Rightarrow f(y)=f(0)+y^{2}
+  \end{align*}\endgroup
+  Можно проверить, что эта функция подходит для любого \(f(0)\)! EZ
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+{\emergencystretch=3em\printbibliography[heading=subbibintoc,keyword={Functional Equations},title={Источники}]}
+
+\end{document}

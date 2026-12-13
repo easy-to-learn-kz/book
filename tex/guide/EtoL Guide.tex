@@ -1,0 +1,289 @@
+\documentclass[10pt]{book}
+\usepackage[T2A]{fontenc}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+\usepackage{listings}
+
+\begin{document}
+
+\chap{EtoL package Guide}{Lim Erik}
+
+\begin{quote}[Какой-то умный чел]
+  Гайд по TeX-анью статей
+\end{quote}
+
+\sect{Установка \LaTeX и Asymptote для VSCode}
+
+\begin{enumerate}
+  \item Устанавливаем \href{https://miktex.org/download}{MiKTeX}, когда спросят Install Missing packages on flight выбираем Yes
+  \item Устанавливаем \href{https://strawberryperl.com/}{Strawberry Perl}
+  \item Устанавливаем \href{https://sourceforge.net/projects/asymptote/}{Asymptote}
+  \item Устанавливаем \href{https://www.ghostscript.com/releases/gsdnld.html}{GhostScript}
+  \item Дальше, чтобы Asymptote работал идём в директорию \\ \verb|C:\Users\[USER_NAME]\| создаём папку \texttt{.asy} и в ней создаём текстовый файл \texttt{config.asy} с расположением GhostScript и Asymptote, пример ниже:
+  \begin{lstlisting}
+    import settings;
+    gs="C:\Program Files\gs\gs10.04.0\bin\gswin64.exe";
+    dir="C:\Program Files\Asymptote";
+  \end{lstlisting}
+  \item Устанавливаем \href{https://code.visualstudio.com/Download}{VSCode}, через Microsoft Store или с официального сайта
+  \item Потом заходим в Extensions и устанавливаем LaTeX Workshop, и остальное по мелочи, что вам захочется, у меня стоит ещё Asymptote и Russian Code Spell Checker
+  \begin{center}
+    \includegraphics[width=0.65\textwidth]{EtoL Guide-1.jpg}
+  \end{center}
+\end{enumerate}
+
+\newpage
+
+\sect{Установка пакета}
+
+\begin{enumerate}
+  \item Открываем \verb|C:\Users\[USER_NAME]\AppData\Local\Programs\MiKTeX\| \\ \verb|tex\latex\|, создаём папку \texttt{EtoL} и скачиваем туда наш пакет
+  \item Заходим в MikTeX нажимаем Tasks и Refresh file name database
+  \begin{center}
+    \includegraphics[width=0.75\textwidth]{EtoL Guide-2.jpg}
+  \end{center}
+\end{enumerate}
+
+\newpage
+
+\sect{Набор функций}
+
+\begin{enumerate}
+  \item \verb|\chap{Chapter Name}{Author Name}|
+  \item \begin{lstlisting}
+    \begin{quote}[Author Name]
+      Quote
+    \end{quote}
+  \end{lstlisting}
+  если автора нет, то оставляйте скобки пустыми
+  \item \verb|\sect{Section Name}|
+  \item \verb|\example|
+  
+  он сам считает, какой это по счёту пример, счётчик сбрасывается в начале главы. Если хотите сделать, что-то по типу \texttt{Пример 0} перед примером поставьте \verb|\setcounter{example}{-1}|
+  \item \verb|\problems|
+  
+  создаёт овал внутри, которого написано \texttt{Задачи}
+  \item \verb|\hints|
+  
+  создаёт овал внутри, которого написано \texttt{Подсказки}
+  \item \verb|\solutions|
+  
+  создаёт овал внутри, которого написано \texttt{Решения}
+  \item \verb|\prob{}|
+  
+  создаёт \textbf{№} с номером задачи и в скобках, всё что захотите, счётчик очищается после каждого \verb|\problems|, \verb|\solutions| или \verb|\hints|. Также, можно задать значение, какое хотим и можем увеличивать писав  \\ \verb|\addtocounter{problem}{1}|. Также это кликабельная ссылка, которая ведёт в первую очередь к подсказке, а если её нет, то к решению. Если фигурная скобка пустая, то ничего не будет
+  \item \verb|\hint|
+  
+  примерно тоже самое, но для подсказок, что ведёт к решению
+  \item \verb|\sol|
+   
+  тоже самое для решений, к нему ведёт ссылка
+  \item \verb|\Square|
+  
+  создаёт число квадратиков внизу страницы равное счётчику \verb|problem|.
+  \item \verb|\floor{n}/\ceil{n}|
+  
+  \(\floor{n}/\ceil{n}\)
+  \item \verb|\medcap/\medcup|
+  
+  \(\medcap/\medcup\)
+  \item \begin{lstlisting}
+    \begin{fact}
+      Fun Fact
+    \end{fact}
+  \end{lstlisting}
+
+  \item \begin{lstlisting}
+    \begin{note}
+      Note
+    \end{note}
+  \end{lstlisting}
+\end{enumerate}
+
+\newpage
+
+\fancyfoot[RE,LO]{ММО$^{1}$ -- Московская Математическая Олимпиада}
+
+\sect{Правила оформления}
+
+Файл называем как \texttt{[НАЗВАНИЕ СТАТЬИ (ENG)], [ФАМИЛИИ ИМЕНА АВТОРОВ]} так удобнее будет в дальнейшем при переводе.
+
+Каждая статья обычно должна начинаться с названия главы, фамилии имени авторов или псевдонима (если таковы есть и автор сам изъявляет желание), цитаты и картинки (стиль такой).
+
+Пытайтесь почаще \textbf{выделять} важные моменты, о которых не говорит \textit{автор} италиком или болдом. Если что-то дописываете или изменяете сохраняйте слова и понятия, которыми всё до этого называли.
+
+Если что-то можно сделать с помощью \LaTeX-а, то делайте, не отказывайте себе постараться, чтобы получилось хорошо (без костылей пожалуйста, ненавижу их).
+
+Если не получается, оставьте какую-нибудь ремарку мне я попытаюсь что-то сделать и я всегда рад помочь.
+
+Примерная структура статьи должна быть таковой:
+\begin{enumerate}
+  \item Введение, интересные факты
+  \item Теория, примеры
+  \item Задачи (с квадратиками)
+  \item Подсказки (опционально)
+  \item Решения
+\end{enumerate}
+
+\textbf{!!!ВАЖНО!!!: Если подсказки есть, то сделайте на каждую задачу, иначе всё сломается}
+
+Пытайтесь делать, чтобы условие одной задачи не растягивалось на несколько страниц. С решениями примерно тоже самое.
+
+Делайте сноски на счёт олимп, если название непонятно или неопределенно например ММО$^{1}$ (это прикольно).
+
+Когда выделяете что-то в кавычки пишите \verb|``SMTH''|
+
+Когда переходите в Display Mode или \verb|$$SMTH$$|, то пишите не так, а так \[\verb|$$SMTH$$|\to\verb|\[SMTH\]| \quad \verb|$SMTH$|\to\verb|\(SMTH\)|\]
+
+После \verb|\example| оставляйте \verb|\hspace{2mm}|
+
+Добавляйте 
+
+\newpage
+
+\fancyfoot{}
+
+\sect{Немного Quality of Life}
+
+Привяжите копилот (это очень полезно), просто нажмите \verb|Ctrl+I| и привяжите свой GitHub к VSCode. Это как ChatGPT, который постоянно смотри на то, что ты пишешь и параллельно даёт советы.
+
+Если нажать \verb|Ctrl+K, Ctrl+S| и потом нажать на маленькую иконку файла в углу \verb|Open Keyboard Shortcuts|, то там вы сможете ввести свои горячие клавиши, к примеру у меня это:
+
+{\footnotesize \begin{lstlisting}
+  [
+    {"key": "shift+4",
+    "command": "editor.action.insertSnippet",
+    "when": "editorHasSelection",
+    "args": {
+      "snippet": "\\(${TM_SELECTED_TEXT}$0\\)"}},
+    {"key": "shift+5",
+    "command": "editor.action.insertSnippet",
+    "when": "editorHasSelection",
+    "args": {
+      "snippet": "\\[${TM_SELECTED_TEXT}$0\\]"}},
+    {"key": "ctrl+b",
+    "command": "editor.action.insertSnippet",
+    "when": "editorHasSelection",
+    "args": {
+      "snippet": "\\textbf{${TM_SELECTED_TEXT}$0\\}"}},
+    {"key": "ctrl+i",
+    "command": "editor.action.insertSnippet",
+    "when": "editorHasSelection",
+    "args": {
+      "snippet": "\\textit{${TM_SELECTED_TEXT}$0\\}"}},
+    {"key": "ctrl+t",
+    "command": "editor.action.insertSnippet",
+    "when": "editorHasSelection",
+    "args": {
+      "snippet": "\\texttt{${TM_SELECTED_TEXT}$0\\}"}}
+    {"key": "ctrl+l",
+    "command": "editor.action.insertSnippet",
+    "when": "editorHasSelection",
+    "args": {
+      "snippet": "{\\large ${TM_SELECTED_TEXT}$0}"}}
+    {"key": "ctrl+shift+l",
+    "command": "editor.action.insertSnippet",
+    "when": "editorHasSelection",
+    "args": {
+      "snippet": "{\\Large ${TM_SELECTED_TEXT}$0}"}}
+  ]
+\end{lstlisting}}
+
+\newpage
+
+\chap{Пример}{Примерный автор}
+
+\begin{quote}{Лёха}
+  Шла Саша по Шоссе и сосала сушку
+\end{quote}
+
+Пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то
+
+\example
+
+\hspace{2mm} 2+2=4
+
+\begin{fact}
+  Пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то
+
+  \begin{figure}[H]
+  \centering
+  \begin{asy}
+    import geometry;
+    size(6cm);
+    point O1=14/(cos(radians(18))-cos(radians(162)))*dir(18), O2=14/(cos(radians(18))-cos(radians(162)))*dir(90), O3=14/(cos(radians(18))-cos(radians(162)))*dir(162), O4=14/(cos(radians(18))-cos(radians(162)))*dir(-126), O5=14/(cos(radians(18))-cos(radians(162)))*dir(-54), O6=1/2*O1, O7=1/2*O2, O8=1/2*O3, O9=1/2*O4, O10=1/2*O5;
+    circle w1=circle(O1,0.5), w2=circle(O2,0.5), w3=circle(O3,0.5), w4=circle(O4,0.5), w5=circle(O5,0.5), w6=circle(O6,0.5), w7=circle(O7,0.5), w8=circle(O8,0.5), w9=circle(O9,0.5), w10=circle(O10,0.5);
+
+    draw(O1--O2--O3--O4--O5--cycle, linewidth(1.5));
+    draw(O6--O8--O10--O7--O9--cycle, linewidth(1.5));
+    draw(O1--O6, linewidth(1.5));
+    draw(O2--O7, linewidth(1.5));
+    draw(O3--O8, linewidth(1.5));
+    draw(O4--O9, linewidth(1.5));
+    draw(O5--O10, linewidth(1.5));
+    draw(w1, linewidth(3));
+    draw(w2, linewidth(3));
+    draw(w3, linewidth(3));
+    draw(w4, linewidth(3));
+    draw(w5, linewidth(3));
+    draw(w6, linewidth(3));
+    draw(w7, linewidth(3));
+    draw(w8, linewidth(3));
+    draw(w9, linewidth(3));
+    draw(w10, linewidth(3));
+
+    fill(w1, blue);
+    fill(w2, blue);
+    fill(w3, blue);
+    fill(w4, blue);
+    fill(w5, blue);
+    fill(w6, blue);
+    fill(w7, blue);
+    fill(w8, blue);
+    fill(w9, blue);
+    fill(w10, blue);
+  \end{asy}
+\end{figure}
+\end{fact}
+
+\begin{note}
+  Пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то пишу что-то
+\end{note}
+
+\problems
+
+\begin{problem}[IMO 2026/7]
+  Yap yap yap yap yap yap
+\end{problem}
+
+\begin{problem}
+  Yap yap yap yap yap yap
+\end{problem}
+
+\Square
+
+\newpage
+
+\hints
+
+\begin{hint}
+  Yip yip yip yip yip yip
+\end{hint}
+
+\begin{hint}
+  Yip yip yip yip yip yip
+\end{hint}
+
+\newpage
+
+\solutions
+
+\begin{solution}
+  Yop yop yop yop yop yop
+\end{solution}
+
+\begin{solution}
+  Yop yop yop yop yop yop
+\end{solution}
+
+\end{document}

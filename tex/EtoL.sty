@@ -1,0 +1,346 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{EtoL}
+
+% Engines: pdfLaTeX (TeX Live, Overleaf) and XeLaTeX/LuaLaTeX (tectonic).
+% Chapters need only \usepackage[russian|kazakh|english]{EtoL}: fonts, encodings
+% and babel are set here. Lines \usepackage[T2A]{fontenc} and
+% \usepackage[english, russian]{babel} in old chapters are harmless.
+%
+% Options:
+%   russian | kazakh | english  headings language and babel main language
+%                               (kazakh uses russian hyphenation, as before)
+%   biber | bibtex              biblatex backend. Default: bibtex under XeTeX
+%                               (tectonic runs only bibtex, not biber),
+%                               biber under pdfLaTeX/LuaLaTeX.
+%
+% Fonts: XeTeX/LuaTeX use CMU (cm-unicode, Computer Modern with Cyrillic and
+% Kazakh letters), loaded by file name so tectonic takes it from its bundle;
+% pdfLaTeX uses Computer Modern via T2A/T1. The look is the same.
+%
+% Asymptote: figures are always rendered by `asy` with pdflatex (set in asydef
+% below), so the same -N.pdf files serve every engine. tectonic does not run
+% asy; run `asy <name>-N.asy` after the first pass or keep the committed PDFs.
+
+\RequirePackage{iftex}
+
+\newcommand{\e}{Example}
+\newcommand{\p}{Problems}
+\newcommand{\hi}{Hints}
+\newcommand{\s}{Solutions}
+\newcommand{\fun}{Fun Fact}
+\newcommand{\n}{Note}
+\newcommand{\id}{Idea}
+\newcommand{\idstep}{-3.1mm}
+\newcommand{\rem}{Reminder}
+\newcommand{\solname}{Solution}
+\newcommand{\hintname}{Hint}
+\def\EtoL@babel{russian,english}
+
+\DeclareOption{kazakh}{
+  \renewcommand{\e}{Мысал }
+  \renewcommand{\p}{Есептер}
+  \renewcommand{\hi}{Кеңестер}
+  \renewcommand{\s}{Шешімдер}
+  \renewcommand{\fun}{Қызықты Факт}
+  \renewcommand{\n}{Ескерту}
+  \renewcommand{\id}{Идея}
+  \renewcommand{\idstep}{-3.4mm}
+  \renewcommand{\rem}{Естелік}
+  \renewcommand{\solname}{Шешім}
+  \renewcommand{\hintname}{Кеңес}
+  \def\EtoL@babel{english,russian}}
+\DeclareOption{russian}{
+  \renewcommand{\e}{Пример }
+  \renewcommand{\p}{Задачи}
+  \renewcommand{\hi}{Подсказки}
+  \renewcommand{\s}{Решения}
+  \renewcommand{\fun}{Интересный Факт}
+  \renewcommand{\n}{Примечание}
+  \renewcommand{\id}{Идея}
+  \renewcommand{\idstep}{-3.4mm}
+  \renewcommand{\rem}{Напоминание}
+  \renewcommand{\solname}{Решение}
+  \renewcommand{\hintname}{Подсказка}
+  \def\EtoL@babel{english,russian}}
+\DeclareOption{english}{\def\EtoL@babel{russian,english}}
+\DeclareOption{biber}{\def\EtoL@backend{biber}}
+\DeclareOption{bibtex}{\def\EtoL@backend{bibtex}}
+\ProcessOptions\relax
+
+\iftutex
+  \RequirePackage{fontspec}
+  \setmainfont{cmunrm}[Extension=.otf, BoldFont=cmunbx, ItalicFont=cmunti, BoldItalicFont=cmunbi]
+  \setsansfont{cmunss}[Extension=.otf, BoldFont=cmunsx, ItalicFont=cmunsi, BoldItalicFont=cmunso]
+  \setmonofont{cmuntt}[Extension=.otf, BoldFont=cmuntb, ItalicFont=cmunit, BoldItalicFont=cmuntx]
+\else
+  \RequirePackage[T2A,T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+\fi
+\@ifpackageloaded{babel}{}{\edef\EtoL@tmp{\noexpand\RequirePackage[\EtoL@babel]{babel}}\EtoL@tmp}
+
+\providecommand\dimeval[1]{\the\dimexpr#1\relax}
+
+\ifdefined\EtoL@backend\else
+  \ifxetex\def\EtoL@backend{bibtex}\else\def\EtoL@backend{biber}\fi
+\fi
+
+% Margins (TG 8699): top 12mm, inner (binding) 18mm, outer 12mm, bottom 15mm, twoside so
+% inner/outer alternate. As before (includehead), the top margin is measured to the running
+% head, so nothing is printed closer than 12mm to the top trim; the head sits 10pt above
+% the text. The footer (problem squares) sits in the bottom margin, baseline 8mm from the trim.
+\usepackage[papersize={148mm, 210mm}, twoside, inner=18mm, outer=12mm, top=12mm, bottom=15mm, headheight=12.5pt, headsep=10pt, footskip=7mm, includehead]{geometry}
+\edef\EtoL@tmp{\noexpand\usepackage[backend=\EtoL@backend, autolang=hyphen]{biblatex}}\EtoL@tmp
+\usepackage[most]{tcolorbox}
+\usepackage{tikz, pgffor, xcolor, titlesec, xurl, fancyhdr, amssymb, amsmath, graphicx, array, tabularx, varwidth, asymptote, float, subcaption, wrapfig, pdfpages}
+\usetikzlibrary{calc}
+\usepackage{needspace}
+\usepackage{adjustbox}   % max width for fixed-size figures in relative boxes
+% third line-breaking pass for paragraphs that would stick out of the narrower text block
+\setlength{\emergencystretch}{1.5em}
+
+\definecolor{V}{RGB}{54, 60, 124}
+\definecolor{O}{RGB}{238, 123, 96}
+\definecolor{Od}{RGB}{196, 84, 58}   % darker O for links/terms (v2)
+\definecolor{srcgray}{gray}{0.45}    % problem source label (v2)
+
+\newdimen\defh
+
+% Design (TG 8713): links are black in print (term links, citations, URLs); the boxes use only
+% the two book colours V and O and their tints.
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black, filecolor=black]{hyperref}
+% bibliography: quotes inside entries as «…» (csquotes, babel style), URLs break at / . ? = _ - &
+% (biblatex \biburlsetup) and only as a last resort inside a word or number (xurl set 100/200/100)
+\usepackage[autostyle]{csquotes}
+\setcounter{biburllcpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
+\setcounter{biburlnumpenalty}{9000}
+
+
+\makeatletter
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\newcounter{chap}
+\newcounter{problems}
+\newcounter{problem}[problems]
+\@addtoreset{problem}{chap}
+\newcounter{square}[page]
+\newcounter{example}[chap]
+
+\newcommand{\chap}[2]{
+  \stepcounter{chap}
+  \fancyhead[RE,LO]{#1}
+  \begin{center}
+    \titlespacing{0}{10pt}{20pt}
+    \chapter{\textbf{\LARGE #1}}
+
+    \vspace{0.5em}
+
+    {\large #2}
+  \end{center}}
+\newcommand{\sect}[1]{
+  \vspace{0.5em}
+
+  \textbf{\large #1}
+
+  \vspace{0.5em}}
+\newcommand{\example}{
+  \stepcounter{example}
+  \begin{tikzpicture}
+    \draw[draw=V, line width=2pt]
+      (-1,0.5) arc[start angle=90, end angle=270, radius=0.5] -- (1,-0.5) arc[start angle=270, end angle=450, radius=0.5] -- cycle;
+    \node[text=V, font=\bfseries\Large] at (0,0) {\e\theexample};
+  \end{tikzpicture}}
+\newcommand{\problems}{
+  \stepcounter{problems}
+  \addcontentsline{toc}{subsection}{\p}
+  \begin{tikzpicture}
+    \draw[draw=O, line width=2pt]
+      (-1,0.5) arc[start angle=90, end angle=270, radius=0.5] -- (1,-0.5) arc[start angle=270, end angle=450, radius=0.5] -- cycle;
+    \node[text=V, font=\bfseries\Large] at (0,0) {\p};
+  \end{tikzpicture}}
+\newcommand{\EtoL@secbreak}{\par\penalty-100\vspace{1.2em plus 0.5em}\needspace{8\baselineskip}}
+\newcommand{\hints}{
+  \EtoL@secbreak
+  \stepcounter{problems}
+  \addcontentsline{toc}{subsection}{\hi}
+  \begin{tikzpicture}
+    \draw[draw=O, line width=2pt]
+      (-1,0.5) arc[start angle=90, end angle=270, radius=0.5] -- (1,-0.5) arc[start angle=270, end angle=450, radius=0.5] -- cycle;
+    \node[text=O, font=\bfseries\Large] at (0,0) {\hi};
+  \end{tikzpicture}}
+\newcommand{\solutions}{
+  \EtoL@secbreak
+  \stepcounter{problems}
+  \addcontentsline{toc}{subsection}{\s}
+  \begin{tikzpicture}
+    \draw[draw=V, line width=2pt]
+      (-1,0.5) arc[start angle=90, end angle=270, radius=0.5] -- (1,-0.5) arc[start angle=270, end angle=450, radius=0.5] -- cycle;
+    \node[text=O, font=\bfseries\Large] at (0,0) {\s};
+  \end{tikzpicture}}
+\newcommand{\file}[2]{\href{#1}{#2}}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\medcap}{\mathbin{\scalebox{1.25}{\ensuremath{\cap}}}}
+\newcommand{\medcup}{\mathbin{\scalebox{1.25}{\ensuremath{\cup}}}}
+\newcommand{\Contradiction}{\Rightarrow\!\Leftarrow}
+\newcommand{\Tenge}{\begin{tikzpicture}
+  \draw[line width=0.5pt] (0,1.7ex) -- (1.5ex,1.7ex);
+  \draw[line width=0.5pt] (0,1.5ex) -- (1.5ex,1.5ex);
+  \draw[line width=1pt] (0.75ex,0) -- (0.75ex,1.5ex);
+\end{tikzpicture}}
+\newcommand{\tenge}{\begin{tikzpicture}
+  \draw[line width=0.5pt] (0,1.2ex) -- (1ex,1.2ex);
+  \draw[line width=0.5pt] (0,1ex) -- (1ex,1ex);
+  \draw[line width=1pt] (0.5ex,0) -- (0.5ex,1ex);
+\end{tikzpicture}}
+
+\defbibenvironment{bibliography}{\list{}{\raggedright\setlength{\leftmargin}{3em}}}{\endlist}{\item[\textbullet\ ]}
+
+% unified: one epigraph layout. Quote right-aligned italic in a 0.8\linewidth block,
+% attribution right-aligned below as "— Автор" in small upright type.
+\RenewDocumentEnvironment{quote}{o}
+  {\par\smallskip\begin{flushright}\begin{minipage}{0.8\linewidth}\raggedleft\itshape\IfValueT{#1}{\def\EtoL@qa{#1}}\IfNoValueT{#1}{\let\EtoL@qa\@empty}}
+  {\ifx\EtoL@qa\@empty\else\par\smallskip{\upshape\small ---~\EtoL@qa}\fi\end{minipage}\end{flushright}\par\smallskip}
+\newenvironment{fact}
+  {\begin{tcolorbox}[enhanced, width=\linewidth, attach boxed title to top left={xshift=5mm, yshift=-3mm, yshifttext=-1mm}, colframe=O, colback=O!20, coltitle=O, fonttitle=\large\bfseries, boxrule=2pt, arc=5pt, title=\fun, boxed title style={colframe=O, colback=white, boxrule=2pt, arc=5pt}]}
+  {\end{tcolorbox}}
+\newenvironment{note}
+  {\begin{tcolorbox}[enhanced, width=\linewidth, attach boxed title to top left={xshift=5mm, yshift=-3mm, yshifttext=-1mm}, colframe=V, colback=V!20, coltitle=V, fonttitle=\large\bfseries, boxrule=2pt, arc=0pt, title=\n, boxed title style={colframe=V, colback=white, boxrule=2pt, arc=0pt}]}
+  {\end{tcolorbox}}
+\newenvironment{idea}
+  {\begin{tcolorbox}[enhanced, width=\linewidth, attach boxed title to top left={xshift=5mm, yshift=\idstep, yshifttext=-1mm}, interior hidden, coltitle=O, fonttitle=\large\bfseries, title=\id, frame code={\draw[x=\defh, y=\defh, draw=O, line width=2pt, fill=O!20]
+    ($({1/(2*sqrt(3))},0)$)--(frame.west)--($(frame.north west)+({1/(2*sqrt(3))},0)$)--($(frame.north east)-({1/(2*sqrt(3))},0)$)--(frame.east)--($(frame.south east)-({1/(2*sqrt(3))},0)$)--cycle;}, boxed title style={interior hidden, frame code={\path (frame.north);
+    \pgfgetlastxy{\mytmp}{\ytn}
+    \path (frame.south);
+    \pgfgetlastxy{\mytmp}{\yts}
+    
+    \draw[x=\dimeval{\ytn-\yts}, y=\dimeval{\ytn-\yts}, draw=O, line width=2pt, fill=white]
+    ($({1/(2*sqrt(3))},0)$)--(frame.west)--($(frame.north west)+({1/(2*sqrt(3))},0)$)--($(frame.north east)-({1/(2*sqrt(3))},0)$)--(frame.east)--($(frame.south east)-({1/(2*sqrt(3))},0)$)--cycle;}}]}
+  {\end{tcolorbox}}
+\newenvironment{reminder}[1]
+  {\begin{tcolorbox}[enhanced, width=\linewidth, attach boxed title to top left={xshift=5mm, yshift=-3.1mm, yshifttext=-1mm}, interior hidden, fonttitle=\large\bfseries, title=\hyperlink{#1}{\textcolor{V}{\rem}}, frame code={\draw[x=\defh, y=\defh, draw=V, line width=2pt, fill=V!20]
+    (1/3,0)--(0,1/3)--($(frame.north west)-(0,1/3)$)--($(frame.north west)+(1/3,0)$)--($(frame.north east)-(1/3,0)$)--($(frame.north east)-(0,1/3)$)--($(frame.south east)+(0,1/3)$)--($(frame.south east)-(1/3,0)$)--cycle;}, boxed title style={interior hidden, frame code={\path (frame.north);
+    \pgfgetlastxy{\mytmp}{\ytn}
+    \path (frame.south);
+    \pgfgetlastxy{\mytmp}{\yts}
+
+    \draw[x=\dimeval{\ytn-\yts}, y=\dimeval{\ytn-\yts}, draw=V, line width=2pt, fill=white]
+    (1/3,0)--(0,1/3)--($(frame.north west)-(0,1/3)$)--($(frame.north west)+(1/3,0)$)--($(frame.north east)-(1/3,0)$)--($(frame.north east)-(0,1/3)$)--($(frame.south east)+(0,1/3)$)--($(frame.south east)-(1/3,0)$)--cycle;}}]}
+  {\end{tcolorbox}}
+% unified: one theorem box for the whole book, in the book palette (V), same tab family as note/fact
+\newenvironment{theorem}[2]
+  {\begin{tcolorbox}[enhanced, width=\linewidth, attach boxed title to top left={xshift=5mm, yshift=-3mm, yshifttext=-1mm},
+     colframe=V, colback=white, boxrule=1.5pt, arc=3pt, coltitle=white, fonttitle=\bfseries,
+     title=\hypertarget{#1}{#2}, boxed title style={colframe=V, colback=V, boxrule=1.5pt, arc=3pt},
+     varwidth boxed title*=-20mm,% long titles wrap inside the box instead of running past the trim
+     top=4mm, before skip=8pt, after skip=8pt]}
+  {\end{tcolorbox}}
+% unified: chapter cover picture, one size and one frame. Width 0.75\textwidth; height capped at
+% 0.56\textwidth (4:3), so square and portrait pictures keep the same band height.
+\newcommand{\EtoLcover}[1]{\par\begin{center}\includegraphics[width=0.75\textwidth,height=0.56\textwidth,keepaspectratio]{#1}\end{center}\par}
+% framed version for pictures without the built-in 3pt V frame (sketches, Asymptote, TikZ)
+\newtcolorbox{EtoLcoverbox}{enhanced, colframe=V, colback=white, boxrule=3pt, arc=0pt, width=0.75\textwidth, center, halign=center, left=2mm, right=2mm, top=2mm, bottom=2mm}
+% v2: 5pt between problems/hints/solutions (skipped while a wrapfigure wraps: vspace breaks its line count)
+\newcommand{\EtoL@itemskip}{\par\ifdefined\WF@fudgeparshape\ifx\parshape\WF@fudgeparshape\else\vspace{5pt}\fi\else\vspace{5pt}\fi}
+\newcommand{\EtoL@src}{}
+% source label at the end of the statement, right-aligned, small grey
+\newcommand{\EtoL@printsrc}{%
+  \ifx\EtoL@src\@empty\else
+    {\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil
+     \mbox{\footnotesize\color{srcgray}(\EtoL@src)}\parfillskip=0pt\finalhyphendemerits=0\par}%
+  \fi}
+\newenvironment{problem}
+  {\EtoL@itemskip
+  \stepcounter{problem}
+  \stepcounter{square}
+  \protected@write\@auxout{}{\string\EtoL@prob{\thepage}}%
+  \hyperlink{\number\numexpr\value{problems}+1\relax-\theproblem}{\textcolor{black}{\textbf{№\theproblem.}}%
+  }%
+  \@ifnextchar[{\@witholympiad}{\@withoutolympiad}
+  }{\EtoL@printsrc\par}
+  \def\@witholympiad[#1]{\gdef\EtoL@src{#1} }
+  \def\@withoutolympiad{\gdef\EtoL@src{} }
+\newenvironment{hint}
+  {\EtoL@itemskip
+  \stepcounter{problem}
+  \hypertarget{\theproblems-\theproblem}{}
+  \hyperlink{\number\numexpr\value{problems}+1\relax-\theproblem}{\textcolor{O}{\textbf{\hintname~\theproblem.}}}}{}
+\newenvironment{solution}
+  {\EtoL@itemskip
+  \stepcounter{problem}
+  \hypertarget{\theproblems-\theproblem}{\textcolor{V}{\textbf{\solname~\theproblem.}}}}{}
+% v2: no page break; each page that holds problems gets one square per problem
+% in its footer. Pages are taken from the .aux (exact after the second pass).
+\newcommand{\EtoL@prob}[1]{%
+  \@ifundefined{EtoL@cnt@#1}{\global\@namedef{EtoL@cnt@#1}{0}}{}%
+  \expandafter\xdef\csname EtoL@cnt@#1\endcsname{\the\numexpr\csname EtoL@cnt@#1\endcsname+1\relax}}
+\AtEndDocument{\let\EtoL@prob\@gobble}
+\newcommand{\Square}{\par}
+\newcommand{\EtoLsqfoot}{\EtoL@sqfoot}
+\newcommand{\EtoL@sqfoot}{%
+  \@ifundefined{EtoL@cnt@\thepage}{}{%
+    {\Large \foreach \i in {1,...,\csname EtoL@cnt@\thepage\endcsname} {\({\square}\)}}}}
+
+\makeatother
+
+\begin{asydef}
+  settings.tex="pdflatex";
+  settings.prc=false;
+  settings.render=0;
+  texpreamble("\ifx\XeTeXversion\undefined\ifx\directlua\undefined\usepackage[T2A]{fontenc}\usepackage[utf8]{inputenc}\fi\fi");
+  defaultpen(miterjoin);
+  pen V=rgb(54,60,124), O=rgb(238,123,96);
+  cyan=rgb(0.64,0.66,0.80);  // v2: chapters use cyan for shaded cells; now a V tint (with cell opacity 0.5 ~ 20% V)
+
+  void cell(pair P, pen p=invisible, string s="", real f=0, int size=1, real l=0.5bp){
+    fill(shift(P)*scale(size)*unitsquare, p+opacity(0.5));
+    
+    for(int i=0; i<size; ++i){
+        for(int j=0; j<size; ++j){
+            draw(shift(P+(i,j))*unitsquare, linewidth(0.1bp));}}
+    draw(shift(P)*scale(size)*unitsquare, linewidth(l));
+
+    label(s, P+(size/2,size/2), fontsize(f));}
+
+  void coordinates(int x1, int x2, int y1, int y2){
+    for(int i=x1+1; i<x2; ++i){
+      draw((i,y1)--(i,y2), linewidth(0.1bp));}
+    for(int i=y1+1; i<y2; ++i){
+      draw((x1,i)--(x2,i), linewidth(0.1bp));}
+    draw((x1,0)--(x2,0), linewidth(0.75bp), arrow=Arrow);
+    draw((0,y1)--(0,y2), linewidth(0.75bp), arrow=Arrow);
+
+    dot("\(O\)", (0,0), SW);
+
+    label("\(x\)", (x2,0), S);
+    label("\(y\)", (0,y2), W);}
+  
+  void vertice(pair O, pen p=black, pen q=white, string s=""){
+    dot(O, filltype=FillDraw(fillpen=q), 5/3*linewidth(defaultpen)+p);
+
+    label(s, O, fontsize(16/3*linewidth(defaultpen)));}
+\end{asydef}
+
+\AtBeginDocument{
+  \pagestyle{fancy}
+  \fancyhead{}
+  % unified: page number at the outer corner, nothing in the centre
+  \fancyhead[LE,RO]{\thepage}
+  \fancyhead[RE]{Easy to Learn}
+  \fancyfoot{}
+  \fancyfoot[RO,LE]{\EtoLsqfoot}
+  \parindent=0pt
+  
+  \begingroup
+    \setbox0=\vbox{
+      \begin{tcolorbox}[enhanced, frame code={\path (frame.north);
+        \pgfgetlastxy{\mytmp}{\yfn}
+        \path (frame.south);
+        \pgfgetlastxy{\mytmp}{\yfs}
+
+        \global\defh=\dimeval{\yfn-\yfs}}]
+        Easy to Learn
+      \end{tcolorbox}}
+  \endgroup}

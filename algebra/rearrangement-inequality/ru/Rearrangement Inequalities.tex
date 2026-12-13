@@ -1,0 +1,340 @@
+\documentclass[10pt]{book}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+
+\begin{filecontents*}{Rearrangement_Inequalities.bib}
+  @incollection{Rearrangement_Inequalities-1,
+    author    = {Бибиков, Павел Витальевич},
+    title     = {Транснеравенство},
+    chapter   = {1.4},
+    pages     = {16--19},
+    booktitle = {Неравенства в задачах},
+    publisher = {МЦНМО},
+    location  = {Москва},
+    date      = {2020},
+    isbn      = {978-5-4439-1518-0},
+    langid    = {russian},
+    keywords  = {Rearrangement Inequalities}
+  }
+
+  @incollection{Rearrangement_Inequalities-2,
+    author    = {Bulajich Manfrino, Radmila and Gómez Ortega, José Antonio and Valdez Delgado, Rogelio},
+    title     = {The Rearrangement Inequality},
+    booktitle = {Inequalities: A Mathematical Olympiad Approach},
+    chapter   = {1.4},
+    pages     = {13--20},
+    publisher = {Birkhäuser},
+    location  = {Basel},
+    date      = {2009},
+    isbn      = {978-3-0346-0049-1},
+    doi       = {10.1007/978-3-0346-0050-7},
+    langid    = {english},
+    keywords  = {Rearrangement Inequalities}
+  }
+
+  @online{Rearrangement_Inequalities-3,
+    author   = {{Mathlinks Members}},
+    editor   = {Suppa, Ercole},
+    title    = {Inequalities From Around the World 1995--2005},
+    date     = {2011-03-27},
+    version  = {1.1},
+    url      = {https://www.esuppa.it/Articoli/Suppa_Inequalities%20from%20the%20word%201995-2005.pdf},
+    urldate  = {2025-12-13},
+    langid   = {english},
+    keywords = {Rearrangement Inequalities}
+  }
+
+  @article{Rearrangement_Inequalities-4,
+    author       = {Пинтер, Л. and Хегедыш, Й.},
+    title        = {Упорядоченные наборы чисел и неравенства},
+    journaltitle = {Квант},
+    date         = {1985-12},
+    number       = {12},
+    pages        = {14--16},
+    publisher    = {Наука},
+    location     = {Москва},
+    issn         = {0130-2221},
+    url          = {https://kvant.mccme.ru/1985/12/uporyadochennye_nabory_chisel.htm},
+    urldate      = {2025-12-13},
+    langid       = {russian},
+    keywords     = {Rearrangement Inequalities}
+  }
+\end{filecontents*}
+
+\addbibresource{Rearrangement_Inequalities.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Транснеравенства}{Курманкулов Султан}
+
+
+\begin{EtoLcoverbox}\includegraphics[width=\linewidth,height=0.5\textwidth,keepaspectratio]{Rearrangement Inequalities-1.png}\end{EtoLcoverbox}
+
+B предыдущих главах мы рассмотрели крайне популярное \hyperlink{Cauchy Inequality}{неравенство Коши}: \[\frac{a_{1}+a_{2}+\ldots+a_{n}}{n}\geqslant\sqrt[n]{a_{1}a_{2} \ldots a_{n}}\]
+Есть достаточное количество доказательств данного неравенства. Но мы сегодня рассмотрим одно через \textbf{Транснеравенство}.
+
+Для начала рассмотрим пример из жизни, а именно брать деньги из копилки: Есть монеты номиналом в \(200\tenge,\, 100\tenge\) и \(50\tenge\) их бесконечно много. Но можно брать только \(10,\, 15\) и \(20\) монет одного номинала.
+
+\textbf{Вопрос:} \textit{Как взять монеты чтобы получить наибольшую сумму?}
+
+Логично, что выгоднее всего брать больше монет номиналом в \(200\tenge\), затем поменьше монет номиналом в \(100\tenge\), а остальное монеты в \(50\tenge\). 
+
+А теперь покажем строго с помощью \textbf{транснеравенства}:
+
+\newpage
+
+\hypertarget{Rearrangement Inequality}{\sect{Транснеравенство}}
+
+Чтобы разобраться, что из себя представляет \textit{транснеравенство}, рассмотрим две неубывающие последовательности: \begin{gather*}
+  a_{n} \geqslant\ldots\geqslant a_{2} \geqslant a_{1} \\
+  b_{n} \geqslant\ldots\geqslant b_{2} \geqslant b_{1}
+\end{gather*}
+Парочка определений: \begin{itemize}
+  \item \hypertarget{Ordered Sum}{\textit{Упорядоченной суммой}} называется величина: \[A=a_{1}b_{1}+a_{2}b_{2}+\ldots+a_{n}b_{n}\]
+  \item \hypertarget{Reverse Sum}{\textit{Перевёрнутой суммой}} называется величина: \[B=a_{1}b_{n}+a_{2}b_{n-1}+\ldots+a_{n}b_{1}\]
+  \item Если \(x_{1}, x_{2}, \ldots, x_{n}\) является перестановкой \(b_{1}, b_{2}, \ldots, b_{n}\), то \hypertarget{Mixed Sum}{\textit{смешанной суммой}} называется величина: \[X=a_{1}x_{1}+a_{2}x_{2}+\ldots+a_{n}x_{n}\]
+\end{itemize}
+Само неравенство имеет вид: \begin{gather*}
+  A \geqslant X \geqslant B \\
+  \begin{aligned}a_{1}b_{1}+a_{2}b_{2}+\ldots+a_{n}b_{n} &\geqslant a_{1}x_{1}+a_{2}x_{2}+\ldots+a_{n}x_{n} \\
+  &\geqslant a_{1}b_{n}+a_{2}b_{n-1}+\ldots+a_{n}b_{1}\end{aligned}
+\end{gather*}
+
+Докажем по \hyperlink{Induction}{индукции} в лоб.
+
+\textbf{База:} \[a_{1}b_{1}+a_{2}b_{2} \geqslant a_{1}b_{2}+a_{2}b_{1} \Leftrightarrow (a_{2}-a_{1})(b_{2}-b_{1})\geqslant0\]
+\textbf{Переход:} При \(n=k\) утверждение -- верно, докажем при \(n=k+1\).
+
+Сначала докажем в одну сторону, для другой будет аналогично:
+
+Если \(x_{k+1}=b_{k+1}\), то неравенство сводится к \textit{индуктивному предположению}.
+
+Если нет, то поменяем их местами: \[A \geqslant \ldots+a_{i}x_{k+1}+\ldots+a_{k+1}b_{k+1} \geqslant \ldots+a_{i}b_{k+1}+\ldots+a_{k+1}x_{k+1}=X\]
+
+Первое неравенство выполняется по индуктивному предположению, второе следует из базы и потому что \(b_{k+1}\) является максимальным числом, у себя в наборе.
+
+\newpage
+
+\begin{theorem}{Rearrangement Inequality Generalization}{Обобщённое транснеравенство}
+  Для \(k\) наборов по \(n\) неотрицательных действительных чисел: \begin{gather*}
+    a_{1,n} \geqslant\ldots\geqslant a_{1,2} \geqslant a_{1,1} \\
+    a_{2,n} \geqslant\ldots\geqslant a_{2,2} \geqslant a_{2,1} \\
+    \ldots \\
+    a_{k,n} \geqslant\ldots\geqslant a_{k,2} \geqslant a_{k,1}
+  \end{gather*}
+  Верно следующее: \begin{multline*}a_{1,1}a_{2,1} \ldots a_{k,1}+a_{1,2}a_{2,2} \ldots a_{k,2}+\ldots+a_{1,n}a_{2,{n}} \ldots a_{k,n} \geqslant \\ \geqslant T_{1}+T_{2}+\ldots+T_{n}\end{multline*}
+  где \(T_{i}\) имеет вид: \[T_{i}=a_{1,b_{1,i}}a_{2,b_{2,i}} \ldots a_{k,b_{k,i}}\] и набор \((b_{j,1}, b_{j,2}, \ldots, b_{j,n})\) совпадает с набором \((1, 2, \ldots, n)\).
+\end{theorem}
+
+Докажем также, через \hyperlink{Induction}{индукцию} по \(n\):
+
+\textbf{База:} Пусть общие множители \(a_{1,1}a_{2,1} \ldots a_{k,1}+a_{1,2}a_{2,2}\) и \(T_{1}\) собираются в \(A_{1}\), а остальных двух слагаемых в \(B_{1}\), тогда неравенство переходит в вид: \[A_{1}B_{1}+A_{2}B_{2} \geqslant A_{1}B_{2}+A_{2}B_{1}\]
+Очевидно, что \(A_{1} \geqslant A_{2}\) и \(B_{1} \geqslant B_{2}\), поэтому из \hyperlink{Rearrangement Inequality}{транснеравенств} это верно.
+
+\textbf{Переход:} Рассмотрим произвольную перестановку, с помощью факта доказанного в \textbf{Базе} мы можно увеличить полученную сумму используя её для двух любых слагаемых: \[T_{1}+T_{2}+\ldots+T_{n} \leqslant T'_{1}+T'_{2}+\ldots+T_{n}\]
+Т.е. если \(T_{1}\) и \(T_{2}\) имели множители \(a_{i,b_{i,1}}<a_{i,b_{i,2}}\) соответственно, то в \(T'_{1}\) и \(T'_{2}\) такой пары уже не найдётся, при этом наборы чисел останутся такими же. Такими операциями в конечном итоге мы можем придти к ситуации, где последнее \(T_{i}\) имеет все множители вида \(a_{i,n}\), аналогично и остальные.
+
+\newpage
+
+\sect{Где использовать транснеравенства}
+
+\hyperlink{Rearrangement Inequality}{Транснеравенства} используется при доказательстве \textit{симметричных} неравенств, хотя, казалось бы, об \textbf{упорядоченности} значений переменных в условии ничего не сказано.
+
+Приём состоит в следующем.
+
+{\emergencystretch=2em Пусть, например, нужно доказать \textit{симметричное} неравенство вида \(f(a,b,c)\geqslant0\). Так как перестановки переменных ничего не меняют, можно без ограничения общности предположить, что \(a \geqslant b \geqslant c\).\par}
+
+Этот \textbf{мощный} приём упорядочивания переменных часто оказывается полезным и в ситуациях, когда само \hyperlink{Rearrangement Inequality}{транснеравенство} не даёт результатов. Однако создание подобных дополнительных неравенств на переменные, иногда позволяет доказать исходное неравенство с помощью других соображений.
+
+\hypertarget{Symmetrical Inequality}{\begin{note}
+  Неравенство называют \textit{симметричным}, если при изменении мест переменных неравенство не меняется.
+\end{note}}
+
+\newpage
+
+\example
+
+\hspace{2mm} Даны положительные числа \(a,\, b,\, c\). Докажите неравенство \[a^{2}+b^{2}+c^{2} \geqslant ab+bc+ac\]
+Так как неравенство \hyperlink{Symmetrical Inequality}{симметричное}, то БОО \(a \geqslant b \geqslant c\), тогда по \hyperlink{Rearrangement Inequality}{транснеравенству} между \hyperlink{Ordered Sum}{упорядоченной} и \hyperlink{Mixed Sum}{смешанной суммой} можно полагать: \[\left.\begin{gathered}
+  a \geqslant b \geqslant c \\
+  a \geqslant b \geqslant c
+\end{gathered}\right\} a \cdot a+b \cdot b+c \cdot c \geqslant a \cdot b+b \cdot c+a \cdot c\]
+
+\example
+
+\hspace{2mm} Даны положительные числа \(a,\, b,\, c\). Докажите неравенство \[\frac{ab}{c}+\frac{ac}{b}+\frac{bc}{a} \geqslant a+b+c\]
+Сразу видим, что неравенство \hyperlink{Symmetrical Inequality}{симметричное} и сразу БОО пусть \(a \geqslant b \geqslant c\), тогда \[\left.\begin{gathered}
+  ab \geqslant ac \geqslant bc \\
+  \frac{1}{c} \geqslant \frac{1}{b} \geqslant \frac{1}{a}
+\end{gathered}\right\} \frac{ab}{c}+\frac{ac}{b}+\frac{bc}{a} \geqslant \frac{bc}{c}+\frac{ab}{b}+\frac{ac}{a}=a+b+c\]
+
+\newpage
+
+\example
+
+\hspace{2mm} Пусть \(a,\, b,\, c\) -- длины сторон треугольника. Докажите неравенство \[a^{2}(b+c-a)+b^{2}(a+c-b)+c^{2}(a+b-c)\leqslant3abc\]
+Тут рассматривается одна из основных идей в \hyperlink{Rearrangement Inequality}{транснеравенствах}, сделать несколько неравенств, а потом \textit{сложить/перемножить}.
+
+Сразу уже по накатанной \(a \geqslant b \geqslant c\), тогда рассмотрим следующее наборы: \[\begin{gathered}
+  a \geqslant b \geqslant c \\
+  c(a+b-c) \geqslant b(a+c-b) \geqslant a(b+c-a)
+\end{gathered}\]
+\begin{multline*}
+  a^{2}(b+c-a)+b^{2}(a+c-b)+c^{2}(a+b-c) \leqslant \\
+  \leqslant ab(b+c-a)+bc(a+c-b)+ac(a+b-c)
+\end{multline*}
+\begin{multline*}
+  a^{2}(b+c-a)+b^{2}(a+c-b)+c^{2}(a+b-c) \leqslant \\
+  \leqslant ac(b+c-a)+ab(a+c-b)+bc(a+b-c)
+\end{multline*}
+Просуммировав и получим требуемое.
+
+\medskip
+
+\example
+
+\hspace{2mm} Давайте вернёмся к началу, где я вам рассказал, что можно доказать \hyperlink{Cauchy Inequality}{неравенство Коши} при помощи \hyperlink{Rearrangement Inequality}{транснеравенства}: \[\frac{a_{1}+a_{2}+\ldots+a_{n}}{n}\geqslant\sqrt[n]{a_{1}a_{2} \ldots a_{n}}\]
+БОО \(a_{1} \geqslant a_{2} \geqslant\ldots\geqslant a_{n}\), тогда рассмотрим наборы \begin{gather*}n\left\{\begin{gathered}
+  \sqrt[n]{a_{1}}\geqslant\sqrt[n]{a_{2}}\geqslant\ldots\geqslant\sqrt[n]{a_{n}} \\
+  \sqrt[n]{a_{1}}\geqslant\sqrt[n]{a_{2}}\geqslant\ldots\geqslant\sqrt[n]{a_{n}} \\
+  \ldots \\
+  \sqrt[n]{a_{1}}\geqslant\sqrt[n]{a_{2}}\geqslant\ldots\geqslant\sqrt[n]{a_{n}}
+\end{gathered}\right.\Rightarrow \\
+\left(\sqrt[n]{a_{1}}\right)^{n}+\left(\sqrt[n]{a_{2}}\right)^{n}+\ldots+\left(\sqrt[n]{a_{n}}\right)^{n} \geqslant n\sqrt[n]{a_{1}a_{2} \ldots a_{n}}\end{gather*}
+Поделив на \(n\) получим: \[\frac{a_{1}+a_{2}+\ldots+a_{n}}{n}\geqslant\sqrt[n]{a_{1}a_{2} \ldots a_{n}}\]
+
+\problems
+
+\begin{problem}
+  Даны положительные числа \(a,\, b,\, c\). Докажите неравенство \begin{enumerate}
+    \item \(a^{3}+b^{3}+c^{3} \geqslant a^{2}b+b^{2}c+c^{2}a\)
+    \addtocounter{square}{1} \item \(a^{4}+b^{4}+c^{4} \geqslant abc(a+b+c)\)
+    \addtocounter{square}{1} \item \(a^{5}+b^{5}+c^{5} \geqslant abc(ab+bc+ac)\)
+  \end{enumerate}
+\end{problem}
+
+\begin{problem}[problems.ru 108474]
+  Пусть \(a,\, b,\, c\) -- длины сторон треугольника. Докажите неравенство \[\frac{a}{b+c-a}+\frac{b}{a+c-b}+\frac{c}{a+b-c}\geqslant3\]
+\end{problem}
+
+\hypertarget{Rearrangement Inequalities-3}{\begin{problem}
+  Даны положительные числа \(x,\, y,\, z\). Докажите неравенство \[\frac{x}{1+y^{2}}+\frac{y}{1+z^{2}}+\frac{z}{1+x^{2}}\geqslant\frac{x}{1+x^{2}}+\frac{y}{1+y^{2}}+\frac{z}{1+z^{2}}\]
+\end{problem}}
+
+\hypertarget{Rearrangement Inequalities-4}{\begin{problem}[Неравенство Несбитта]
+  Даны положительные числа \(a,\, b,\, c\). Докажите неравенство \[\frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\geqslant\frac{3}{2}\]
+\end{problem}}
+
+\begin{problem}[IMO 1995/2]
+  Пусть \(a,\, b,\, c\) -- положительные действительные числа такие, что \(abc=1\). Докажите неравенство \[\frac{1}{a^{3}(b+c)}+\frac{1}{b^{3}(a+c)}+\frac{1}{c^{3}(a+b)}\geqslant\frac{3}{2}\]
+\end{problem}
+
+\begin{problem}[German TST 2005/3/2]
+  Пусть \(a,\, b,\, c\) -- положительные действительные числа такие, что \(a+b+c=1\). Докажите неравенство \[\frac{1+a}{1-a}+\frac{1+b}{1-b}+\frac{1+c}{1-c}\leqslant2\left(\frac{b}{a}+\frac{c}{b}+\frac{a}{c}\right)\]
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  БОО \(a \geqslant b \geqslant c\), тогда заметим, что слева \hyperlink{Ordered Sum}{упорядоченная сумма}, а справа \hyperlink{Mixed Sum}{смешанная}, следовательно по \hyperlink{Rearrangement Inequality Generalization}{Обобщённому Транснеравенству}: \begin{enumerate}
+    \item \[\left.\begin{gathered}
+      a^{2} \geqslant b^{2} \geqslant c^{2} \\
+      a \geqslant b \geqslant c
+    \end{gathered}\right\}a^{3}+b^{3}+c^{3} \geqslant a^{2} \cdot b+b^{2} \cdot c+c^{2} \cdot a\]
+    \item \[\left.\begin{gathered}
+      a^{2} \geqslant b^{2} \geqslant c^{2} \\
+      a \geqslant b \geqslant c \\
+      a \geqslant b \geqslant c
+    \end{gathered}\right\}a^{4}+b^{4}+c^{4} \geqslant a^{2} \cdot b \cdot c+b^{2} \cdot c \cdot a+c^{2} \cdot a \cdot b\]
+    \item \[\left.\begin{gathered}
+      a^{2} \geqslant b^{2} \geqslant c^{2} \\
+      a^{2} \geqslant b^{2} \geqslant c^{2} \\
+      a \geqslant b \geqslant c
+    \end{gathered}\right\}a^{5}+b^{5}+c^{5} \geqslant a^{2} \cdot b^{2} \cdot c+b^{2} \cdot c^{2} \cdot a+c^{2} \cdot a^{2} \cdot b\]
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}
+  Так как числа являются сторонами треугольника и в любой треугольник можно вписать окружность, то можно рассмотреть отрезки от вершин до касания с вписанной окружностью, т.е. \[\left\{\begin{aligned}
+    & a=x+y \\
+    & b=x+z \\
+    & c=y+z
+  \end{aligned}\right.\Rightarrow\frac{a}{b+c-a}+\frac{b}{a+c-b}+\frac{c}{a+b-c}=\frac{x+y}{2z}+\frac{x+z}{2y}+\frac{y+z}{2x}\]
+  БОО \(x \geqslant y \geqslant z\), тогда из \hyperlink{Rearrangement Inequality}{транснеравенств} верно следующее: \begin{gather*}
+    \begin{gathered}
+      \frac{x+y}{2}\geqslant\frac{x+z}{2}\geqslant\frac{y+z}{2} \\
+      \frac{1}{z}\geqslant\frac{1}{y}\geqslant\frac{1}{x}
+    \end{gathered}\Rightarrow \\ \left.\begin{gathered}
+      \frac{x+y}{2z}+\frac{x+z}{2y}+\frac{y+z}{2x}\geqslant\frac{x+y}{2y}+\frac{x+z}{2x}+\frac{y+z}{2z} \\
+      \frac{x+y}{2z}+\frac{x+z}{2y}+\frac{y+z}{2x}\geqslant\frac{x+y}{2x}+\frac{x+z}{2z}+\frac{y+z}{2y}
+    \end{gathered}\right\} \\
+    \left\}\frac{a}{b+c-a}+\frac{b}{a+c-b}+\frac{c}{a+b-c}=\frac{x+y}{2z}+\frac{x+z}{2y}+\frac{y+z}{2x}\geqslant\frac{6}{2}=3\right.
+  \end{gather*}
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  Левая часть неравенства не является \hyperlink{Symmetrical Inequality}{симметричной}, поэтому нельзя сразу упорядочить \(x,y,z\), но правая -- да, и знаки между дробями напрямую зависят от знаков между \(x,y,z\), поэтому в теории она может послужить \hyperlink{Ordered Sum}{упорядоченной} или \hyperlink{Reverse Sum}{перевёрнутой суммой} в \hyperlink{Rearrangement Inequality}{транснеравенстве}.
+
+  Действительно, порядок возрастания \(x, y, z\) будет совпадать с порядком убывания \(\frac{1}{1+x^{2}}, \frac{1}{1+y^{2}}, \frac{1}{1+z^{2}}\), поэтому выражение справа будет являться \hyperlink{Reverse Sum}{перевёрнутой суммой}. А выражение слева возможно получить, потому что наборы множителей совпадают.
+\end{solution}
+
+\begin{solution}
+  БОО \(a \geqslant b \geqslant c\), тогда просто применим \hyperlink{Rearrangement Inequality}{транснеравенство}: \begin{gather*}
+    \begin{gathered}
+      a \geqslant b \geqslant c \\
+      \frac{1}{b+c}\geqslant\frac{1}{a+c}\geqslant\frac{1}{a+b}
+    \end{gathered}\Rightarrow\left.\begin{gathered}
+      \frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\geqslant\frac{b}{b+c}+\frac{c}{a+c}+\frac{a}{a+b} \\
+      \frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\geqslant\frac{c}{b+c}+\frac{a}{a+c}+\frac{b}{a+b}
+    \end{gathered}\right\} \\
+    \left\}\frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\geqslant\frac{\frac{b+c}{b+c}+\frac{a+c}{a+c}+\frac{a+b}{a+b}}{2}=\frac{3}{2}\right.
+  \end{gather*}
+\end{solution}
+
+\begin{solution}
+  Заменим, как \begin{gather*}
+    \left\{\begin{aligned}
+      & x=\frac{1}{a} \\
+      & y=\frac{1}{b} \\
+      & z=\frac{1}{c}
+    \end{aligned}\right. \Rightarrow xyz=1,\, \\
+    \frac{1}{a^{3}(b+c)}+\frac{1}{b^{3}(a+c)}+\frac{1}{c^{3}(a+b)}=\frac{x^{3}}{\frac{1}{y}+\frac{1}{z}}+\frac{y^{3}}{\frac{1}{x}+\frac{1}{z}}+\frac{z^{3}}{\frac{1}{x}+\frac{1}{y}} \\
+    \frac{x^{3}}{\frac{1}{y}+\frac{1}{z}}+\frac{y^{3}}{\frac{1}{x}+\frac{1}{z}}+\frac{z^{3}}{\frac{1}{x}+\frac{1}{y}}=\frac{x^{2}}{y+z}+\frac{y^{2}}{x+z}+\frac{z^{2}}{x+y}
+  \end{gather*}
+  Неравенство \hyperlink{Symmetrical Inequality}{симметрично}, поэтому БОО \(x \geqslant y \geqslant z\), дальше по \hyperlink{Rearrangement Inequality}{транснеравенствам}: \begin{gather*}
+    \begin{gathered}
+      x \geqslant y \geqslant z \\
+      \frac{x}{y+z}\geqslant\frac{y}{x+z}\geqslant\frac{z}{x+y}
+    \end{gathered} \Rightarrow \\ \left.\begin{gathered}
+      \frac{x^{2}}{y+z}+\frac{y^{2}}{x+z}+\frac{z^{2}}{x+y}\geqslant\frac{xy}{y+z}+\frac{yz}{x+z}+\frac{xz}{x+y} \\
+      \frac{x^{2}}{y+z}+\frac{y^{2}}{x+z}+\frac{z^{2}}{x+y}\geqslant\frac{xz}{y+z}+\frac{xy}{x+z}+\frac{yz}{x+y}
+    \end{gathered}\right\} \\
+    \left\}\frac{x^{2}}{y+z}+\frac{y^{2}}{x+z}+\frac{z^{2}}{x+y}\geqslant\frac{\overbrace{x+y+z}^{AM}}{2}\geqslant\frac{\overbrace{3\sqrt[3]{xyz}}^{GM}}{2}=\frac{3}{2}\right.
+  \end{gather*}
+\end{solution}
+
+\begin{solution}
+  Подставим \(a+b+c\) вместо единиц \[\frac{1+a}{1-a}+\frac{1+b}{1-b}+\frac{1+c}{1-c}=3+2\left(\frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\right)\]
+  Поэтому неравенство равносильно: \[\frac{ab}{c(b+c)}+\frac{ac}{b(a+b)}+\frac{bc}{a(a+c)}=\frac{b}{a}+\frac{a}{c}+\frac{c}{b}-\frac{a}{b+c}-\frac{b}{a+c}-\frac{c}{a+b}\geqslant\frac{3}{2}\]
+  Попытаемся провернуть такой же трюк, что и в \hyperlink{Rearrangement Inequalities-3}{\textbf{\textcolor{black}{№3.}}}, но на этот раз сами ограничим \hyperlink{Symmetrical Inequality}{симметричным} значением снизу.
+
+  Заметим, что порядок \(\frac{ab}{c}, \frac{ac}{b}, \frac{bc}{a}\) совпадает с порядком \(a+b, a+c, b+c\) (например, \(\frac{ab}{c}\geqslant\frac{ac}{b}\Leftrightarrow b\geqslant c\Leftrightarrow a+b\geqslant a+c\)), то есть обратен порядку \(\frac{1}{a+b}, \frac{1}{a+c}, \frac{1}{b+c}\), поэтому можно ограничить снизу с помощью \hyperlink{Reverse Sum}{перевёрнутой суммы}: \[\frac{ab}{c(b+c)}+\frac{ac}{b(a+b)}+\frac{bc}{a(a+c)}\geqslant\frac{ab}{c(a+b)}+\frac{ac}{b(a+c)}+\frac{bc}{a(b+c)}\]
+  А заменой \[\left\{\begin{aligned}
+    x=ab \\
+    y=bc \\
+    z=ac
+  \end{aligned}\right.\] всё сводится к \hyperlink{Rearrangement Inequalities-4}{\textbf{Неравенству Несбитта}}.
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Rearrangement Inequalities},title={Источники}]
+
+\end{document}

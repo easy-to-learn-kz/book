@@ -1,0 +1,44 @@
+# TeX build output
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.dvi
+*.nav
+*.snm
+*.vrb
+*-blx.bib
+*.pre
+_minted*/
+
+# book/build.py working folder
+book/_build/
+
+# Python
+__pycache__/
+*.pyc
+
+# drafts and old versions (never published)
+_versions/
+_replaced/
+_proposal/
+_frontmatter_preview/
+*.orig.*
+
+# editors and OS
+.DS_Store
+Thumbs.db
+*~
+.vscode/
+.idea/

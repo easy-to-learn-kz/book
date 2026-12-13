@@ -1,0 +1,243 @@
+\documentclass[10pt]{book}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+
+\begin{document}
+
+\chap{Неравенства о средних}{Уалихан Альнур}
+\begin{quote}
+Справедливое \textbf{неравенство} бывает только в математике
+\end{quote}
+
+Для начала, стоит упомянуть, что эти неравенства могут встречаться под разными именованиями, такие как неравенства Коши, AM-GM или, по-нашему, — неравенства о средних. В их состав входят 4 выражения, каждое являющиеся каким-то средним: квадратическим, арифметический, геометрический или гармоническим. Важно всегда помнить, что все эти неравенства выполняются только при положительных числах.
+
+Теперь же нырнем в теорию и поймём как они устроены. 
+
+\begin{center}
+    \textbf{Неравенства о средних}    
+\end{center}
+
+Для положительных чисел \(a_1, a_2, \ldots, a_n\) выполняются данные неравенства:
+\[\begin{aligned} \sqrt{\frac{a_1^2 + a_2^2 + \ldots + a_n^2}{n}} &\geq \frac{a_1 + a_2 + \ldots + a_n}{n}\\ &\geq \sqrt[n]{a_1 a_2 \ldots a_n} \geq \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \ldots + \frac{1}{a_n}}\end{aligned}\]
+Вот они, слева направо, QM AM GM и HM соответственно.
+Основным неравенством, поняв из ранее показанных названий, является AM-GM.
+
+Перейдём к доказательству:
+\[ \frac{a_1 + a_2 + \ldots + a_n}{n} \geq \sqrt[n]{a_1 a_2 \ldots a_n} \]
+\textbf{Доказательство AM-GM:}
+
+БОО пусть \(a_1\leq a_2\leq\cdots\leq a_n\). Из этого следует:
+\[ a_1 \leq \frac{a_1 + a_2 + \ldots + a_n}{n} \leq a_n\]
+Используем доказательство по индукции:
+
+Для случая когда \(n=1\), \(\text{GM}=a_1=\text{AM}\), поэтому неравенство верно. Для \(n=2\), так как \(\left(\sqrt{a}-\sqrt{b}\right)^2\geq 0\), то \[a-2\sqrt{ab}+b\geq 0\,,\]\[\frac{a+b}{2}\geq \sqrt{ab}\,.\]
+Следовательно неравенство GM-AM верно и для \(n=2\).
+
+\newpage
+
+Допустим, что для \(n=k\) неравенство верно, докажем для \(n=k+1\):
+\[\text{AM}=\frac{a_1+a_2+\cdots+a_{k+1}}{k+1}\,,\]\[\left(k+1\right)\text{AM}=a_1+a_2+\cdots+a_{k+1}\,,\]\[k\text{AM}=a_1+a_2+\cdots+a_{k+1}-\text{AM}=a_2+a_3+\cdots+a_k+\left(a_1+a_{k+1}-\text{AM}\right)\,,\]\[\text{AM}=\frac{a_2+a_3+\cdots+a_k+\left(a_1+a_{k+1}-\text{AM}\right)}{k}\,.\]
+
+По индукции следует, что \[\frac{a_2+a_3+\cdots+a_k+\left(a_1+a_{k+1}-\text{AM}\right)}{k}\geq \sqrt[k]{a_2a_3\cdots a_k\left(a_1+a_{k+1}-\text{AM}\right)}\,.\]
+
+Теперь, нам нужно доказать лемму, чтобы завершить индукцию. Вспомним, что \(a_1\leq\text{AM}\leq a_{k+1}\), что даёт нам \[\left(\text{AM}-a_1\right)\left(a_{k+1}-\text{AM}\right)\geq 0\,.\]
+
+Следовательно, \[\text{AM}\left(a_1+a_{k+1}-\text{AM}\right)-a_1a_{k+1}\geq0\,,\]\[a_1+a_{k+1}-\text{AM}\geq\frac{a_1a_{k+1}}{\text{AM}}\,.\]
+
+Тогда, подставляя это, получаем \[\begin{aligned}\text{AM}&\geq \sqrt[k]{a_2a_3\cdots a_k\left(a_1+a_{k+1}-\text{AM}\right)}\\ &\geq \sqrt[k]{a_2a_3\cdots a_k\cdot \frac{a_1a_{k+1}}{\text{AM}}}=\sqrt[k]{\frac{a_1a_2\cdots a_{k+1}}{\text{AM}}}\,,\end{aligned}\]
+
+\[\text{AM}^k\geq\frac{a_1a_2\cdots a_{k+1}}{\text{AM}}\,,\]\[\text{AM}=\frac{a_1+a_2+\cdots+a_{k+1}}{k+1}\geq \sqrt[k+1]{a_1a_2\cdots a_{k+1}}\,.\]
+
+С помощью математической индукции, утверждение верно для \(n=k+1\), так как было верно для \(n=k\), и было верно начиная с \(n=1\) и \(n=2\), тогда мы можем заключить, что это утверждение верно для всех \(n\in\mathbb{Z}^+\).
+
+\newpage
+
+\textbf{Доказательство QM-AM:} 
+
+База индукции \((n=2)\): \[\sqrt{\frac{x^2 + y^2}{2}} \geq \frac{x+y}{2} \Rightarrow 2(x^2 +y^2) \geq (x+y)^2\]
+Что верно.
+
+Пусть для \(n = k\) верно, докажем для \(n=k+1\):
+
+\[ \sqrt{\frac{a_1^2 + a_2^2 + \ldots + a_{n+1}^2}{n+1}} \geq \frac{a_1 + \ldots + a_{n+1}}{n+1} \Rightarrow \]
+\[ \Rightarrow (n+1)(a_1^2 + a_2^2 + \ldots + a_{n+1}^2)\geq (a_1 + \ldots + a_{n+1})^2\]
+\[\begin{aligned} (n+1)(a_1^2 + a_2^2 + \ldots + a_{n+1}^2) &= n(a_1^2 + a_2^2 + \ldots + a_n^2) + (a_1^2 + a_2^2 + \ldots + a_n^2)\\ &\quad + (n+1)a_{n+1}^2 \geq \end{aligned}\]
+\[ \geq (a_1 + a_2 + \ldots + a_n)^2 + 2(a_1 + a_2 + \ldots + a_n)a_{n+1} + a_{n+1}^2 = (a_1 + a_2 + \ldots + a_{n+1})^2\]
+
+Что и требовалось.
+
+\textbf{Доказательство GM-HM:} 
+
+\[\frac{a_1 + a_2 + \ldots + a_n}{n} \geq \sqrt[n]{a_1 a_2 \ldots a_{n}}\]
+Заменим \(a_i\) на \(\frac{1}{x_i}\):
+\[\frac{\frac{1}{x_1} + \frac{1}{x_2} + \ldots + \frac{1}{x_n}}{n} \geq \sqrt[n]{\frac{1}{x_1} \cdot \frac{1}{x_2} \cdot \ldots \cdot \frac{1}{x_n}}\]
+Перевернем дроби и получим:
+\[\sqrt[n]{x_1 x_2 \ldots x_n} \geq \frac{n}{\frac{1}{x_1} + \frac{1}{x_2} + \ldots + \frac{1}{x_n}}\]
+
+Что и требовалось.
+
+\newpage
+
+\example
+
+Для любых положительных действительных чисел \(a, b, c\) докажите неравенство \[a^2 + b^2 + c^2 \geq ab + bc + ac\]
+
+\textbf{Доказательство: } 
+
+По AM-GM следует, что \[ a^2 + b^2 + c^2 = \frac{a^2 + b^2}{2} + \frac{a^2 + c^2}{2} + \frac{b^2 + c^2}{2} \geq ab + bc + ac\]  
+
+\example
+
+Для любых положительных действительных чисел \(a, b, c\) докажите неравенство \[ (a+b)(b+c)(a+c) \geq 8abc \]
+
+\textbf{Доказательство: } 
+
+По AM-GM следует, что \[(a+b)(b+c)(a+c) = 8 \cdot \frac{a+b}{2} \cdot \frac{b+c}{2} \cdot \frac{a+c}{2} \geq 8 \cdot \sqrt{ab} \cdot \sqrt{bc} \cdot \sqrt{ac} = 8abc\] 
+
+\example
+
+Для любых положительных действительных чисел \(a, b, c\) докажите неравенство \[\frac{a}{b} + \frac{b}{c} + \frac{c}{a} \geq 3\]
+
+\textbf{Доказательство: } 
+
+По AM-GM следует, что \[\frac{a}{b} + \frac{b}{c} + \frac{c}{a} \geq 3 \sqrt[3]{\frac{a}{b} \cdot \frac{b}{c} \cdot \frac{c}{a}} = 3\]
+
+\needspace{8\baselineskip}
+\problems
+
+\begin{problem}[Неравенство Несбитта]
+Для любых положительных действительных чисел \(a, b, c\) докажите неравенство \[ \frac{a}{b+c} + \frac{b}{a+c} + \frac{c}{a+b} \geq \frac{3}{2}\]
+\end{problem}
+
+\begin{problem}
+Для любых положительных действительных чисел \(x, y\) докажите неравенство \[ \frac{x}{x^4 + y^2} + \frac{y}{x^2 + y^4} \leq \frac{1}{xy}\]
+\end{problem}
+
+\begin{note}
+Перед решением следующих задач, полезным будет знать, что иногда лучше сделать замену и упростить неравенство. Например, \textbf{(Осторожно подсказка!)}, в следующей задаче следует заменить \(ab + bc + ac\) на что-то, используя условие задачи. Дальнейшие задачи будут также требовать креативность.
+\end{note}
+
+\begin{problem}[ВсеРосс, 2001-2002, 10.5]
+Сумма положительных чисел \(a, b, c\) равна 3. Докажите, что \[ \sqrt{a} + \sqrt{b} + \sqrt{c} \geq ab + bc + ac\]
+\end{problem}
+
+\begin{problem}[Czech and Slovak, 2005]
+Произведение положительных чисел \(a, b, c\) равно 1. Докажите, что \[\frac{a}{(a+1)(b+1)}+\frac{b}{(b+1)(c+1)}+ \frac{c}{(c+1)(a+1)}\geq \frac{3}{4} \]
+\end{problem}
+
+\begin{problem}[IZhO, 2005, P4, Junior League]
+Для любых положительных действительных чисел \(a, b, c\) докажите неравенство \[\frac{c}{a+2b}+\frac{a}{b+2c}+\frac{b}{c+2a} \geq 1 \]
+\end{problem}
+
+\begin{problem}[JBMO, 2003]
+Пусть \(x, y, z > -1\). Докажите, что \[\frac{1+x^2}{1+y+z^2}+\frac{1+y^2}{1+z+x^2}+\frac{1+z^2}{1+x+y^2}\geq2\]
+\end{problem}
+
+\Square
+
+\newpage
+
+\begin{problem}[BMO, 2006]
+Пусть \(a,b,c > 0\) являются действительными положительными числами. Докажите, что \[ \frac{1}{a(b+1)} + \frac{1}{b(c+1)} + \frac{1}{c(a+1)} \geq \frac{3}{1 + abc}\]
+\end{problem}
+
+\begin{problem}[Tuymaada Junior League 2016]
+Неотрицательные числа \(a,b \text{ и } c\) удовлетворяют условию \(a^2+b^2+c^2 \geq 3\). Докажите неравенство \[(a+b+c)^3 \geq 9(ab+bc+ca)\]
+\end{problem}
+
+\begin{problem}[USAMO, 1997]
+Если \(a, b, c> 0\). Докажите что \[\frac{1}{a^3+b^3+abc}+\frac{1}{b^3+c^3+abc}+\frac{1}{c^3+a^3+abc} \leq \frac{1}{abc}\]
+\end{problem}
+\Square
+
+\solutions
+
+\begin{solution}
+      \[ \frac{a}{b+c} + \frac{b}{a+c} + \frac{c}{a+b} + 3 = \frac{a+b+c}{b+c} + \frac{a+b+c}{a+c} + \frac{a+b+c}{a+b} = \]
+\[ = (a+b+c)(\frac{1}{b+c} + \frac{1}{a+c} + \frac{1}{a+b}) \geq (a+b+c)(\frac{9}{\frac{b+c}{1} + \frac{a+c}{1} + \frac{a+b}{1}}) = \frac{9}{2}\]
+Отнимая 3 от первого и последнего получаем нужное.
+\end{solution}
+
+\begin{solution} 
+      Для начало по AM-GM следует, что \(x^4+y^2 \geq 2x^2y\) и \(x^2 + y^4 \geq 2xy^2\). 
+
+Тогда:
+\[ \frac{x}{x^4 + y^2} + \frac{y}{x^2 + y^4} \leq \frac{x}{2x^2y} + \frac{y}{2xy^2} = \frac{1}{2xy} + \frac{1}{2xy}= \frac{1}{xy}\]
+\end{solution}
+
+\begin{solution}
+      Из \(a+b+c = 3\) имеем: \[(a+b+c)^2 = 9 \Rightarrow ab + bc+ ac = \frac{9 - a^2 - b^2 - c^2}{2}\]
+Подставляем и получаем:
+\[2\sqrt{a} + 2\sqrt{b} + 2\sqrt{c} + a^2 + b^2 + c^2 \geq 9 \Rightarrow\]
+\[\Rightarrow \frac{(\sqrt{a} + \sqrt{a} + a^2)}{3} + \frac{(\sqrt{b} + \sqrt{b} + b^2)}{3} + \frac{(\sqrt{c} + \sqrt{c} + c^2)}{3} \geq a + b + c = 3\]
+Что и требовалось.
+\end{solution}
+
+\begin{solution}
+      Сделаем замену \(a = \frac{x}{y}, b = \frac{y}{z}, c = \frac{z}{x}\):
+\[ \frac{a}{(a+1)(b+1)}+\frac{b}{(b+1)(c+1)}+ \frac{c}{(c+1)(a+1)} = \frac{xz}{(x+y)(y+z)}+ \] 
+\[ +\frac{xy}{(x+z)(y+z)}+\frac{yz}{(x+y)(x+z)} \geq \frac{3}{4}\]
+Домножим на \(4(x+y)(x+z)(y+z)\):
+\[4(xz(x+z) + xy(x+y) + yz(y+z)) \geq 3(x^2y + x^2z +y^2x + y^2z + z^2x +z^2y + 2xyz) \]
+\[ (x^2z + y^2z) + (x^2y + z^2y) + (y^2x + z^2x) \geq 6xyz\]
+Последнее верно по AM-GM
+\end{solution}
+
+\newpage
+
+\begin{solution}
+ Обозначим \(a + 2b = x, b+ 2c = y, c+ 2a = z\). Тогда нетрудно решить эту систему линейных уравнений относительно «неизвестных» \(a, b, c\).
+      \[a=\frac{4}{9}z+\frac{1}{9}x-\frac{2}{9}y,\] 
+      \[ b=\frac{4}{9}x+\frac{1}{9}y-\frac{2}{9}z,\] 
+      \[ c=\frac{4}{9}y+\frac{1}{9}z-\frac{2}{9}x\]
+Теперь исходное неравенство можно переписать в виде:
+      \[\frac{4}{9}(\frac{y}{x}+\frac{z}{y}+\frac{x}{z})+\frac{1}{9}(\frac{z}{x}+\frac{x}{y}+\frac{y}{z})-3\cdot\frac{2}{9}\geq1\]
+Последнее неравенство верно по неравенству Коши.
+\end{solution}
+
+\begin{solution}
+ Используем, что \(2y \leq y^2 +1\):
+
+\[ \frac{1+x^2}{2(1+y+z^2)} \geq \frac{1+x^2}{(1+y^2) + 2(1+z^2)}\]
+
+Аналогично для остальных дробей, тогда сделаем замену \(a = 1 + x^2, b = 1+y^2, c = 1 + z^2\), тогда мы получаем:
+\[\frac{c}{a+2b}+\frac{a}{b+2c}+\frac{b}{c+2a} \geq 1 \]
+А это верно по прошлой задаче. 
+
+\textbf{Замечание:} После замены, числа \(a,b,c\)~--- положительные, поэтому применять AM-GM можно
+\end{solution}
+
+\begin{solution}
+ \(\frac{1}{a(1+b)}+\frac{1}{b(1+c)}+\frac{1}{c(1+a)}\geq \frac{3}{1+abc} \Longleftrightarrow
+\)\allowbreak\((1+abc)\Bigg(\frac{1}{a(1+b)}+\frac{1}{b(1+c)}+\frac{1}{c(1+a)}\Bigg)\geq 3\Longleftrightarrow\)\allowbreak\(\frac{1+abc}{a(1+b)}+\frac{1+abc}{b(1+c)}+\frac{1+abc}{c(1+a)}\geq 3\) \(\Longleftrightarrow \frac{1+abc}{a(1+b)}+1+\frac{1+abc}{b(1+c)}+1+\frac{1+abc}{c(1+a)}+1\geq 6\Longleftrightarrow\)
+\(\Longleftrightarrow \frac{1+abc+a+ab}{a(1+b)}+\frac{1+abc+b+bc}{b(1+c)}+\frac{1+abc+c+ac}{c(1+a)}\geq 6\Longleftrightarrow\)\allowbreak\(\frac{1+a+ab(1+c)}{a(1+b)}+\frac{1+b+bc(1+a)}{b(1+c)}+\frac{1+c+ac(1+b)}{c(1+a)}\geq 6\Longleftrightarrow\)\allowbreak\(\frac{1+a}{a(1+b)}+\frac{ab(1+c)}{a(1+b)}+\frac{1+b}{b(1+c)}+\frac{bc(1+a)}{b(1+c)}+\frac{1+c}{c(1+a)}+\frac{ac(1+b)}{c(1+a)}\geq 6\Longleftrightarrow\)
+\(\Longleftrightarrow \frac{1+a}{a(1+b)}+\frac{b(1+c)}{(1+b)}+\frac{1+b}{b(1+c)}+\frac{c(1+a)}{(1+c)}+\frac{1+c}{c(1+a)}+\frac{a(1+b)}{(1+a)}\geq 6\Longleftrightarrow\)\allowbreak\(\frac{1+a}{a(1+b)}+\frac{b(1+c)}{(1+b)}+\frac{1+b}{b(1+c)}+\frac{c(1+a)}{(1+c)}+\frac{1+c}{c(1+a)}+\frac{a(1+b)}{(1+a)}\geq\)\allowbreak\(6\sqrt[6]{ \frac{1+a}{a(1+b)}\cdot\frac{b(1+c)}{(1+b)}\cdot\frac{1+b}{b(1+c)}\cdot\frac{c(1+a)}{(1+c)}\cdot\frac{1+c}{c(1+a)}\cdot\frac{a(1+b)}{(1+a)}}=6\)
+\end{solution}
+
+\newpage
+
+\begin{solution}
+ Заменим \(a+b+c\) на \(\sqrt{(a+b+c)^2}\):
+\[(a+b+c)^3 =\sqrt{((a^2+b^2+c^2)+(ab+bc+ca)+(ab+bc+ca))^3} \geq\]
+\[\geq \sqrt{27(a^2+b^2+c^2)(ab+bc+ca)^2} \geq\]
+\[\geq \sqrt{81(ab+bc+ca)^2}= 9(ab+bc+ca)\]
+\end{solution}
+
+\begin{solution}
+ По AM-GM \(a^{2}+b^{2} \geq 2ab\), поэтому \(a^{2}-ab+b^{2} \geq ab\) и \[a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2}) \geq ab(a+b)\]
+Значит, \[\frac{1}{a^{3}+b^{3}+abc} \leq \frac{1}{ab(a+b)+abc}=\frac{1}{ab(a+b+c)}=\frac{c}{abc(a+b+c)}\]
+Аналогично для двух других дробей. Складывая три неравенства, получаем:
+\[\frac{1}{a^{3}+b^{3}+abc}+\frac{1}{b^{3}+c^{3}+abc}+\frac{1}{c^{3}+a^{3}+abc} \leq \frac{a+b+c}{abc(a+b+c)}=\frac{1}{abc}\]
+Поэтому, \(\frac{1}{a^{3}+b^{3}+abc}+\frac{1}{b^{3}+c^{3}+abc}+\frac{1}{c^{3}+a^{3}+abc} \leq \frac{1}{abc}\)
+\end{solution}
+
+\newpage
+
+\sect{Источники}
+
+\begin{enumerate}
+\item Inequalities Ozgur Kircak
+\item \href{https://artofproblemsolving.com/}{Сайт ArtofProblemSolving}
+\end{enumerate}
+
+\end{document}

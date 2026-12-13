@@ -1,0 +1,630 @@
+\documentclass[10pt]{book}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{ФСУ и факториалы}{Сахипов Амир}
+
+
+
+% removed draft note (TG 8689)
+% \textbf{Коммент от глав. редактора (Эрика):} 
+% Эту статью мы адаптировали одной из последних, и из-за формулировок, встречающихся в тексте, я попросил одного из членов редакторского коллектива (\textit{Уалихана Альнура}) написать полноценную главу (чьё название на момент редактуры данной главы ещё не определено, надеюсь вы сможете понять, о чём я говорю), чтобы у вас, мои дорогие читатели, не возникало конфуза при чтении сего шедевра. Наслаждайтесь!
+
+% \newpage (separated the removed note, TG 8689)
+
+\addcontentsline{toc}{section}{Формулы сокращённого умножения}
+\sect{Формулы сокращённого умножения}
+
+\hypertarget{Algebraic Identitites}{\textbf{Формулы Сокращённого Умножения (ФСУ)}} -- это частные случаи
+перемножения \hyperlink{Polynomial}{многочленов}. А именно это следующие тождества: \begin{itemize}
+  \item \textit{Квадрат суммы/разности:} \[(a \pm b)^{2}=a^{2}\pm2ab+b^{2}\]
+  \item \hypertarget{Difference of squares}{\textit{Разность квадратов:}} \[(a-b)(a+b)=a^{2}-b^{2}\]
+  \item \hypertarget{Cube of sum/difference}{\textit{Куб суммы/разности:}} \[(a \pm b)^{3}=a^{3}\pm3a^{2}b+3ab^{2} \pm b^{3}\]
+  \item \textit{Сумма/разность кубов:} \[(a \pm b)(a^{2} \mp ab+b^{2})=a^{3} \pm b^{3}\]
+  \item \textit{Квадрат трёхчлена:} \[(a+b+c)^{2}=a^{2}+b^{2}+c^{2}+2ab+2ac+2bc\]
+\end{itemize}
+
+Например, докажем первую формулу по правилу умножения многочлена на многочлен: \[(a+b)^{2}=(a+b)(a+b)=a \cdot a+a \cdot b+b \cdot a+b \cdot b=a^{2}+2ab+b^{2}\]
+Случай с минусом доказывается, заменив \(b\) на \(-b\).
+
+Доказательство остальных формул предоставляется читателю в качестве упражнения.
+
+\begin{figure}[H]
+  \centering
+  \begin{asy}
+    unitsize(1cm);
+    defaultpen(linewidth(2bp));
+
+    filldraw(scale(3)*unitsquare, gray+opacity(0.5));
+    filldraw(shift(1,1)*scale(2)*unitsquare, white);
+
+    draw((0,1)--(1,1), dashed+linewidth(0.5bp));
+
+    label("\(a\)", (0,0)--(3,0), S);
+    label("\(b\)", (1,3)--(3,3), N);
+    label("\(b\)", (1,1)--(1,3), W);
+    label("\(b\)", (3,1)--(3,3), E);
+    label("\(a-b\)", (0,3)--(1,3), N);
+    label("\(a-b\)", (3,0)--(3,1), E);
+    label("\(a-b\)", (0,0)--(0,1), W, invisible);
+  \end{asy}
+  \caption*{Геометрическая репрезентация разности квадратов}
+\end{figure}
+
+\newpage
+
+\example
+
+\hspace{2mm} Найдите сумму первых \(n\) нечётных чисел: \[1+3+\ldots+(2n-3)+(2n-1)\]
+
+{\large \textbf{Первое решение:}}
+
+\vspace{0.5em}
+
+\(2k-1\) это \(k\)-ое нечётное число. Несложно проверить, что \[2k-1 = k^2 - (k-1)^2\] по формуле \hyperlink{Difference of squares}{разности квадратов}, поэтому данная сумма равна \[(1^{2}-0^{2})+(2^{2}-1^{2})+\ldots+(n^{2}-(n-1)^{2})=n^{2}\]
+
+{\large \textbf{Второе решение:}}
+
+\vspace{0.5em}
+
+Разрежем квадрат со стороной \(n\) на \(n\) частей, как показано на рисунке. Заметим, что площадь \(k\)-той части равна \(2k-1\) единиц площади (поскольку каждую часть она увеличивается на \(2\)), а площадь всего квадрата равна \(n^{2}\). Поскольку площадь фигуры равна сумме площадей составляющих её частей, задача решена.
+
+\begin{center}
+  \begin{asy}
+    unitsize(1cm);
+
+    for(int i=0; i<5; ++i){
+      draw(shift(0,i)*scale(5-i)*unitsquare);}
+    draw(brace((-0.1,0),(-0.1,5)));
+
+    label("\(1\)", (0,5)--(1,5), N);
+    label("\(1\)", ((0,4)+(1,5))/2);
+    label("\(2\)", (1,5)--(2,5), N);
+    label("\(3\)", ((1,3)+(2,4))/2);
+    label("\(3\)", (2,5)--(3,5), N);
+    label("\(5\)", ((2,2)+(3,3))/2);
+    label("\(\ldots\)", (3,5)--(4,5), N);
+    label("\(\ldots\)", ((3,1)+(4,2))/2);
+    label("\(n\)", (4,5)--(5,5), N);
+    label("\(2n-1\)", ((3.75,0)+(4.75,1))/2);
+    label("\(n\)", (-1.1,2.5));
+    label("\(n\)", (6.1,2.5), invisible);
+  \end{asy}
+\end{center}
+
+\newpage
+
+\example
+
+\hspace{2mm} Докажите, что при любом натуральном \(n\), произведение \(n\) чисел \[\left(1+\frac{1}{3}\right)\cdot\left(1+\frac{1}{8}\right)\cdot\left(1+\frac{1}{15}\right)\cdot\ldots\cdot\left(1+\frac{1}{n^2+2n}\right)\] не превосходит \(2\).
+
+Заметим, что \[1+\frac{1}{k^{2}+2k}=\frac{k^2+2k+1}{k^2+2k}=\frac{(k+1)^2}{k(k+2)}\] т.е. выражение превращается в \[\frac{2\cdot2}{1\cdot3}\cdot\frac{3\cdot3}{2\cdot4}\cdot\frac{4\cdot4}{3\cdot5}\cdot\ldots\cdot\frac{(n+1)\cdot(n+1)}{n\cdot(n+2)}=2\cdot\frac{n+1}{n+2}<2\]
+
+\medskip
+
+\example
+
+Решить систему уравнений: \[\left\{\begin{aligned}
+  & x^{2}+4x=7-5y \\
+  & y^{2}+2x=9y-20
+\end{aligned}\right.\]
+
+Сложим данные уравнения и перенесём слагаемые параллельно собрав квадраты:\[(x^{2}+6x+9)+(y^{2}-4y+4)=0 \Leftrightarrow (x+3)^{2} + (y-2)^{2}=0 \Leftrightarrow (x,y)=(-3,2)\]
+{\emergencystretch=2em Поскольку суммирование не \textbf{равносильный переход}, проверяем, что \((-3,2)\) удовлетворяет системе.\par}  
+
+\problems
+
+\begin{problem}
+  Вычислите сумму: \[1+2+3+\ldots+n\]
+\end{problem}
+
+\begin{problem}[Олимпиада Смагулова 2021-22/6-7/15]
+  Пусть \(f(x)=x^2+3x+2\). Вычислите \[\left(1-\frac{2}{f(1)}\right)\cdot\left(1-\frac{2}{f(2)}\right)\cdot\left(1-\frac{2}{f(3)}\right)\cdot\ldots\cdot\left(1-\frac{2}{f(2019)}\right)\]
+\end{problem}
+
+\begin{problem}[РО РК обл 2012/9/1]
+  Найдите все вещественные решения уравнения: \[(x+y)^2=(x+1)(y-1)\]
+\end{problem}
+
+\begin{problem}
+  Найдите максимум выражения: \[-3x^{2}+12x+8\]
+\end{problem}
+
+\begin{problem}
+  Разложите на множители: \[19x^{3}+54x^{2}+36x+8\]
+\end{problem}
+
+\begin{problem}
+  Решите систему уравнений: \[\left\{\begin{aligned}
+    & x+y=2 \\
+    & xy-z^{2}=1
+  \end{aligned}\right.\]
+\end{problem}
+
+\begin{problem}[РО РК район 2001-02/9/1]
+  Докажите, что если \(\sqrt[3]{a}+\sqrt[3]{b}+\sqrt[3]{c}=0\), то \[(a+b+c)^3=27abc\]
+\end{problem}
+
+\begin{problem}[Олимпиада Смагулова 2021-22/6-7/8]
+  Назовём натуральное число \textit{особым}, если оно представимо в виде \(m^{2}+2n^{2}\), где \(m\) и \(n\) -- целые числа. Докажите, что произведение двух особых чисел также \textit{особое}.
+\end{problem}
+
+\begin{problem}
+  Вычислите сумму: \[\frac{1}{\sqrt{1}+\sqrt{2}}+\frac{1}{\sqrt{2}+\sqrt{3}}+\frac{1}{\sqrt{3}+\sqrt{4}}+\ldots+\frac{1}{\sqrt{99}+\sqrt{100}}\]
+\end{problem}
+
+\begin{problem}[Алфутова, Устинов 06.082г]
+  Разложите на множители: \[a^{3}+b^{3}+c^{3}-3abc\]
+\end{problem}
+
+\Square
+
+\begin{problem}[Плехановская 2021-22/8-11/1]
+  Набор, состоящий из чисел \(a,\, b,\, c\), заменили на набор \(a^{4}-2b^{2},\, b^{4}-2c^{2},\, c^{4}-2a^{2}\). В результате получившийся набор совпал с исходным. Найдите числа \(a,\, b,\, c\), если их сумма равна \(-3\).
+\end{problem}
+
+\begin{problem}[РО РК район 2019-20/9/2]
+  Найдите все натуральные числа \(n\) такие, что число \[n^{4}-2n^{3}+23n^{2}-22n+16\] является полным квадратом.
+\end{problem}
+
+\begin{problem}[Эстония 2021-22/10/F13]
+  Вычислите сумму: \[\sqrt{1+\frac{1}{1^{2}}+\frac{1}{2^{2}}}+\sqrt{1+\frac{1}{2^{2}}+\frac{1}{3^{2}}}+\ldots+\sqrt{1+\frac{1}{2021^{2}}+\frac{1}{2022^{2}}}\]
+\end{problem}
+
+\begin{problem}[РО РК обл 2016/10/1]
+  Найдите все такие четвёрки целых чисел \((a,b,c,d)\), что \[2a^{2}+2c^{2}+2ac+3b^{2}+3d^{2}=6bd+11\] причём \(a \geqslant b \geqslant c \geqslant d\).
+\end{problem}
+
+\begin{problem}[ВсОШ 1993/9/1]
+  Натуральное число \(n\) таково, что числа \(2n+1\) и \(3n+1\) являются квадратами. Может ли при этом число \(5n+3\) быть простым?
+\end{problem}
+
+\begin{problem}[РО РК обл 2012/9/6]
+  Докажите, что если рациональные числа \(a\) и \(b\) удовлетворяют соотношению: \[a^{5}+b^{5}=2a^{2}b^{2}\] то число \(1-ab\) является квадратом рационального числа.
+\end{problem}
+
+\begin{problem}
+  Набор чисел \(a_{0},\, a_{1},\, \ldots,\, a_{n}\) удовлетворяет условиям: \[a_0=0,\; \forall\, i\in\{0, 1, \ldots, n-1\}: 0 \leqslant a_{i+1}-a_{i}\leqslant1\]
+  Докажите неравенство \[a_{1}^{3}+a_{2}^{3}+\ldots+a_{n}^{3}\leqslant(a_{1}+a_{2}+\ldots+a_{n})^{2}\]
+\end{problem}
+
+\begin{problem}[РО РК 2020/9/2]
+  Пусть \(1 \leqslant x_{1},\, x_{2},\, \ldots,\, x_{n}\leqslant160\) -- такие действительные числа, что для любых целых \(1\leqslant i<j<k \leqslant n\) выполнено: \[x_{i}^{2}+x_{j}^{2}+x_{k}^{2}\geqslant2x_{i}x_{j}+2x_{i}x_{k}+2x_{j}x_{k}\]
+  Найдите наибольшее возможное значение \(n\).
+\end{problem}
+
+\begin{problem}[IMO SL 2021 N1]
+  Найдите все натуральные \(n\), для которых существует пара \((a,b)\) натуральных чисел, такая что \(a^{2}+b+3\) не делится ни на один куб простого числа и \[n=\frac{ab+3b+8}{a^{2}+b+3}\]
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  Заметим, что из \hyperlink{Difference of squares}{разности квадратов} \(\boxed{k=\frac{(k+1)^{2}-k^{2}}{2}-\frac{1}{2}}\), тогда: \setlength{\multlinegap}{0pt}\begin{multline*}
+    1+2+\ldots+n=\left(\frac{2^{2}-1^{2}}{2}-\frac{1}{2}\right)+\left(\frac{3^{2}-2^{2}}{2}-\frac{1}{2}\right)+ \\ +\ldots+\left(\frac{(n+1)^{2}-n^{2}}{2}-\frac{1}{2}\right)= \\
+    =\frac{(n+1)^{2}-1^{2}}{2}-\frac{n}{2}=\frac{(n^{2}+2n+1)-1-n}{2}=\boxed{\frac{n(n+1)}{2}}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  Просто рассмотрим по отдельности каждый скобку: \begin{multline*}
+    1-\frac{2}{f(x)}=1-\frac{2}{x^{2}+3x+2}=\frac{x^{2}+3x}{(x+1)(x+2)}=\frac{x(x+3)}{(x+1)(x+2)} \Rightarrow \\
+    \Rightarrow \left(1-\frac{2}{f(1)}\right)\cdot\left(1-\frac{2}{f(2)}\right)\cdot\left(1-\frac{2}{f(3)}\right)\cdot\ldots\cdot\left(1-\frac{2}{f(2019)}\right)= \\
+    =\frac{1\cdot4}{2\cdot3}\cdot\frac{2\cdot5}{3\cdot4}\cdot\frac{3\cdot6}{4\cdot5}\cdot\ldots\cdot\frac{2019\cdot2022}{2020\cdot2021}=\frac{1}{3}\cdot\frac{2022}{2020}=\boxed{\frac{337}{1010}}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \((x,y)=(-1,1)\)
+  \begin{gather*}
+    \begin{aligned}
+      (x+y)^{2} &=(x+1)(y-1) \\
+      x^{2}+2xy+y^{2} &=xy-x+y-1
+    \end{aligned} \\
+    \begin{aligned}
+      0 &=x^{2}+xy+y^{2}+x-y+1 \\
+      0 &=2x^{2}+2xy+2y^{2}+2x-2y+2 \\
+      0 &=(x^{2}+2xy+y^{2})+(x^{2}+2x+1)+(y^{2}-2y+1) \\
+      0 &=(x+y)^{2}+(x+1)^{2}+(y-1)^{2}
+    \end{aligned} \\
+    \left\{\begin{aligned}
+      & x+y=0 \\
+      & x+1=0 \\
+      & y-1=0
+    \end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}
+      & x=-1 \\
+      & y=1
+    \end{aligned}\right.
+  \end{gather*}
+\end{solution}
+
+\begin{solution}
+  Попытаемся собрать квадрат, т.к. он неотрицателен при любых \(x\): \[-3x^{2}+12x+8=-3(x^{2}-2\cdot2 \cdot x+2^{2})+20=-3(x-2)^{2}+20\leqslant-3\cdot0+20=\boxed{20}\]
+  Максимум достигается при \(x=2\).
+\end{solution}
+
+\begin{solution}
+  Мы видим куб в выражении, поэтому сразу понятно, что надо собрать \hyperlink{Cube of sum/difference}{куб суммы или разности}
+  \begin{multline*}
+    19x^{3}+54x^{2}+36x+8=((3x)^{3}+3\cdot2\cdot(3x)^{2}+3\cdot2^{2} \cdot(3x)+2^{3})-(2x)^{3}= \\
+    =((3x+2)-2x)((3x+2)^{2}+(3x+2)\cdot2x+(2x)^{2})=\boxed{(x+2)(19x^{2}+16x+4)}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \((x,y,z)=(1,1,0)\)
+
+  Заметим, что \[0=2^{2}-4\cdot1=(x+y)^{2}-4(xy-z^{2})=(x-y)^{2}+4z^{2}\Leftrightarrow\left\{\begin{aligned}
+    & x=y \\
+    & z=0
+  \end{aligned}\right.\]
+  Используя это и \(x+y=2\) получаем, что \((x,y,z)=(1,1,0)\). Сделав проверку понимаем, что это единственное верное решение.
+\end{solution}
+
+\begin{solution}
+  \begin{align*}
+    \sqrt[3]{a}+\sqrt[3]{b}+\sqrt[3]{c} &=0 \\
+    \sqrt[3]{a}+\sqrt[3]{b} &=-\sqrt[3]{c} \\
+    (\sqrt[3]{a}+\sqrt[3]{b})^{3} &=(-\sqrt[3]{c})^{3} \\
+    (\sqrt[3]{a})^{3}+3\cdot(\sqrt[3]{a})^{2}\cdot\sqrt[3]{b}+3\cdot\sqrt[3]{a}\cdot(\sqrt[3]{b})^{2}+(\sqrt[3]{b})^{3} &= -c \\
+    a+3\sqrt[3]{ab}(\sqrt[3]{a}+\sqrt[3]{b})+b &= -c \\
+    a+b+c &=3\sqrt[3]{abc} \\
+    (a+b+c)^{3} &=27abc
+  \end{align*}
+\end{solution}
+
+\begin{solution}
+  Рассмотрим \(2\) \textit{особых} числа и их произведение: \begin{multline*}
+    (m^{2}+2n^{2})(k^{2}+2l^{2})=m^{2} \cdot k^{2}+m^{2} \cdot 2l^{2}+2n^{2} \cdot k^{2}+2n^{2} \cdot 2l^{2}= \\
+    =(mk)^{2}+4mnkl+4(nl)^{2}+2((nk)^{2}-2mnkl+(ml)^{2})= \\ =(mk+2nl)^{2}+2(nk-ml)^{2} \\
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  Выразим каждую дробь по отдельности \begin{multline*}\frac{1}{\sqrt{i}+\sqrt{i+1}}=\frac{\sqrt{i+1}-\sqrt{i}}{(\sqrt{i+1}+\sqrt{i})(\sqrt{i+1}-\sqrt{i})}= \\ =\frac{\sqrt{i+1}-\sqrt{i}}{(\sqrt{i+1})^{2}-(\sqrt{i})^{2}}=\sqrt{i+1}-\sqrt{i}\end{multline*}
+  Суммируя это равенство для \(i\) от \(1\) до \(99\), получаем, что искомая сумма равна: \[(\sqrt{2}-\sqrt{1})+(\sqrt{3}-\sqrt{2})+\ldots+(\sqrt{100}-\sqrt{99})=\sqrt{100}-\sqrt{1}=9\]
+\end{solution}
+
+\begin{solution}
+  \begin{multline*}
+    a^{3}+b^{3}+c^{3}-3abc=((a+b)^{3}-3ab(a+b))+c^{3}-3abc= \\
+    =((a+b)+c)((a+b)^{2}-(a+b)c+c^{2})-3ab(a+b+c)= \\
+    =(a+b+c)((a^{2}+2ab+b^{2})-(ac+bc)+c^{2}-3ab)= \\
+    =\boxed{(a+b+c)(a^{2}+b^{2}+c^{2}-ab-ac-bc)}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \((a,b,c)=(-1,-1,-1)\)
+
+  Если наборы совпадают, то равны их суммы, то есть \begin{align*}
+    (a^{4}-2b^{2})+(b^{4}-2c^{2})+(c^{4}-2a^{2})=a+b+c &=-3 \\
+    (a^{4}-2a^{2}+1)+(b^{4}-2b^{2}+1)+(c^{4}-2c^{2}+1) &=0 \\
+    (a^{2}-1)^{2}+(b^{2}-1)^{2}+(c^{2}-1)^{2} &=0
+  \end{align*}
+  Получаем, что \(|a|=|b|=|c|=1\). Учитывая, что их сумма равна \(-3\), получаем \((a,b,c)=(-1,-1,-1)\).
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \(n=1,2,7\)
+
+  Пусть это число равно \(a^{2}\). Заметим, что выражение собирается как
+  \begin{multline*}
+    a^{2}=n^{4}-2n^{3}+23n^{2}-22n+16= \\
+    ((n^{2})^{2}+(-n)^{2}+11^{2}+2 \cdot n^{2}\cdot(-n)+2\cdot(-n)\cdot11+2 \cdot n^{2}\cdot11)-105= \\
+    =(n^{2}-n+11)^{2}-105
+  \end{multline*} Далее можно решать двумя способами:
+
+  \vspace{0.5em}
+
+  {\large \textbf{Первый способ:}}
+
+  \vspace{0.5em}
+  
+  Заметим, что при \(n\geqslant8\), \(a^{2}\) лежит между двумя полными квадратами: \[(n^{2}-n+11)^{2}>\underbrace{(n^{2}-n+11)^{2}-105}_{a^{2}}>(n^{2}-n+10)^{2}\]
+  А так как это последовательные квадраты и между ними есть ещё один полный квадрат, противоречие. Следовательно, \(n\leqslant7\). Подставляя значения \(n\) и проверяя получился ли квадрат, получаем ответы.
+
+  \vspace{0.5em}
+
+  {\large \textbf{Второй способ:}}
+
+  \vspace{0.5em}
+  
+  Пусть \(b=n^{2}-n+11\), тогда имеем диофантово уравнение: \[a^{2}=b^{2}-105\Leftrightarrow(b-a)(b+a)=105\]
+  Заметим, что \(b-a\) -- натуральное число, которое делит \(105\), при этом оно меньше \(a+b\). С учётом этого, разбираем \(4\) системы уравнений, где \((b-a)={1,3,5,7}\), а после нахождения \(b\) решаем квадратные уравнения для \(n\) и получаем ответы.
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} \(2022-\frac{1}{2022}\)
+
+  Как и все разы до, рассмотрим каждое слагаемое отдельности: \begin{multline*}
+    \sqrt{1+\frac{1}{i^{2}}+\frac{1}{(i+1)^{2}}}=\frac{\sqrt{i^{2}(i+1)^{2}+(i+1)^{2}+i^{2}}}{i(i+1)}= \\
+    =\frac{\sqrt{(i^{2})^{2}+i^{2}+1+2 \cdot i^{2} \cdot i+2 \cdot i^{2}\cdot1+2 \cdot i\cdot1}}{i(i+1)}=\frac{i^{2}+i+1}{i(i+1)}= \\
+    =1+\frac{1}{i(i+1)}=1+\frac{1}{i}-\frac{1}{i+1}
+  \end{multline*} дальше, также как и все разы до, подставим в оригинальное и посокращаем \begin{multline*}
+    \sqrt{1+\frac{1}{1^{2}}+\frac{1}{2^{2}}}+\sqrt{1+\frac{1}{2^{2}}+\frac{1}{3^{2}}}+\ldots+\sqrt{1+\frac{1}{2021^{2}}+\frac{1}{2022^{2}}}= \\
+    =\left(1+\frac{1}{1}-\frac{1}{2}\right)+\left(1+\frac{1}{2}-\frac{1}{3}\right)+\ldots+\left(1+\frac{1}{2021}-\frac{1}{2022}\right)= \\ =2021+\frac{1}{1}-\frac{1}{2022}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \[(a,b,c,d)=\left[\begin{aligned}
+    & (2,-1,-2,-2) \\
+    & (2,-2,-2,-3) \\
+    & (2,0,0,-1) \\
+    & (2,1,0,0) \\
+    & (0,-2,-2,-3) \\
+    & (0,-1,-2,-2)
+  \end{aligned}\right.\]
+  Заметим, что \[2a^{2}+2c^{2}+2ac+3b^2+3d^2=6bd+11\Leftrightarrow(a+c)^{2}+a^{2}+c^{2}+3(b-d)^{2}=11\]
+  Если \(b=d\), тогда уравнение примет вид \[2(a^{2}+ac+c^{2})=11\] где слева чётное число, а правая нечётное -- противоречие.
+  
+  Если \(|b-d|\geqslant2\), тогда \[11=(a+c)^{2}+a^{2}+c^{2}+3(b-d)^{2}\geqslant0+0+0+3\cdot4=12\Contradiction\]
+  Следовательно, \(|b-d|=1\). Получаем аналогичное равенство, где подобным образом перебираем случаи и получаем ответы выше.
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  Допустим да, тогда если \(2n+1=k^{2}\) и \(3n+1=m^{2}\), то из \hyperlink{Difference of squares}{разности квадратов} \[5n+3=4(2n+1)-(3n+1)=4k^{2}-m^{2}=(2k-m)(2k+m)\] является составным, если \(2k-m\neq1\).  
+  
+  В противном случае \(5n+3=2m+1\), тогда \[0\leqslant(m-1)^{2}=m^{2}-(2m+1)+2=(3n+1)-(5n+3)+2=-2n<0\Contradiction\]
+\end{solution}
+
+\begin{solution}
+  Случай с \(a=0\) -- тривиален, поэтому будем полагать, что \(a\neq0\) и на него можно делить и умножать, тогда \begin{align*}
+    a^{5}+b^{5} &=2a^{2}b^{2} \\
+    a^{5}b+b^{6} &=2a^{2}b^{3} \\
+    b^{6}-2a^{2}b^{3} &=-a^{5}b \\
+    (b^{3})^{2}-2 \cdot a^{2} \cdot b^{3}+(a^{2})^{2} &=a^{4}-a^{5}b \\
+    (b^{3}-a^{2})^{2} &=(a^{2})^{2}(1-ab) \\
+    \left(\frac{b^{3}-a^{2}}{a^{2}}\right)^{2} &=1-ab
+  \end{align*} 
+\end{solution}
+
+\begin{solution}
+  Докажем утверждение \hyperlink{Induction}{методом математической индукции}. Для \(n=1\) оно очевидно. Предположим, что неравенство доказано для \(k\) чисел. Проверим его и для \(k+1\) числа.
+  
+  Пусть сумма от \(a_{0}\) до \(a_{k}\) это \(s\), а сумма их кубов -- \(s_{3}\), согласно предположению: \[(s+a_{k+1})^{2}=a_{k+1}^{2}+2 \cdot a_{k+1} \cdot s+s^{2} \geqslant a_{k+1}^{2}+2 \cdot a_{k+1} \cdot s+s_{3}\]
+  Таким образом, достаточно проверить, что \[a_{k+1}^{2}+2a_{k+1}s \geqslant a_{k+1}^{3} \Leftrightarrow a_{k+1}+2s \geqslant a_{k+1}^{2}\]
+  Для доказательства последнего утверждения заметим, что из \hyperlink{Difference of squares}{разности квадратов} \[a_{i+1}+a_{i}\geqslant(a_{i+1}+a_{i})(a_{i+1}-a_{i})=a_{i+1}^{2}-a_{i}^{2}\]
+  Суммируя полученные неравенства по всем \(i\) от \(0\) до \(k\), придём к неравенству: \begin{multline*}
+    a_{k+1}+2s=(a_{k+1}+a_{k})+(a_{k}+a_{k-1})+\ldots+(a_{1}+a_{0})\geqslant \\
+    \geqslant(a_{k+1}^{2}-a_{k}^{2})+(a_{k}^{2}-a_{k-1}^{2})+\ldots+(a_{1}^{2}-a_{0}^{2})=a_{k+1}^{2}-a_{0}^{2}=a_{k+1}^{2}
+  \end{multline*} что и требовалось.
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} \(6\)
+
+  БОО \(160 \geqslant x_{n}\geqslant\ldots\geqslant x_{2} \geqslant x_{1}\geqslant1\). Для последующего решения понадобится следующая \textit{Лемма}:
+  
+  \textit{Пусть для положительных чисел \(a \geqslant b \geqslant c\) выполняется неравенство: \[a^{2}+b^{2}+c^{2}\geqslant2ab+2ac+2bc\] тогда \(\sqrt{a}\geqslant\sqrt{b}+\sqrt{c}\).}
+  
+  Действительно, из условия следует, что \begin{gather*}
+    \begin{aligned}a^{2}+(-b)^{2}+(-c)^{2}+2 \cdot a\cdot(-b)+2 \cdot a\cdot(-c)+{}& \\
+    +2\cdot(-b)\cdot(-c)&\geqslant2bc+2\cdot(-b)\cdot(-c)\end{aligned} \\
+    (a-b-c)^{2}\geqslant4bc\Leftrightarrow\left[\begin{aligned}
+      & a-b-c\geqslant2\sqrt{bc} \\
+      & b+c-a\geqslant2\sqrt{bc}
+    \end{aligned}\right.\Leftrightarrow \\ \Leftrightarrow\left[\begin{aligned}
+      & a\geqslant(\sqrt{b})^{2}+2\cdot\sqrt{b}\cdot\sqrt{c}+(\sqrt{c})^{2} \\
+      & 2\sqrt{bc}>c \geqslant b+c-a\geqslant2\sqrt{bc}\Contradiction
+    \end{aligned}\right.
+  \end{gather*}
+  Лемма доказана.
+  
+  Теперь, предположим \(n\geqslant7\), тогда из \textit{Леммы} следует: \begin{multline*}
+    \sqrt{x_{7}}\geqslant\sqrt{x_{6}}+\sqrt{x_{5}}\geqslant(\sqrt{x_{5}}+\sqrt{x_{4}})+(\sqrt{x_{4}}+\sqrt{x_{3}})\geqslant \\
+    \geqslant(\sqrt{x_{4}}+\sqrt{x_{3}})+2(\sqrt{x_{3}}+\sqrt{x_{2}})+(\sqrt{x_{2}}+\sqrt{x_{1}})\geqslant \\
+    \geqslant(\sqrt{x_{3}}+\sqrt{x_{2}})+3(\sqrt{x_{2}}+\sqrt{x_{1}})+3\sqrt{x_{2}}+\sqrt{x_{1}}\geqslant(\sqrt{x_{2}}+\sqrt{x_{1}})+7\sqrt{x_{2}}+4\sqrt{x_{1}}= \\
+    =8\sqrt{x_{2}}+5\sqrt{x_{1}}\geqslant8\sqrt{1}+5\sqrt{1}=13\Rightarrow160\geqslant x_{7}\geqslant13^{2}=169\Contradiction
+  \end{multline*}
+  
+  То есть \(n\) не больше \(6\). Пример для \(n=6\):\newline \(\{x_{1}, x_{2}, x_{3}, x_{4}, x_{5}, x_{6}\}=\{1, 1, 4, 9, 25, 64\}\)  
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} \(n=2\)
+
+  Можно заметить, что \begin{multline*}
+    n=\frac{ab+3b+8}{a^{2}+b+3}=\frac{(a^{3}+ab+3a)-a^{3}-3a+(3a^{2}+3b+9)-3a^{2}-1}{a^{2}+b+3}= \\
+    =a+3-\frac{a^{3}+3a^{2}+3a+1}{a^{2}+b+3}=a+3-\frac{(a+1)^{3}}{a^{2}+b+3}
+  \end{multline*} т.е. \(\frac{(a+1)^{3}}{a^{2}+b+3}\) -- н\textbf{а}туральное число следовательно \[3\nu_{p}(a+1)=\nu_{p}((a+1)^{3})\geqslant\nu_{p}(a^{2}+b+3)\] для любого простого \(p\). Используя условие, что знаменатель не делится ни на один куб простого числа, можно сказать, что \begin{multline*}
+    3\nu_{p}(a+1)\geqslant2+\nu_{p}(a+1)\geqslant\nu_{p}(a^{2}+b+3)+\nu_{p}(a+1)\Rightarrow \\
+    \Rightarrow\nu_{p}(a+3-n)=\nu_{p}\left(\frac{(a+1)^{3}}{a^{2}+b+3}\right)=3\nu_{p}(a+1)-\nu_{p}(a^{2}+b+3)\geqslant\nu_{p}(a+1)
+  \end{multline*} для любого \(p\) делящего \(a+1\), т.е. \(a+3-n\) делится на \(a+1\), т.к. \(a+1\) хотя бы \(2\) и \(a+3-n\) не больше, чем \(a+2\), то \(a+3-n=a+1 \Leftrightarrow n=2\).
+
+  Подставим в условие: \begin{align*}
+    2 &=\frac{ab+3b+8}{a^{2}+b+3} \\
+    2a^{2}+2b+6 &=ab+3b+8 \\
+    2(a^{2}-1) &=b(a+1) \\
+    2a-2 &=b
+  \end{align*} тогда теперь достаточно, чтобы \(a^{2}+b+3=a^{2}+(2a-2)+3=(a+1)^{2}\) не делилось ни на один куб простого числа, т.е. для любого \(p\): \[3\geqslant\nu_{p}((a+1)^{2})=2\nu_{p}(a+1)\Rightarrow1\geqslant\nu_{p}(a+1)\] очевидно, что такие существуют.
+\end{solution}
+
+\newpage
+
+\addcontentsline{toc}{section}{Факториалы}
+\sect{Факториалы}
+
+\begin{reminder}{Permutation}
+  \textit{Факториал} -- это количество перестановок различных \(n\) элементов, или \[n!=1\cdot2\cdot\ldots \cdot n\]
+\end{reminder}
+
+В этой главе посмотрим на менее \textit{комбинаторные} задачи использующие них.
+
+\begin{reminder}{p-adic valuation}
+  \textit{Степень вхождения} числа \(p\) в \(n\) (\(\nu_{p}(n)\)) -- это такое неотрицательное целое число \(\alpha\), что \(n\) делится на \(p^{\alpha}\), но не делится на \(p^{\alpha+1}\).
+\end{reminder}
+
+\textit{Целая часть числа} \(x\) (\(\floor{x}\)) -- это наибольшее целое число не превосходящее \(x\).
+
+\medskip
+
+\example
+
+\hspace{2mm} Докажите \hypertarget{Legendre's formula}{\textbf{формулу Лежандра}}, для любого натурального \(n\) и простого \(p\) выполняется следующее равенство: \[\nu_{p}(n!)=\floor{\frac{n}{p}}+\floor{\frac{n}{p^{2}}}+\floor{\frac{n}{p^{3}}}+\ldots\]
+
+Очевидно, что \(\floor{\frac{n}{m}}\) -- это кол-во чисел делящихся на \(m\) не превосходящих \(n\). Числа не делящиеся на \(p\) ни какого вклада, в его степень вхождения в факториал, не дают, поэтому вообще не будем на них смотреть и нам интересны числа, которые делятся на \(p,\, p^{2},\, p^{3},\, \ldots\). Логично, что число, которое делится на \(p^{2}\) вносит вклада на один больше, чем число делящиеся просто на \(p\), но мы и так посчитали каждое из них в \(\floor{\frac{n}{p}}\) и дополнительный вклад от первого в \(\floor{\frac{n}{p^{2}}}\), аналогично и для остальных.
+
+\problems
+
+\begin{problem}
+  Вычислите: \[\frac{10!-9!}{8!}\]
+\end{problem}
+
+\begin{problem}[а) РО РК обл 2005/9/2; в) РО РК обл 2018/9/1]
+  Вычислите суммы:
+  \begin{itemize}
+    \item[a)] \(\frac{1}{2!}+\frac{2}{3!}+\ldots+\frac{n-1}{n!}\)
+    \addtocounter{square}{1} \item[б)] \(1\cdot1!+2\cdot2!+\ldots+n \cdot n!\)
+    \addtocounter{square}{1} \item[в)] \(\frac{3}{1!+2!+3!}+\frac{4}{2!+3!+4!}+\ldots+\frac{2018}{2016!+2017!+2018!}\)
+  \end{itemize}
+\end{problem}
+
+\begin{problem}[problems.ru 60727]
+  Решите уравнение: \[1!+2!+\ldots+n!=x^{2}\] в натуральных числах.
+\end{problem}
+
+\begin{problem}[РО РК обл 2006/10/4]
+  Решите уравнение: \[3(p^{q}+q^{p})=n!\] при простых \(p,\, q\) и натуральном \(n\).
+\end{problem}
+
+\begin{problem}[РО РК обл 2016/9/5]
+  Найдите все четвёрки натуральных чисел \((a,b,c,d)\), удовлетворяющие соотношению: \[a!+b!+c!=2^{d}\]
+\end{problem}
+
+\begin{problem}[РО РК обл 2021/10/6]
+  При каких натуральных \(n\) число \((n-1)!\) делится на \(2021n^{2}\)?
+\end{problem}
+
+\begin{problem}[IMO 2019/4]
+  Найдите все натуральные пары \((m,n)\) удовлетворяющих уравнению: \[(2^{n}-1)(2^{n}-2)(2^{n}-4)\cdot\ldots\cdot(2^{n}-2^{n-1})=m!\]
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \[\frac{10!-9!}{8!}=\frac{9!\cdot10-9!}{8!}=\frac{9!\cdot(10-1)}{8!}=\frac{(8!\cdot9)\cdot9}{8!}=81\]
+\end{solution}
+
+\begin{solution}
+  У всех у них общая идея: рассмотреть каждое слагаемое по отдельности и подставить в оригинальную сумму получившееся выражение.
+  \[\frac{i}{(i+1)!}=\boxed{\frac{1}{i!}-\frac{1}{(i+1)!}}\Rightarrow\]
+  \begin{multline*}\frac{1}{2!}+\frac{2}{3!}+\ldots+\frac{n-1}{n!}= \\ =\left(\frac{1}{1!}-\frac{1}{2!}\right)+\left(\frac{1}{2!}-\frac{1}{3!}\right)+\ldots+\left(\frac{1}{(n-1)!}-\frac{1}{n!}\right)=\boxed{1-\frac{1}{n!}}\end{multline*}
+  \[i \cdot i!=\boxed{(i+1)!-i!}\Rightarrow\]
+  \[1\cdot1!+2\cdot2!+\ldots+n \cdot n!=(2!-1!)+(3!-2!)+\ldots+((n+1)!-n!)=\boxed{(n+1)!-1}\]
+  \begin{multline*}
+    \frac{i+2}{i!+(i+1)!+(i+2)!}=\frac{i+2}{i!(1+(i+1)+(i+1)(i+2))}= \\
+    =\frac{i+2}{i!(i^{2}+4i+4)}=\frac{i+2}{i!(i+2)^{2}}=\frac{1}{i!(i+2)}=\boxed{\frac{i+1}{(i+2)!}}
+  \end{multline*} и задача сводиться к пункту а), поэтому \textbf{ответ:} \(\frac{1}{2}-\frac{1}{2018!}\) 
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \(n=1,3\)
+
+  При \(n\geqslant4\), рассмотрев остаток выражения по модулю \(5\) получаем: \[0, 1, 4 \equiv x^{2}=1!+2!+\ldots+n!\equiv1!+2!+3!+4!+0+\ldots=33\equiv3\pmod{5}\]
+  Противоречие, следовательно \(n\leqslant3\). Перебираем и получаем ответы.
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} \((p,q,n)=(2,2,4)\)
+
+  Предположим, что \(p \neq q\) и \(p,\, q\neq3\). БОО \(p>q\), тогда \[q\nmid(3(p^{q}+q^{p}))=n! \Leftrightarrow q>n \Rightarrow q!>n!=3(p^{q}+q^{p})>6q^{q}>q!\Contradiction\]
+  Тогда либо одно из \(p,\, q\) равно \(3\) или \(p=q\).
+
+  В первом случае, БОО \(p \neq q=3\), тогда \[\nu_{3}(n!)=\nu_{3}(3(p^{3}+3^{p}))=1\Rightarrow5 \geqslant n\]
+  Перебрав случаи понимаем, что ни один не подходит, т.е. \(p=q\), тогда \[6p^{p}=n!\Leftrightarrow p^{p}=\frac{n!}{6}=\frac{n!}{3!}=4\cdot5\cdot\ldots \cdot n\]
+  где при \(n\geqslant5\) произведение содержит не менее двух простых множителей, отсюда и получаем ответ.
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \[(a,b,c,d)=\left[\begin{aligned}
+    & (2,1,1,2) \\
+    & (3,1,1,3) \\
+    & (4,3,2,5) \\
+    & (5,3,2,7)
+  \end{aligned}\right.\quad\text{и все перестановки } a,\, b,\, c\]
+  БОО \(a \geqslant b \geqslant c\), тогда \(\frac{a!}{c!}\) и \(\frac{b!}{c!}\) -- целые, следовательно \[c!\left(1+\frac{b!}{c!}+\frac{a!}{c!}\right)=2^{d}\]
+  Откуда \(c\leqslant2\) (иначе \(3 \mid c!\mid2^{d}\)), и \(c+1 \geqslant b\) (иначе \(2\mid\frac{b!}{c!}\mid\frac{a!}{c!}\Rightarrow2\nmid1+\frac{b!}{c!}+\frac{a!}{c!}\)).
+  
+  Рассмотрим случаи: \begin{enumerate}
+    \item \(c=1\) \begin{enumerate}
+      \item \(b=1\) \[\nu_{2}(a!)=\nu_{2}(2^{d}-2)=1\Rightarrow3 \geqslant a\]
+      Перебираем, находим решения.
+      \item \(b=2\)
+      
+      Противоречие по чётности.
+    \end{enumerate}
+    \item \(c=2\)
+    
+    Делаем то же самое, что и в случае 1.(a), оцениваем степень вхождения \(2\), перебираем и находим решения.
+  \end{enumerate}
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} Все \(n\geqslant47\), за исключением чисел вида \(p,\, 2p\) (\(p\) -- простое), а также \(129\) и \(141\).
+
+  Поскольку \(2021=43 \cdot 47\), ясно, что \(n\geqslant47\).
+  
+  Рассмотрим \(n\) не представимые в виде \(q^{d}\) или \(2q^{d}\), где \(q\) -- простое. Рассмотрим произвольный простой делитель \(p\) числа \(n\), тогда \(n=kp^{d}\), где \(k\geqslant3\), откуда из \hyperlink{Legendre's formula}{формулы Лежандра} получаем: \[\nu_{p}((n-1)!)=\floor{\frac{n-1}{p}}+\floor{\frac{n-1}{p^{2}}}+\ldots\geqslant\floor{\frac{n-1}{p}}=kp^{d-1}-1\geqslant3\cdot2^{d-1}-1\] \hyperlink{Induction}{индукцией} несложно доказать, что \(3\cdot2^{d-1}-1\geqslant2d\), при любом \(d\).
+  
+  Поскольку \(\boxed{\nu_{p}((n-1)!) \geqslant \nu_{p}(n^{2})}\) для любого простого делителя \(n\), то \(n^{2}\mid(n-1)!\).
+  
+  В случае, когда \(p=43\) или \(47\) выполняется такое же соображение, только случаи с \(n=3\cdot43\) и \(3\cdot47\) не работает, т.к. нам негде получить дополнительное вхождение, поэтому их исключаем. Следовательно для всех остальных \(n\) утверждение задачи -- верно.
+  
+  Теперь рассмотрим \(n\) вида \(p^{d}\), где \(d\geqslant2\) и \(p\geqslant5\). Получаем \begin{multline*}
+    \nu_{p}((n-1)!)=\floor{\frac{p^{d}-1}{p}}+\floor{\frac{p^{d}-1}{p^{2}}}+\ldots+\floor{\frac{p^{d}-1}{p^{d}}}= \\
+    =(p^{d-1}-1)+(p^{d-2}-1)+\ldots+(1-1)\geqslant(5^{d-1}+5^{d-2}+\ldots+1)-d= \\
+    =\left(\frac{5^{d}-5^{d-1}}{4}+\frac{5^{d-1}-5^{d-2}}{4}+\ldots+\frac{5-1}{4}\right)-d=\boxed{\frac{5^{d}-1}{4}-d\geqslant2d}
+  \end{multline*}
+
+  Если \(3 \geqslant p\), тогда \(d\geqslant4\) в силу \(n\geqslant47\). В этом случае выполняются аналогичные действия и приходим к неравенству: \[(2^{d}-1)-d>2d\] что верно из оценки на \(d\).
+
+  Если \(n=p\) или \(2p\), тогда очевидно \(n^{2}\nmid(n-1)!\). Случай с \(n=2p^{d}\) доказывается аналогично.
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} \[(m,n)=\left[\begin{aligned}
+    & (1,1) \\
+    & (3,2)
+  \end{aligned}\right.\]
+  Заметим, что \begin{multline*}\nu_{2}(LHS)=\nu_{2}(2^{n}-1)+\nu_{2}(2^{n}-2)+\ldots+\nu_{2}(2^{n}-2^{n-1})= \\
+  =0+1+\ldots+n-1=\frac{(n-1)n}{2}\end{multline*}
+  С другой стороны, по \hyperlink{Legendre's formula}{формуле Лежандра}: \begin{multline*}\nu_{2}(m!)=\floor{\frac{m}{2}}+\floor{\frac{m}{2^{2}}}+\ldots<\frac{m}{2}+\frac{m}{2^{2}}+\ldots= \\
+  =m\left(\left(\frac{1}{1}-\frac{1}{2}\right)+\left(\frac{1}{2}-\frac{1}{2^{2}}\right)+\ldots\right)=m\end{multline*}
+  Т.к. \(LHS=m!\), то равны и степени вхождения \(2\) в каждую из них, т.е. \[\frac{n(n-1)}{2}<m\]
+  Далее, чтобы получить оценку на \(n\), заметим, что \[LHS=(2^{n}-1)(2^{n}-2)\cdot\ldots\cdot(2^{n}-2^{n-1})<(2^{n})^{n}=2^{n^{2}}\]
+  Теперь попытаемся доказать, что \(2^{n^2}<\left(\frac{n(n-1)}{2}\right)!\) для каких-то больших \(n\), чтобы выполнилось неравенство: \[LHS<2^{n^{2}}<\left(\frac{n(n-1)}{2}\right)!<m!=LHS\] и было противоречие, откуда оценка на \(n\) и дальше можно решить перебором случаев. Заметим, что это становиться верно начиная с \(7\), т.к. \[21!=\underset{>2^{2}}{(2\cdot3)}\underset{>4^{4}}{(4\cdot5\cdot\ldots\cdot7)}\ldots\underset{>16^{6}}{(16\cdot17\cdot\ldots\cdot21)}>2^{49}\]
+  Для \(n\geqslant8\) получаем: \begin{multline*}
+    \left(\frac{n(n-1)}{2}\right)!=21!\cdot22\cdot23\cdot\ldots\cdot\frac{n(n-1)}{2}>2^{49}\cdot16^{\frac{n(n-1)}{2}-21}= \\
+    =2^{2n(n-1)-84+49}=2^{n^{2}}\cdot2^{n(n-2)-35}>2^{n^{2}}
+  \end{multline*}
+  Поэтому \(n\leqslant6\), проверяя значения получаем ответы.
+\end{solution}
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Algebraic Identities and Factorials},title={Источники}]
+
+\end{document}

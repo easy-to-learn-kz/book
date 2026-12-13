@@ -1,0 +1,189 @@
+\documentclass[10pt]{book}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+
+\begin{filecontents*}{Planar_Graph.bib}
+  @online{Planar_Graph-1,
+    author   = {Клековкин, Геннадий and Коннова, Лариса and Коннов, Валерий},
+    title    = {Теорема Эйлера о плоском графе},
+    url      = {https://studme.org/256259/matematika_himiya_fizik/teorema_eylera_ploskom_grafe},
+    urldate  = {2025-12-15},
+    langid   = {russian},
+    keywords  = {Planar Graph}
+  }
+
+  @incollection{Planar_Graph-2,
+    author    = {Генкин, С.~А. and Иттенберг, И.~В. and Фомин, Д.~В.},
+    title     = {Графы-2},
+    chapter   = {2.6},
+    pages     = {152--170},
+    booktitle = {Ленинградские математические кружки},
+    publisher = {АСА},
+    location  = {Киров},
+    date      = {1994},
+    isbn      = {5-87400-072-0},
+    langid    = {russian},
+    keywords  = {Planar Graph}
+  }
+\end{filecontents*}
+
+\addbibresource{Planar_Graph.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Плоские графы}{Курманалина Томирис}
+
+
+\begin{center}
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.75\linewidth]{Planar Graph-1-pixel.png}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \node[anchor=north west, font=\large\bfseries] at (0.03,0.98) {Что угодно в математике:};
+      \node[font=\small\bfseries, text width=0.15\linewidth, align=center] at (0.234,0.80) {Эйлер};
+      \node[font=\small\bfseries, text width=0.15\linewidth, align=center] at (0.500,0.80) {Тоже Эйлер};
+      \node[font=\small\bfseries, text width=0.15\linewidth, align=center] at (0.770,0.80) {Наверное, всё ещё Эйлер};
+    \end{scope}
+  \end{tikzpicture}
+\end{center}
+
+До этого, мы уже говорили о \hyperlink{Combinatorial Geometry}{\textit{комбо-геоме}}, посмотрим на её проявление в мире \hyperlink{Graph}{графов}.
+
+\hypertarget{Planar Graph}{\textbf{Плоский граф}} -- это \hyperlink{Graph}{граф}, который можно изобразить на плоскости так, чтобы его рёбра не пересекались. Области, на которые \hyperlink{Graph}{граф} делит плоскость, называются его \textit{гранями}. При этом неограниченная часть плоскости также считается гранью и называется \textit{внешней гранью}.
+
+\newpage
+
+\begin{theorem}{Euler Characteristic}{Теорема Эйлера для многогранников}
+  Для связного плоского графа выполняется следующее соотношение между количеством вершин \(V\), рёбер \(E\) и граней \(F\): \[V-E+F=2\]
+\end{theorem}
+
+{\large \textbf{Первое доказательство:} Через \hyperlink{Induction}{индукцию} по числу \textit{граней}.}
+
+\vspace{0.5em}
+
+\textbf{База:} Если \(F=1\), то \hyperlink{Graph}{граф} не содержит \hyperlink{Cycle}{циклов}, т.е. является \hyperlink{Tree}{деревом}, а в нём \[E=V-1 \Rightarrow V-E+F=V-(V-1)+1=2\]
+
+\textbf{Переход:} Предположим, что формула верна для всех связных \hyperlink{Planar Graph}{плоских графов} с \(F=k\). Рассмотрим конструкцию с \(F=k+1\). В нём существует ребро, разделяющее две различные грани. Удалим такое ребро: число вершин не изменится, рёбер и граней станет на \(1\) меньше, поэтому величина \(V-E+F\) не изменится. Получили граф с \(k\) гранями, для которого по предположению работает формула.
+
+\vspace{0.5em}
+
+{\large \textbf{Второе доказательство:} Через выделение \hyperlink{Spanning Tree}{остовного дерева}.}
+
+\vspace{0.5em}
+
+Выделим \hyperlink{Spanning Tree}{остовное дерево}, и будем обратно добавлять рёбра \hyperlink{Graph}{графа}. При добавлении ребра \(E\) и \(F\) будут увеличиваться на \(1\), т.е. величина \(V-E+F\) не изменится, поэтому достаточно посчитать начальное значение: \[E=V-1,\, F=1 \Rightarrow V-E+F=V-(V-1)+1=2\]
+
+\vspace{0.5em}
+
+{\large \textbf{Третье доказательство:} \textit{Разборка} \hyperlink{Graph}{графа}.}
+
+\vspace{0.5em}
+
+Рассмотрим две операции, не меняющие величину: \begin{itemize}
+  \item \textbf{Удаление ребра, разделяющего две грани.}
+  
+  \(E\) и \(F\) уменьшаются на \(1\), а \(V\) остаётся прежней.
+  \item \textbf{Удаление висячей вершины.}
+  
+  \(V\) и \(E\) уменьшаются на \(1\), а \(F\) остаётся прежней.
+\end{itemize}
+\begingroup\emergencystretch=1em Последовательно применяя эти операции, любой связный \hyperlink{Planar Graph}{плоский граф} можно свести к \textit{нуль-графу} (состоящему из одной \textit{изолированной вершины}), посчитаем для него: \[\left\{\begin{aligned}
+  & V=1 \\
+  & E=0 \\
+  & F=1
+\end{aligned}\right. \Rightarrow V-E+F=1-0+1=2\]\par\endgroup
+
+\newpage
+
+Давайте, теперь порешаем задачи.
+
+\medskip
+
+\example
+
+\hspace{2mm} В стране Озёрная семь озёр, соединённых между собой десятью непересекающимися каналами, причём от каждого озера можно доплыть до любого другого. Сколько в этой стране островов?
+
+Рассмотрим \hyperlink{Planar Graph}{плоский граф}, в котором вершины соответствуют озёрам, а рёбра -- каналам. Пусть он разбивает плоскость на \(F\) областей. По \hyperlink{Euler Characteristic}{\textbf{теореме Эйлера для многогранников}} имеем: \[V-E+F=2 \Leftrightarrow 7-10+F=2 \Leftrightarrow F=5\]
+Одна из этих областей соответствует материку, а остальные -- островам. Следовательно, число островов равно \(4\).
+
+\medskip
+
+\example
+
+\hspace{2mm} В квадрате отметили \(20\) точек и соединили их непересекающимися отрезками друг с другом и с вершинами квадрата так, что квадрат разбился на треугольники. Сколько получилось треугольников?
+
+Будем считать отмеченные точки и вершины квадрата вершинами \hyperlink{Graph}{графа}, а соединяющие их отрезки и стороны квадрата -- его рёбрами. Он является \hyperlink{Planar Graph}{плоским} и разбивает плоскость на несколько областей. Для каждой области посчитаем количество её граничных рёбер и сложим все эти числа. Так как каждое ребро принадлежит границе ровно двух областей, то в сумме мы получим удвоенное число рёбер.
+
+Все области, кроме внешней, являются треугольниками, а внешняя область ограничена четырьмя рёбрами. Следовательно, \[3(F-1)+4=2E \Leftrightarrow E=\frac{3(F-1)}{2}+2\]
+Т.к. вершин -- \(24\), то применив \hyperlink{Euler Characteristic}{\textbf{теорему Эйлера для многогранников}} получим \[V-E+F=2 \Leftrightarrow 24-\left(\frac{3(F-1)}{2}+2\right)+F=2 \Leftrightarrow F-1=42\]
+
+\problems
+
+\hypertarget{Planar Graph-1}{\begin{problem}[problems.ru 30797--30799]
+  Докажите, что \begin{enumerate}
+    \item для плоского графа справедливо неравенство \(2E\geqslant3F\).
+    \addtocounter{square}{1} \item для плоского связного графа справедливо неравенство \(3V-6 \geqslant E\).
+    \addtocounter{square}{1} \item оценка из предыдущего пункта верна и для несвязного плоского графа.
+  \end{enumerate}
+\end{problem}}
+
+\begin{problem}[problems.ru 30800]
+  Докажите, что полный граф на пяти вершинах (\(K_{5}\)) не является плоским.
+\end{problem}
+
+\begin{problem}[problems.ru 30802]
+  Докажите, что граф на \(10\) вершинах, каждая из которых имеет степень \(5\), не является плоским.
+\end{problem}
+
+\begin{problem}[problems.ru 30803]
+  Докажите, что в любом плоском графе существует вершина, степень которой не превышает \(5\).
+\end{problem}
+
+\begin{problem}[problems.ru 30804]
+  Каждое ребро полного графа на \(11\) вершинах покрашено в один из двух цветов -- красный или синий. Докажите, что подграф, образованный рёбрами одного из этих цветов, не является плоским.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \begin{enumerate}
+    \item Поставим на каждом ребре по две точки -- по одной в каждом из прилегающих к нему кусков. Тогда в каждый кусок попадёт не менее трёх точек. Следовательно, общее количество таких точек не меньше \(3F\). С другой стороны, на каждом из рёбер мы поставили ровно две точки, значит всего точек \(2E\).
+    \item \emergencystretch=1em Применив \hyperlink{Euler Characteristic}{теорему Эйлера для многогранников} и неравенство из предыдущего пункта получим: \[V-E+\frac{2}{3}E \geqslant V-E+F=2\Leftrightarrow3V-6 \geqslant E\]
+    \item Просто просуммируем все такие неравенства, по компонентам связности.
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}
+  \[\left\{\begin{aligned}
+    & V=5 \\
+    & E=\binom{5}{2}=\frac{5!}{(5-2)!\cdot2!}=10
+  \end{aligned}\right.\Rightarrow3V-6=9<10=E\]
+  Что противоречит \hyperlink{Planar Graph-1}{\textcolor{black}{\textbf{№1.}}}.
+\end{solution}
+
+\begin{solution}
+  \[\left\{\begin{aligned}
+    & V=10 \\
+    & E=\frac{10\cdot5}{2}=25
+  \end{aligned}\right.\Rightarrow3V-6=24<25=E\]
+  Что также противоречит \hyperlink{Planar Graph-1}{\textcolor{black}{\textbf{№1.}}}.
+\end{solution}
+
+\begin{solution}
+  Допустим нет, тогда \[E\geqslant\frac{V\cdot6}{2}=3V>3V-6\]
+  Противоречие по \hyperlink{Planar Graph-1}{\textcolor{black}{\textbf{№1.}}}.
+\end{solution}
+
+\begin{solution}
+  Допустим нет, тогда оба этих графа -- \hyperlink{Planar Graph}{плоские}, тогда проверим \hyperlink{Planar Graph-1}{\textcolor{black}{\textbf{№1.}}}: \[E=\binom{11}{2}=\frac{11!}{(11-2)!\cdot2!}=55>54=(11\cdot3-6)+(11\cdot3-6)\geqslant3V-6\]
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Planar Graph},title={Источники}]
+
+\end{document}

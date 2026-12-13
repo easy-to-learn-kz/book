@@ -1,0 +1,157 @@
+# Порядок глав в книге: вперемешку по сложности, от простого к сложному (решение Z452,
+# подтверждено Куанышем 13.12.2026, TG 8668). Внутри одного уровня разделы чередуются,
+# где это возможно; "Неравенства о средних" стоит до "Транснеравенств" (они на неё ссылаются),
+# "Треугольник Паскаля" до "Бинома Ньютона".
+#
+# level: уровень сложности 1-10 из списка глав Эрика T19 (13.07.2025) = Z662 (23.06.2025),
+#        "числа в скобках = уровень сложности" (Z667).
+# level_source:
+#   T19/Z662   уровень взят из списка как есть (в кавычках название строки в списке)
+#   estimated  в списке главы нет, уровень оценён по содержанию и источникам задач (13.12.2026)
+#
+# Формат: одна глава = один элемент; build.py читает только поля id, path, tex, level.
+
+chapters:
+  - id: counting
+    path: combinatorics/counting
+    tex: Counting
+    section: combinatorics
+    level: 2
+    level_source: T19/Z662 "2 chapter easy to learn (2)"; в главу влиты "сочетание с повторениями (3)" и перестановки с повторениями (без уровня)
+  - id: divisibility
+    path: number-theory/divisibility
+    tex: Divisibility, Ualikhan Alnur
+    section: number-theory
+    level: 3
+    level_source: T19/Z662 "Теория чисел (3)"
+  - id: knights-and-knaves
+    path: combinatorics/knights-and-knaves
+    tex: Knights and Knaves
+    section: combinatorics
+    level: 3
+    level_source: T19/Z662 "Новый документ (3)" (позже "Рыцари и Лжецы")
+  - id: pigeonhole-principle
+    path: combinatorics/pigeonhole-principle
+    tex: Pigeonhole Principle
+    section: combinatorics
+    level: 4
+    level_source: T19/Z662 "Принцип Дирихле (4)"
+  - id: polynomials
+    path: algebra/polynomials
+    tex: polynomials
+    section: algebra
+    level: 4
+    level_source: T19/Z662 "Глава Многочлены 1 (4)"
+  - id: sets-inclusion-exclusion
+    path: combinatorics/sets-inclusion-exclusion
+    tex: Set
+    section: combinatorics
+    level: 4
+    level_source: estimated (в T19/Z662 нет; задачи 6-9 класс и IMO 1991 P3)
+  - id: graph-walks
+    path: combinatorics/graph-walks
+    tex: Graph
+    section: combinatorics
+    level: 4
+    level_source: estimated (в T19/Z662 нет; базовые графы, задачи problems.ru, Эйлер, Всесоюзная 8 кл.)
+  - id: weighing-and-pouring
+    path: combinatorics/weighing-and-pouring
+    tex: Weighing and Pouring
+    section: combinatorics
+    level: 4
+    level_source: T19/Z662 "переливания и взвешивания (4)"
+  - id: grid-coloring
+    path: combinatorics/grid-coloring
+    tex: Grid Coloring
+    section: combinatorics
+    level: 4
+    level_source: T19/Z662 "Методы раскрасок (3)" + "ПОДСЧЕТ СПОСОБОВ РАСКРАСКИ ТАБЛИЦ (5)" влиты в одну главу; 4 = среднее (estimated)
+  - id: induction
+    path: number-theory/induction
+    tex: Induction
+    section: number-theory
+    level: 5
+    level_source: T19/Z662 "Индукция ТЧ (5)"
+  - id: pascal-triangle
+    path: algebra/pascal-triangle
+    tex: pascal
+    section: algebra
+    level: 5
+    level_source: T19/Z662 "Треугольник Паскаля (5)"
+  - id: invariant
+    path: number-theory/invariant
+    tex: Invariant
+    section: number-theory
+    level: 5
+    level_source: T19/Z662 "Инвариант (5)"
+  - id: binomial-coefficients
+    path: combinatorics/binomial-coefficients
+    tex: binom
+    section: combinatorics
+    level: 5
+    level_source: T19/Z662 "Биноминальные Коэффициенты и Бином Ньютона (5)"
+  - id: numeral-systems
+    path: number-theory/numeral-systems
+    tex: Numeral System
+    section: number-theory
+    level: 5
+    level_source: T19/Z662 "прототип систем счислений (5)"
+  - id: am-gm
+    path: algebra/am-gm
+    tex: AMGM
+    section: algebra
+    level: 6
+    level_source: estimated (в T19/Z662 нет; задачи JBMO, BMO, IZhO, USAMO)
+  - id: combinatorial-geometry
+    path: combinatorics/combinatorial-geometry
+    tex: Combinatorial Geometry
+    section: combinatorics
+    level: 6
+    level_source: T19/Z662 "начало комб геома (6)"
+  - id: bezout-theorem
+    path: algebra/bezout-theorem
+    tex: Polynomial Remainder Theorem
+    section: algebra
+    level: 6
+    level_source: estimated (в T19/Z662 нет; задачи ТурГор, ММО, ВсОШ 9-11 класс)
+  - id: catalan-numbers
+    path: combinatorics/catalan-numbers
+    tex: Catalan Numbers
+    section: combinatorics
+    level: 6
+    level_source: estimated (в T19/Z662 нет; материалы Спивака, ММО, Турнир Ломоносова)
+  - id: rearrangement-inequality
+    path: algebra/rearrangement-inequality
+    tex: Rearrangement Inequalities
+    section: algebra
+    level: 6
+    level_source: T19/Z662 "Транснеравенства (6)"
+  - id: planar-graphs
+    path: combinatorics/planar-graphs
+    tex: Planar Graph
+    section: combinatorics
+    level: 6
+    level_source: T19/Z662 "Плоские графы (6)"
+  - id: algebraic-identities-factorials
+    path: algebra/algebraic-identities-factorials
+    tex: Algebraic Identities and Factorials
+    section: algebra
+    level: 7
+    level_source: T19/Z662 "3chapter (7)"
+  - id: polynomial-divisibility
+    path: algebra/polynomial-divisibility
+    tex: Divisibility of Polynomials
+    section: algebra
+    level: 7
+    level_source: estimated (в T19/Z662 нет; ТурГор 10-11/7, IMO SL 2000 A7)
+  - id: functional-equations
+    path: algebra/functional-equations
+    tex: Functional Equations
+    section: algebra
+    level: 7
+    level_source: estimated (в главу влит материал Юркевича Мирона, в T19/Z662 "Функциональные уравнения... (8)"; основа "Фуры 1: Подстановки" без уровня; задачи до IMO SL A1, IZhO)
+
+interludes:
+  # translations/ru/*.md, порядок по translations/ru/README.md (06 перед 05, как в решении 7 PLAN.md)
+  start: ["02", "03", "04", "06", "05", "07", "09", "16", "13", "14", "17", "19", "10", "11", "29"]
+  end: ["39", "40"]

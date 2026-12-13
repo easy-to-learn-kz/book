@@ -1,0 +1,614 @@
+\documentclass[10pt]{book}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+
+\begin{filecontents*}{Catalan_Numbers.bib}
+  @online{Catalan_Numbers-1,
+    author   = {Спивак, А.},
+    title    = {Числа Каталана},
+    url      = {https://old.mccme.ru/circles/oim/materials/spivak-04-1.pdf},
+    urldate  = {2025-12-16},
+    langid   = {russian},
+    keywords = {Catalan Numbers}
+  }
+\end{filecontents*}
+
+\addbibresource{Catalan_Numbers.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Числа Каталана}{Өтеу Қуаныш}
+
+\begin{quote}[Фрэнсис Бэкон (1561–1626) -- английский философ, историк.]
+  Сам по себе муравей -- существо мудрое, но саду он враг.
+\end{quote}
+
+Начнём с прочтения этой задачи с респы \(9\)-го класса. Это интро, разминочная открывающая подборку задача.
+
+На первый взгляд она кажется сложной, но окажется, что состоит из двух простых задач.
+
+\textbf{4.} В правильном \(n\)-угольнике (\(n\geqslant4\)) каждая диагональ красится в один из двух цветов. Затем в каждой паре одноцветных пересекающихся диагоналей удаляют одну из этих диагоналей. Какое наибольшее число диагоналей могло остаться при таких операциях? (Диагонали, выходящие из одной вершины, пересекающимися \textbf{не считаются}.)
+
+\newpage
+
+\textbf{Ответ:} \(2n-6\)
+
+\textbf{Решение:} Предположим, что мы проделали все операции. Рассмотрим все диагонали первого цвета, пусть их количество \(k\). Поскольку эти диагонали не пересекаются, то они разбивают многоугольник на части, количество которых равно \(k+1\). Во всех не треугольных частях проведём дополнительные диагонали, которые разбивают эти части на треугольники. Но при \textit{триангуляции} многоугольника (разбиение его диагоналями на треугольники) он разбивается в точности на \(n-2\) треугольника. Таким образом, \[k+1 \leqslant n-2 \Leftrightarrow k \leqslant n-3\]
+Аналогичная оценка для диагоналей второго цвета. Поэтому общее число диагоналей не больше \(2n-6\).
+
+Оценка достигается: из двух соседних вершин проведём все диагонали, из одной первым цветом, из другой вторым. Одноцветные диагонали выходят из одной вершины и не пересекаются, всего их \(2(n-3)=2n-6\). На рисунке \(n=8\).
+
+\begin{center}
+  \begin{asy}
+    unitsize(1.6cm);
+    int n=8;
+    pair A(int i){ return dir(90+180/n-360*(i-1)/n); }
+    for(int j=3; j<=n-1; ++j) draw(A(1)--A(j), V+1bp);
+    for(int j=4; j<=n; ++j) draw(A(2)--A(j), O+1bp);
+    path p=A(1); for(int i=2; i<=n; ++i) p=p--A(i); draw(p--cycle, black+0.8bp);
+    for(int i=1; i<=n; ++i){ dot(A(i)); label("$A_{"+string(i)+"}$", A(i), unit(A(i))); }
+  \end{asy}
+\end{center}
+
+\begin{fact}
+  \(P1\) и \(P4\) на респе бывают довольно лёгкими и их не стоит бояться.
+\end{fact}
+
+Здесь начинается основная тема. Она связана с двумя разными задачами, которые в итоге оказываются одной и той же. Как в фильмах, где две сюжетные линии неожиданно сходятся в одну.
+
+\newpage
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{c|c|c|ccc}
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(3);
+        
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(4);
+        
+        draw(point(p,2)--point(p,4));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,2)--point(p,4));
+        draw(point(p,2)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,3)--point(p,5));
+        draw(point(p,3)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,6));
+        draw(point(p,3)--point(p,5));
+        draw(point(p,3)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,1)--point(p,5));
+        draw(point(p,3)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(4);
+        
+        draw(point(p,1)--point(p,3));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,3)--point(p,5));
+        draw(point(p,3)--point(p,1));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,4));
+        draw(point(p,2)--point(p,4));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,1)--point(p,4));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,4));
+        draw(point(p,2)--point(p,6));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    & &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,4)--point(p,1));
+        draw(point(p,4)--point(p,2));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,5));
+        draw(point(p,2)--point(p,5));
+        draw(point(p,3)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,5));
+        draw(point(p,2)--point(p,4));
+        draw(point(p,2)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    & &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,5)--point(p,2));
+        draw(point(p,5)--point(p,3));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,6));
+        draw(point(p,3)--point(p,6));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,5));
+        draw(point(p,2)--point(p,6));
+        draw(point(p,3)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    & &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,1)--point(p,4));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,1)--point(p,4));
+        draw(point(p,1)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,3)--point(p,6));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    & & &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,4));
+        draw(point(p,2)--point(p,5));
+        draw(point(p,2)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,4));
+        draw(point(p,1)--point(p,5));
+        draw(point(p,2)--point(p,4));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+  \end{tabular}
+\end{table}
+
+Первым с \textbf{числами Каталана} столкнулся \textbf{\textit{Леонард Эйлер}}. Он подсчитал, сколькими способами выпуклый многоугольник может быть разделён на треугольники непересекающимися диагоналями. В качестве примера можно привести случаи треугольника, квадрата, пятиугольника и шестиугольника. Заметим, что в каждом из этих случаев, независимо от количества сторон \(n\)-угольника, число диагоналей равно \(n-3\), а число треугольников -- всегда \(n-2\). Легко доказать, что это соотношение выполняется вообще для всех многоугольников. Числа различных \textit{триангуляций} указанного вида для каждого из этих четырёх многоугольников -- это первые \(4\) члена последовательности Каталана.
+
+Эйлер, пользуясь \hyperlink{Induction}{методом математической индукции}, который здесь, по его словам, оказался трудоёмким, получил такую формулу: \[\frac{2\cdot6\cdot10\cdot\ldots\cdot(4n-10)}{(n-1)!}\]
+
+Ответ для \(n=3\) \textbf{тривиален}: никаких диагоналей проводить не надо.
+
+Для \(n=4\) можно провести любую из двух диагоналей, так что \textbf{способов два}.
+
+Для \(n=5\) -- из любой вершины две диагонали, \(5\) \textbf{способов}.
+
+При \(n=6\) получаем первый нетривиальный ответ: \(14\) \textbf{способов}.
+
+\newpage
+
+\begin{center}
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,5)--point(p,6), O);
+      draw(point(p,5)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage} \hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,4)--point(p,6), O);
+      draw(point(p,4)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage} \hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,3)--point(p,6), O);
+      draw(point(p,3)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage} \hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,2)--point(p,6), O);
+      draw(point(p,2)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage}
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,1)--point(p,6), O);
+      draw(point(p,1)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage}
+\end{center}
+
+\textbf{Интересно, как быть с семиугольником?}
+
+\textit{Неужели нужно рисовать все способы?}
+
+Нет, можно выделить одну из сторон и расклассифицировать разрезания в зависимости от того, какой треугольник к этой стороне примыкает.
+
+Имеем \(5\) \textbf{разных случаев}.
+
+В первом и последнем из них количество разбиений равно \(14\), ибо после отрезания треугольника остаётся шестиугольник. Во втором и четвёртом случаях при вырезании треугольника семиугольник распадается на треугольник и пятиугольник. В третьем случае семиугольник распадается на два четырёхугольника.
+
+Итак, \textbf{кол-во способов \textit{триангулировать} семиугольник} равно: \[14+5+2\cdot2+5+14=42\]
+
+Также есть и другой метод современник Эйлера, \textbf{\textit{Иоганн Андреас фон Сегнер}} получил загадочную рекуррентную формулу для \textit{последовательности Каталана} вида \[1, 1, 2, 5, \ldots\]
+
+Запишем в ряд все уже найденные \textit{числа Каталана}, а под ними запишем те же числа в обратном порядке. Умножим каждое верхнее число на соответствующее нижнее и сложим получившиеся произведения; результат и будет следующим числом Каталана.
+
+Например: \[1\cdot14+1\cdot5+2\cdot2+5\cdot1+14\cdot1=42\]
+
+Зная всё это попытайтесь решить:
+
+\textbf{№1.} Сколькими способами можно разрезать \(8\)-угольник на треугольники?
+
+\textbf{№2.} Сколькими способами можно разрезать \(9\)-угольник на треугольники?
+
+\begin{center}
+  \textbf{\textit{Поздравляю! Первая часть пройдена успешно}} % removed draft note (TG 8689): :stars:
+\end{center}
+
+\newpage
+
+Пусть \(k\) -- последнее вычисленное число Каталана, а \(n\) -- номер следующего числа. Тогда это число вычисляется по формуле: \[\frac{k(4n-6)}{n}\]
+
+\textbf{№3.} Сколькими способами можно разрезать \(10\)-угольник на треугольники?
+
+Задача \textbf{\textit{Эйлера}} о \textit{триангуляции многоугольника} в некотором смысле изоморфна задачам, казалось бы, совсем с ней не связанным. Сам \textbf{\textit{Эжен Шарль Каталан}}, бельгийский математик, именем которого названа последовательность, в \(1838\) году решил следующую задачу.
+
+Пусть у нас имеется цепочка из \(n\) букв, расположенных в заданном порядке. Необходимо расставить \(n-1\) пару скобок таким образом, чтобы внутри каждой пары стояло ровно \(2\) «выражения». Этими «выражениями» могут быть \textbf{только две соседние буквы}, при этом выражение в скобках считается буквой.
+
+Сколькими способами могут быть расставлены скобки?
+
+Для двух букв \(a\), \(b\) имеется только одна возможность:
+
+{\vspace{1em} \Large \hfill \((ab)\) \hfill \vspace{1em}}
+
+Для \textbf{трёх букв} таких возможностей уже две:
+
+{\vspace{1em} \Large \hfill \(((ab)c)\) \hfill \((a(bc))\) \hfill \vspace{1em}}
+
+Для \textbf{четырёх букв} количество способов увеличивается до пяти:
+
+{\vspace{1em} \Large \hfill \((((ab)c)d)\) \hfill \(((a(bc))d)\) \hfill \(((ab)(cd))\) \hfill \((a((bc)d))\) \hfill \((a(b(cd)))\) \hfill \vspace{1em}}
+
+\newpage
+
+\hypertarget{Catalan Numbers}{\textbf{Число Каталана}} \(C_{n}\) -- это \textbf{количество способов расставить скобки} в произведении \(n+1\) множителя (мы немного сдвинули последовательность, чтобы формула работала удобнее). При этом договоримся считать, что \(C_{0}=C_{1}=1\).
+
+\(x_{1}x_{2} \ldots x_{n}x_{n+1}\) получается в конечном счёте как произведение некоторого произведения первых нескольких символов на некоторое произведение остальных: \[x_{1}x_{2} \ldots x_{n}x_{n+1}=(x_{1} \ldots x_{r})\cdot(x_{r+1} \ldots x_{n+1})\]
+Первые \(r\) символов могут быть скомбинированы \(C_{r-1}\) способами, последние \(n-r+1\) символов -- \(C_{n-r}\) способами. Таким образом, \[C_{n}=C_{0}C_{n-1}+C_{1}C_{n-2}+\ldots+C_{n-1}C_{0}\]
+Другими словами, чтобы посчитать, например, \(C_{9}\), достаточно выписать одно за одним первые \(9\) \hyperlink{Catalan Numbers}{чисел Каталана}, а под ними -- те же числа в обратном порядке; умножив каждое верхнее число на соответствующее нижнее и сложив, получаем \(C_{9}=4862\).
+{\Large \setlength{\tabcolsep}{4pt}\[\begin{tabularx}{\linewidth}{CCCCCCCCC}
+  1 & 1 & 2 & 5 & 14 & 42 & 132 & 429 & 1430 \\[1em]
+  1430 & 429 & 132 & 42 & 14 & 5 & 2 & 1 & 1 \\
+\end{tabularx}\]}
+
+\begin{center}
+  \textbf{\textit{Поздравляю! Вторая часть пройдена успешно}} % removed draft note (TG 8689): :stars:
+\end{center}
+
+\problems
+
+\addtocounter{problem}{3}
+
+\hypertarget{Catalan Numbers-4}{}\begin{problem}
+  Постройте связь между \textbf{последовательностью чисел Эйлера}, означающей число различных триангуляций в \(n\)-угольнике, и \textbf{последовательностью чисел Каталана}.
+\end{problem}
+
+\begin{problem}[Турнир Ломоносова 1987/6]
+  На окружности даны \(10\) точек. Сколькими способами можно провести пять отрезков, не имеющих общих точек, с концами в данных точках?
+\end{problem}
+
+\begin{problem}[ММО 1950/7-8/2/4]
+  На окружности расположены \(20\) точек. Эти \(20\) точек попарно соединяются \(10\) хордами, не имеющими общих концов и непересекающихся. Сколькими способами это можно сделать?
+\end{problem}
+
+\begin{problem}[problems.ru 60448]
+  Сколько существует способов разрезать выпуклый \((n+2)\)-угольник диагоналями на треугольники?
+\end{problem}
+
+\begin{problem}[Спивак, упр. 7]
+  Докажите, что \(C_{n-1}\) -- нечётно тогда и только тогда, когда \(n=2^{k}\), где \(k\) -- целое неотрицательное число.
+\end{problem}
+
+\hypertarget{Catalan Numbers-9}{}\begin{problem}[Спивак, упр. 8]
+  Рассмотрим произведение \(((((ab)(cd))(ef))(gh))\). Сотрём все закрывающие скобки, после чего заменим все буквы на закрывающие скобки и последнюю из них сотрём: \[(((())())())()\]
+
+  Как видите, получили правильную расстановку скобок. Докажите, что тем самым мы получаем биекцию между расстановками скобок и способами подсчёта произведений.
+\end{problem}
+
+\begin{problem}[Спивак, упр. 9]
+  Сколькими способами можно пройти из левого нижнего угла шахматной доски в её правый верхний угол, сдвигаясь каждым ходом на одну клетку вправо или вверх и ни разу не оказавшись выше диагонали \(a1-h8\)?
+\end{problem}
+
+\begin{problem}[Спивак, упр. 10]
+  Сколькими способами можно расставить числа от \(1\) до \(2n\) в таблицу из двух строк и \(n\) столбцов таким образом, чтобы в каждой из строк числа слева направо возрастали, и каждое число нижней строки было меньше стоящего над ним соответствующего числа верхней строки?
+\end{problem}
+
+\Square
+
+\solutions
+
+\addtocounter{problem}{3}
+
+\begin{solution}
+
+\end{solution}
+
+\begin{solution}
+  Пусть число таких способов для \(2n\) точек на окружности -- \(w_{n}\).
+
+  Можно заметить, что \(w_{1}=C_{1}\), \(w_{2}=C_{2}\) и очевидно выводится для них рекуррентная формула такая же, как и у \hyperlink{Catalan Numbers}{чисел Каталана}, поэтому можно сделать вывод, что \(w_{n}=C_{n}\). Поэтому \[w_{5}=C_{5}=42\]
+\end{solution}
+
+\begin{solution}
+  Аналогично предыдущему просто вычисляем \(10\)-ое \hyperlink{Catalan Numbers}{число Каталана} и вуаля: \[w_{10}=C_{10}=16796\]
+\end{solution}
+
+\begin{solution}
+  После предыдущего задания мы начинаем немного задалбываться вычислять такие большие числа, поэтому при помощи \hyperlink{Catalan Numbers-4}{\textcolor{black}{\textbf{№4.}}} проворачиваем такой трюк.
+
+  Обобщим результат \textbf{Эйлера}: \begin{align*}
+    C_{n-2}=E_{n} &=\frac{2\cdot6\cdot10\cdot\ldots\cdot(4n-10)}{(n-1)!} \to \\
+    \to C_{n}=E_{n+2} &=\frac{2\cdot6\cdot10\cdot\ldots\cdot(4n-2)}{(n+1)!}=\frac{2^{n}\cdot1\cdot3\cdot5\cdot\ldots\cdot(2n-1)}{(n+1)!}= \\
+    &=\frac{1\cdot(2\cdot1)\cdot3\cdot(2\cdot2)\cdot5\cdot(2\cdot3)\cdot\ldots\cdot(2n-1)\cdot(2 \cdot n)}{(n+1)! \cdot n!}= \\
+    &=\frac{1}{n+1}\cdot\binom{2n}{n}
+  \end{align*}
+\end{solution}
+
+\begin{solution}
+  Докажем через \hyperlink{Induction}{индукцию} по \(n\), \textbf{база} легко проверяется теперь к \textbf{переходу}:
+
+  Известно, что \(C_{t-1}\) -- нечётно тогда и только тогда, когда \(t=2^{k}\), где \(k\) -- целое неотрицательное число. Докажем для \(t+1\):
+
+  Рассмотрим слагаемые в рекуррентной формуле числа \(C_{t}\):\[C_{t}=\sum_{i=0}^{t-1}C_{i}C_{t-1-i}\]
+
+  Если \(i+1\) или \(t-i\) -- не степени \(2\), то слагаемое -- чётное.
+
+  Допустим они оба степени \(2\), тогда \[2^{x}+2^{y}=(i+1)+(t-i)=t+1\]
+  Если \(x \ne y\), то \(t+1\), во-первых не степень \(2\), а во-вторых, по \hyperlink{Uniqueness Theorem for Positional Numeral Systems}{основной теореме систем счисления} представляется в виде суммы двух различных степеней \(2\) -- единственным образом, следовательно есть и другое слагаемое \[C_{t-1-i}C_{i}\] которое в сумме с исходным будет давать чётное число.
+
+  Если \(x=y\), тогда \(t+1=2^{x+1}\). В этом случае рассматриваемое слагаемое будет единственным, так как у него нет пары. По предположению индукции оно является нечётным.
+\end{solution}
+
+\begin{solution}
+  Из каждой правильной скобочной последовательности однозначно восстанавливается соответствующее произведение. Следовательно, имеет место \hyperlink{Bijective}{биекция}.
+\end{solution}
+
+\begin{solution}
+  Попытаемся свести задачу к \hyperlink{Catalan Numbers}{числам Каталана}:
+
+  Пусть число таких способов для доски \(n \times n\) -- \(b_{n}\).
+
+  Сразу видно, что \(C_{0}=b_{1}=1=b_{2}=C_{1}\).
+
+  Представим, что каждый шаг вправо соответствует открывающей скобке, а каждый шаг вверх -- закрывающей. Поскольку на любом этапе количество шагов вверх не превышает числа шагов вправо, а всего шагов вправо столько же, сколько шагов вверх, то полученная последовательность ходов, преобразованная в скобочную запись, удовлетворяет условиям \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{№9.}}} Очевидно также, что любую правильную скобочную последовательность можно обратно преобразовать в допустимую последовательность ходов.
+
+  Используя факт из \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{№9.}}} получаем, что \(b_{n}=C_{n-1}\) или в нашем случае: \[b_{8}=C_{7}=\frac{1}{8}\cdot\binom{14}{7}=429\]
+\end{solution}
+
+\begin{solution}
+  Пусть кол-во таких способов \(t_{n}\).
+
+  Сразу заметим, что \(t_{1}=C_{1}\), \(t_{2}=C_{2}\).
+
+  Будем записывать числа последовательно слева направо, при необходимости переходя с одной строки на другую (именно в таком порядке, иначе первое условие не будет выполняться).
+
+  Затем будем расставлять скобки в том же порядке, в котором мы записывали числа. Числу в верхней строке будем сопоставлять закрывающую скобку, а числу в нижней строке -- открывающую. Так как на любом этапе количество закрывающих скобок не может превышать количество открывающих, полученная последовательность удовлетворяет условию задачи \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{№9.}}} И наоборот, по любой такой правильной скобочной последовательности можно восстановить таблицу, удовлетворяющую всем требованиям.
+
+  Вот мы и провели соответствие с \hyperlink{Catalan Numbers}{числами Каталана}, откуда ответ: \[t_{n}=C_{n}=\frac{1}{n+1}\cdot\binom{2n}{n}\]
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Catalan Numbers},title={Источники}]
+
+\end{document}

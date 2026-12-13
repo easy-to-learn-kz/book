@@ -1,0 +1,153 @@
+% Easy to Learn, русская книга целиком. Собирается скриптом build.py (python3 book/build.py),
+% который готовит в _build/ файлы book-preamble.tex, book-chapters.tex, book-interludes-*.tex
+% по order.yaml. Главы не меняются: их тела подключаются как есть.
+\documentclass[10pt,openany]{book}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+\usepackage[fit]{truncate}
+% unified: running head of odd pages = chapter title, cut with "..." if it does not fit
+\newcommand{\EtoLheadtitle}[1]{\truncate{0.8\textwidth}{#1}}
+\input{book-preamble.tex}
+
+\makeatletter
+% Chapter title exactly as EtoL.sty draws it, plus an entry in the table of contents and a
+% PDF bookmark. (In EtoL's \chap, \titlespacing takes \chapter as its 4th argument, so no
+% real \chapter is made and the title is a plain centred block; the book keeps that look.)
+\renewcommand{\chap}[2]{
+  \stepcounter{chap}
+  \fancyhead[LO]{\EtoLheadtitle{#1}}
+  \phantomsection\addcontentsline{toc}{chapter}{#1}
+  \begin{center}
+    \titlespacing{0}{10pt}{20pt}
+    \chapter{\textbf{\LARGE #1}}
+
+    \vspace{0.5em}
+
+    {\large #2}
+  \end{center}}
+% Intro and interlude pages (translations/ru/*.md via md2tex.py): one level below a chapter
+% (TG 8713): left-aligned, \Large instead of \LARGE, a short V rule, author in italics. In the
+% contents they are regular weight (chapters are bold).
+\newcommand{\interlude}[2]{
+  \clearpage
+  \fancyhead[LO]{\EtoLheadtitle{#1}}
+  \phantomsection\addcontentsline{toc}{interlude}{#1}
+  \vspace*{10pt}
+  {\raggedright\Large\bfseries #1\par}
+  \vspace{4pt}
+  {\color{V}\rule{3em}{1.2pt}}\par
+  \vspace{4pt}
+  {\itshape #2\par}
+  \vspace{1.2em}}
+\def\toclevel@interlude{0}
+\newcommand*\l@interlude[2]{%
+  \ifnum\c@tocdepth>\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 0.6em \@plus\p@
+    \begingroup
+      \parindent\z@ \rightskip\@pnumwidth \parfillskip -\@pnumwidth
+      \leavevmode #1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss #2\kern-\p@\kern\p@}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+% contents grouping: the heading "Главы" before the chapters, a short V rule before the closing pages
+\newcommand{\EtoLtocgroup}[1]{\addvspace{1.4em}\noindent{\color{V}\large\bfseries #1}\par\nopagebreak\vskip 0.2em}
+\newcommand{\EtoLtocrule}{\addvspace{1.4em}\noindent{\color{V}\rule{3em}{1.2pt}}\par\nopagebreak}
+\newcommand{\etolcheck}{{\color{V}\(\checkmark\)}~}
+\newcommand{\etolplaceholder}[1]{\par\begin{center}\fcolorbox{srcgray}{white}{\parbox{0.8\linewidth}{\centering\footnotesize\color{srcgray}\textit{[#1]}}}\end{center}\par}
+\newcommand{\etolhead}[1]{\sect{#1}}
+\newcommand{\etolrule}{\par\medskip\noindent{\color{V}\rule{\linewidth}{0.4pt}}\par\medskip}
+\newtcolorbox{etolquote}{blanker, breakable, borderline west={2pt}{0pt}{V}, left=8pt,
+  before skip=6pt, after skip=6pt}
+% Each chapter is read from its own folder: images, \input and the committed Asymptote
+% figures <tex>-N.pdf of the standalone build.
+\newcommand{\EtoLbookchapter}[2]{%
+  \clearpage\onecolumn
+  \graphicspath{{#1}}%
+  \def\input@path{{#1}}%
+  \setcounter{asy}{0}%
+  \def\Jobname{#1#2}%
+  \setcounter{figure}{0}\setcounter{table}{0}%
+  \fancyfoot[RE,LO]{}}% a chapter's own footer note must not run into the next chapters
+\newcommand{\EtoLbookendchapter}{\clearpage\onecolumn\let\input@path\@undefined}
+\makeatother
+
+\begin{document}
+
+\frontmatter
+\includepdf[pages=1]{covers/front.pdf}
+
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{40mm}
+  {\color{V}\fontsize{30}{36}\selectfont\textbf{Easy to Learn}}
+
+  \vspace{6mm}
+  {\Large Математические олимпиады}
+
+  \vfill
+  {\small Текст книги распространяется по лицензии CC BY-SA 4.0}
+
+  \vspace{2mm}
+  {\small 2026}
+\end{center}
+\clearpage
+
+% Оборот титула (TG 8718)
+\thispagestyle{empty}
+\null\vfill
+{\small\urlstyle{same}
+\noindent{\color{V}\large\bfseries Easy to Learn}\par
+\noindent Математические олимпиады\par
+\vspace{6mm}
+\noindent \copyright\ 2026 Өтеу Қуаныш и авторы глав\par
+\vspace{4mm}
+\noindent Текст распространяется по лицензии Creative Commons Attribution-ShareAlike 4.0 International (CC~BY-SA~4.0):\\
+\url{https://creativecommons.org/licenses/by-sa/4.0/deed.ru}\par
+\vspace{4mm}
+\noindent Сайт: \url{easytolearn.kz}\par
+\vspace{4mm}
+\noindent Версия от 13.12.2026\par
+}
+\clearpage
+
+% Авторы (TG 8718, 8727, 8729). Строки глав пишет build.py в book-authors.tex
+% из полей \chap{название}{авторы} в порядке order.yaml.
+\thispagestyle{empty}
+{\raggedright\Large\bfseries\color{V} Авторы\par}
+\vspace{2pt}
+{\color{V}\rule{3em}{1.2pt}}\par
+\vspace{6pt}
+{\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}X@{}}
+\input{book-authors.tex}
+\end{tabularx}\par
+\vspace{8pt}
+{\raggedright\large\bfseries\color{V} Редакция\par}
+\vspace{2pt}
+{\color{V}\rule{3em}{1.2pt}}\par
+\vspace{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}X@{}}
+Ведущий редактор и вёрстка & Лим Эрик\\
+Редакторы разделов: & \\
+\quad комбинаторика & Лим Эрик, Абдиров Омар\\
+\quad алгебра & Ким Денис\\
+\quad теория чисел & Курманкулов Султан, Уалихан Альнур\\
+\end{tabularx}\par
+}
+\clearpage
+
+\fancyhead[LO]{\contentsname}
+{\hypersetup{linkcolor=black}\tableofcontents}
+
+\mainmatter
+\input{book-interludes-start.tex}
+\addtocontents{toc}{\protect\EtoLtocgroup{Главы}}
+\input{book-chapters.tex}
+\addtocontents{toc}{\protect\EtoLtocrule}
+\input{book-interludes-end.tex}
+
+\clearpage
+\includepdf[pages=1]{covers/back.pdf}
+\end{document}

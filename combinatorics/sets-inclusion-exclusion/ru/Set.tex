@@ -1,0 +1,473 @@
+\documentclass[10pt]{book}
+\usepackage[english, russian]{babel}
+\usepackage[russian]{EtoL}
+
+\begin{filecontents*}{\jobname.bib}
+  @online{Set-1,
+    organization = {МатБюро},
+    url          = {https://www.matburo.ru/ex_tv.php?p1=tvvi},
+    urldate      = {2025-12-15},
+    langid       = {russian},
+    keywords     = {Set}
+  }
+
+  @online{Set-2,
+    organization = {МЦНМО},
+    url          = {https://problems.ru},
+    urldate      = {2025-12-15},
+    addendum     = {ID: 107704, 98400, 104074},
+    langid       = {russian},
+    keywords     = {Set}
+  }
+
+  @incollection{Set-3,
+    author    = {Li, Kin Y.},
+    title     = {Inclusion--Exclusion Principle},
+    pages     = {38},
+    booktitle = {Math Problem Book I},
+    publisher = {Hong Kong Mathematical Society},
+    location  = {Hong Kong},
+    date      = {2001},
+    isbn      = {978-0486417570},
+    langid    = {english},
+    keywords  = {Set}
+  }
+\end{filecontents*}
+
+\addbibresource{Set.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Множества и их приколы}{Курманалина Томирис, Лим Эрик}
+
+\begin{quote}
+  Алпыс штук суши, бір пицца, кола, фри.
+
+  Бар болған бойынша бес мың бес жүз тенге.
+
+  Чё там ба?
+\end{quote}
+
+\hypertarget{Set}{\textbf{Множество}} -- это группа/совокупность различных объектов.
+
+Сами \textbf{множества} бывают абсолютно любыми, они могут содержать числа, геометрические объекты, переменные, буквы, всё что хотите.
+
+Скорее всего вы сталкивались с понятием \textbf{множеств} в математике раньше. Например, \textit{множество натуральных чисел} (обозначается, как \(\mathbb{N}\)) -- это набор состоящий из всех натуральных чисел.
+
+\newpage
+
+\sect{Парочка определений и обозначений:}
+
+Определим \(3\) множества: \begin{enumerate}
+  \item \(A=\{23, 34, 13, 17\}\)
+  \item \(B=\{13, 17, 29, 24, 32\}\)
+  \item \(C=\{17, 29\}\)
+\end{enumerate}
+
+\begin{itemize}
+  \item \(\medcup\) означает \hypertarget{Union}{\textit{объединение}} \hyperlink{Set}{множеств}, например \(A \medcup B=\{23,\allowbreak 34,\allowbreak 13,\allowbreak 17,\allowbreak 29,\allowbreak 24,\allowbreak 32\}\) часто изображают в виде \textbf{диаграммы Венна} или \textbf{Эйлера-Венна}, как на рисунке ниже.
+  \item \(\medcap\) означает \hypertarget{Intersection}{\textit{пересечение}} \hyperlink{Set}{множеств}, пример \(A \medcap B=\{13,17\}\).
+  \item \(|A|\) означает \hypertarget{Cardinality}{\textit{мощность}} \hyperlink{Set}{множества}, иными словами кол-во его элементов, также основываясь на прошлом примере, \(|A|=4\).
+  \item \(\overline{A}\) означает \textit{отрицание} или же все элементы, которые не входят в это \hyperlink{Set}{множество}, если мы рассматриваем пространство, где кроме \hyperlink{Set}{множеств} \(A,\, B,\, C\) ничего нет, то \(\overline{A}=\{29, 24, 32\}\).
+  \item \(C \subset B\) означает, что \(C\) является \hypertarget{Subset}{\textit{подмножеством}} \(B\), т.е. все элементы \(C\) являются элементами \(B\).
+  \item \(\backslash\) применяется, если \(C \subset B\), это \(B\) без \(C\), пример \(B \backslash C=\{13, 24, 32\}\).
+\end{itemize}
+Всё это нужно, для лучшего понимания следующей подтемы, а пока что парочка примеров.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair A=(-2,0), B=(2,0), C=(1,1);
+      path wA=circle(A,3), wB=circle(B,3), wC=circle(C,1);
+      pair X1=intersectionpoint(A--C,wA), X2=intersectionpoint(A--C,wC);
+      pair[] N={(-3,2), (-2,-1), (0,0), (X1+X2)/2, (C+dir(A--C)/3), (4,1), (3,-2)};
+
+      fill(wA, O+opacity(0.5));
+      fill(wB, V+opacity(0.5));
+
+      draw(wA);
+      draw(wB);
+
+      label("\(23\)", N[0], fontsize(8));
+      label("\(34\)", N[1], fontsize(8));
+      label("\(13\)", N[2], fontsize(8));
+      label("\(17\)", N[3], fontsize(8));
+      label("\(29\)", N[4], fontsize(8));
+      label("\(32\)", N[5], fontsize(8));
+      label("\(24\)", N[6], fontsize(8));
+    \end{asy}
+    \caption*{\(A \medcup B\)}
+  \end{minipage}
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair A=(-2,0), B=(2,0), C=(1,1);
+      path wA=circle(A,3), wB=circle(B,3), wC=circle(C,1);
+      pair X1=intersectionpoint(A--C,wA), X2=intersectionpoint(A--C,wC);
+      pair[] N={(0,0), (X1+X2)/2}, T=intersectionpoints(wA,wB);
+
+      fill(arc(A,T[1],T[0])--arc(B,T[0],T[1])--cycle, O+opacity(0.5));
+      fill(arc(A,T[1],T[0])--arc(B,T[0],T[1])--cycle, V+opacity(0.5));
+
+      draw(arc(A,T[1],T[0])--arc(B,T[0],T[1])--cycle);
+
+      label("\(13\)", N[0], fontsize(8));
+      label("\(17\)", N[1], fontsize(8));
+    \end{asy}
+    \caption*{\(A \medcap B\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair A=(-2,0), B=(2,0), C=(1,1);
+      path wA=circle(A,3), wB=circle(B,3), wC=circle(C,1);
+      pair[] N={(C+dir(A--C)/3), (4,1), (3,-2)}, T=intersectionpoints(wA,wB), P=intersectionpoints(wA,wC);
+
+      fill(arc(A,P[0],P[1])--arc(C,P[1],P[0],direction=CW)--cycle, O+opacity(0.5));
+      fill(arc(A,T[1],T[0])--arc(B,T[0],T[1],direction=CW)--cycle, V+opacity(0.5));
+
+      draw((0,3)--(0,-3)--cycle, invisible);
+      draw(arc(A,P[0],P[1])--arc(C,P[1],P[0],direction=CW)--cycle);
+      draw(arc(A,T[1],T[0])--arc(B,T[0],T[1],direction=CW)--cycle);
+
+      label("\(29\)", N[0], fontsize(8));
+      label("\(32\)", N[1], fontsize(8));
+      label("\(24\)", N[2], fontsize(8));
+    \end{asy}
+    \caption*{\(\overline{A}\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair A=(-2,0), B=(2,0), C=(1,1);
+      path wA=circle(A,3), wB=circle(B,3), wC=circle(C,1);
+      pair X1=intersectionpoint(A--C,wA), X2=intersectionpoint(A--C,wC);
+      pair[] N={(0,0), (X1+X2)/2, (C+dir(A--C)/3), (4,1), (3,-2)};
+
+      fill(wC, O+opacity(0.5));
+      fill(wB, V+opacity(0.5));
+
+      draw(wC);
+      draw(wB);
+
+      label("\(13\)", N[0], fontsize(8));
+      label("\(17\)", N[1], fontsize(8));
+      label("\(29\)", N[2], fontsize(8));
+      label("\(32\)", N[3], fontsize(8));
+      label("\(24\)", N[4], fontsize(8));
+    \end{asy}
+    \caption*{\(C \subset B\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair B=(2,0), C=(1,1);
+      path wB=circle(B,3), wC=circle(C,1);
+      pair[] N={(0,0), (4,1), (3,-2)};
+
+      fill(wB, V+opacity(0.5));
+      fill(wC, white);
+
+      draw(wB);
+      draw(wC);
+
+      label("\(13\)", N[0], fontsize(8));
+      label("\(32\)", N[1], fontsize(8));
+      label("\(24\)", N[2], fontsize(8));
+    \end{asy}
+    \caption*{\(B \backslash C\)}
+  \end{minipage}
+\end{figure}
+
+\newpage
+
+\example
+
+\hspace{2mm} Члены Мажилиса Парламента Казахстана образовали \textit{фракции} так, что для любых двух \textit{фракций} \(A\) и \(B\) (необязательно различных), \(\overline{A \medcup B}\) -- тоже \textit{фракция}. Докажите, что для любых двух фракций \(A\) и \(B\), \(A \medcup B\) -- также \textit{фракция}.
+
+Рассмотрим две \textit{фракции} \(A\) и \(B\) из условия известно, что \(\overline{A \medcup B}\) -- \textit{фракция}, но также условие не говорит, что \textit{фракции} должны быть различны, поэтому \[\overline{\overline{A \medcup B} \medcup \overline{A \medcup B}}=\overline{\overline{A \medcup B}}=A \medcup B\] является \textit{фракцией}.
+
+\medskip
+
+\example
+
+\hspace{2mm}
+
+\newpage
+
+\addcontentsline{toc}{subsection}{Формула включений-исключений}
+
+\sect{Формула включений-исключений}
+
+\begin{quote}
+  Зачем вообще нужна эта формула?
+
+  Можно же просто построить круги Венна и посчитать.
+
+  Но что вы будете делать если множеств больше трёх, например 5 или 50?
+
+  В таком случае таким методом будет очень сложно посчитать.
+\end{quote}
+
+{\emergencystretch=1em Сама \textbf{формула} используется для подсчёта элементов некоторого количества \hyperlink{Set}{множеств}. Давайте для начала поймём, как она выглядит для их небольшого числа.\par}
+
+\begin{theorem}{Inclusion-Exclusion Formula Case 2}{Формула включений-исключений случай для двух}
+  \[|A \medcup B|=|A|+|B|-|A \medcap B|\]
+\end{theorem}
+
+В сумме \(|A|+|B|\) \hyperlink{Intersection}{пересечение} \(|A \medcap B|\) учтено дважды (как элементы \(A\), \\ так и \(B\)), чтобы компенсировать это вычтем его.
+
+\begin{theorem}{Inclusion-Exclusion Formula Case 3}{Формула включений-исключений случай для трёх}
+  \[|A \medcup B \medcup C|=|A|+|B|+|C|-|A \medcap B|-\ldots+|A \medcap B \medcap C|\]
+\end{theorem}
+
+Назовём \textit{двукратными} и \textit{трёхкратными} элементы, входящие в пересечение ровно двух и трёх \hyperlink{Set}{множеств} соответственно. В \(|A|+|B|+|C|\) все \textit{двукратные} элементы учлись \textbf{дважды} и каждый \textit{трёхкратный} -- \textbf{трижды}. Вычтя три попарных пересечения, мы «восстановили справедливость» в отношении \textit{двукратных} элементов, однако при этом трижды вычли элементы, принадлежащие всем трём \hyperlink{Set}{множествам}, -- они оказались полностью неучтёнными.  Поэтому необходимо добавить \hyperlink{Cardinality}{мощность} тройного пересечения.
+
+Разберём примеры решений типовых задач с использованием \textbf{формулы \\ включений-исключений} для случаев двух и трёх множеств.
+
+\newpage
+
+\example
+
+\hspace{2mm} При обследовании читательских вкусов студентов выяснилось, что: \\ \(60\%\) студентов -- читают журнал \(A\), \(50\%\) -- журнал \(B\), \(50\%\) -- журнал \(C\), \\ \(30\%\) -- журналы \(A\) и \(B\), \(40\%\) -- журналы \(A\) и \(C\), \(20\%\) -- журналы \(B\) и \(C\), и \\ \(10\%\) -- читают все журналы. Узнайте какой процент студентов:
+\begin{enumerate}
+  \item не читает ни один из этих журналов.
+  \item читает хотя бы \(2\) журнала.
+  \item читает ровно два журнала.
+\end{enumerate}
+
+Условие задачи само напрашивается на \hyperlink{Inclusion-Exclusion Formula Case 3}{формулу}, поэтому введём очевидные обозначения, как \(A\) -- множество студентов читающих журнал \(A\) и аналогично остальные.
+
+\begin{enumerate}
+  \item По \hyperlink{Inclusion-Exclusion Formula Case 3}{\textbf{формуле включений-исключений для трёх множеств:}} \begin{multline*}
+    |A \medcup B \medcup C|=|A|+|B|+|C|-|A \medcap B|-|A \medcap C|-|B \medcap C|+|A \medcap B \medcap C|= \\
+    =60\%+50\%+50\%-30\%-40\%-20\%+10\%=80\%
+  \end{multline*}
+  Очевидно, что \textbf{общее кол-во студентов} -- \(100\%\), при этом ровно \(80\%\) студентов читают хотя бы один журнал следовательно ровно \(100\%-80\%=20\%\) -- не читает ни одного из этих трёх журналов.
+  \hypertarget{Set-3.2}{\item Достаточно просто посчитать \hyperlink{Union}{объединение} всех попарных пересечений \hyperlink{Set}{множеств}, т.к. к \hyperlink{Intersection}{пересечениям} можно относиться также, как и к обычным множествам применим \hyperlink{Inclusion-Exclusion Formula Case 3}{\textbf{формулу включений-исключений:}} \begin{multline*}
+    |(A \medcap B)\medcup(A \medcap C)\medcup(B \medcap C)|=|A \medcap B|+|A \medcap C|+|B \medcap C|- \\
+    -|(A \medcap B)\medcap(A \medcap C)|-|(A \medcap B)\medcap(B \medcap C)|-|(A \medcap C)\medcap(B \medcap C)|+ \\
+    +|(A \medcap B)\medcap(A \medcap C)\medcap(B \medcap C)|=|A \medcap B|+|A \medcap C|+|B \medcap C|-2|A \medcap B \medcap C|= \\
+    =30\%+40\%+20\%-2\cdot10\%=70\%
+  \end{multline*}}
+  \hypertarget{Set-3.3}{\item Для того, чтобы посчитать процент \textbf{студентов читающих ровно два журнала} достаточно из значения, которое мы получили выше отнять процент студентов читающих все три журнала, а это просто: \[|(A \medcap B)\medcup(A \medcap C)\medcup(B \medcap C)|-|A \medcap B \medcap C|=70\%-10\%=60\%\]}
+\end{enumerate}
+
+\newpage
+
+\example
+
+\hspace{2mm} На одной из кафедр университета работают \(13\) человек, причём каждый из них знает хотя бы один язык. Известно, что: \\ \(10\) человек знают английский, семеро -- немецкий, шестеро -- французский, \\ пятеро знают английский и немецкий, четверо -- английский и французский, \\ трое -- немецкий и французский. Узнайте сколько человек знают:
+\begin{enumerate}
+  \item все три перечисленных языка.
+  \item ровно \(2\) языка.
+  \item только английский язык.
+\end{enumerate}
+
+Сразу, как в прошлом примере, обозначим множества людей работающих на кафедре, как
+\begin{itemize}
+  \item \(E\) -- знающих английский
+  \item \(G\) -- знающих немецкий
+  \item \(F\) -- знающих французский
+\end{itemize}
+\begin{enumerate}
+  \item В \hyperlink{Inclusion-Exclusion Formula Case 3}{\textbf{формуле включений-исключений}} нам известны все значения, кроме \hyperlink{Cardinality}{мощности} \hyperlink{Intersection}{пересечения} всех \hyperlink{Set}{множеств}, поэтому пункт сводится к решению простого уравнения: \[13=10+7+6-5-4-3+|E \medcap G \medcap F|\Leftrightarrow|E \medcap G \medcap F|=2\]
+  \item Из \hyperlink{Set-3.2}{Примера 3.2} и \hyperlink{Set-3.3}{3.3} известно, что это равно: \[|E \medcap G|+|E \medcap F|+|G \medcap F|-3|E \medcap G \medcap F|=5+4+3-3\cdot2=6\]
+  \item Если человек знает только английский, то это равносильно тому, что он не знает немецкий и французский, поэтому применим \hyperlink{Inclusion-Exclusion Formula Case 3}{\textbf{формулу включений-исключений}} \textbf{кол-во людей знающих немецкий или французский} и отнимем от \textbf{общего кол-ва рабочих кафедры:} \begin{gather*}
+    |G \medcup F|=|G|+|F|-|G \medcap F|=7+6-3=10 \\
+    |E \medcup G \medcup F|-|G \medcup F|=13-10=3
+  \end{gather*}
+\end{enumerate}
+
+\newpage
+
+\begin{theorem}{Inclusion-Exclusion Formula}{Формула включений-исключений}
+  \[\left|\bigcup_{i=1}^{n}A_{i}\right|=\sum_{i=1}^{n}(-1)^{i-1}\sum_{a_{1}<\ldots<a_{i}}\left|\bigcap_{j=1}^{i}A_{a_{j}}\right|\]
+\end{theorem}
+
+Формула выглядит очень \ldots \texttt{страшно}, но суть её проста: \\ сначала суммируем \hyperlink{Cardinality}{мощности} всех \hyperlink{Set}{множеств}, вычитаем \hyperlink{Cardinality}{мощности} всех попарных \hyperlink{Intersection}{пересечений}, прибавляем \hyperlink{Cardinality}{мощности} всех тройных \hyperlink{Intersection}{пересечений} и так далее, чередуя знаки до последнего слагаемого -- \hyperlink{Cardinality}{мощности} пересечения всех \(n\) множеств.
+
+Докажем с помощью \hyperlink{Induction}{метода математической индукции} база для одного, двух и трёх \hyperlink{Set}{множеств} мы доказали выше. Допустим для \(k\) \hyperlink{Set}{множеств} \textbf{формула} работает, т.к. она считает \hyperlink{Cardinality}{мощность} достаточно посмотреть сколько раз считается определённый элемент состоящий в определённых \hyperlink{Set}{множествах}, потому что все ему подобные элементы посчитаются также. Рассмотрим какой-то элемент \(e\).
+
+Достаточно доказать, что \(e\) считается ровно один раз.
+
+\textbf{Случай 1:} \(e\) состоит в \(i \leqslant k\) \hyperlink{Set}{множествах}.
+
+БОО он находится в \(A_{1},\, \ldots,\, A_{i}\), но тогда в правой части \textbf{формулы} \hyperlink{Cardinality}{мощность} любого \hyperlink{Set}{множества} в котором участвуют \(A_{i+1},\, \ldots,\, A_{k+1}\) равняется \(0\) (\(e\) не входит ни в одно из них, следовательно и в пересечении тоже не может быть).
+
+Когда мы уберём все такие \hyperlink{Intersection}{пересечения}, то \textbf{формула} уже будет давать \(1\), по предположению индукции.
+
+\textbf{Случай 2:} \(e\) состоит во всех \hyperlink{Set}{множествах}.
+
+Он считается в каждом из \hyperlink{Set}{множеств} в правой части ровно \(1\) раз, поэтому вычислим \textbf{кол-во \hyperlink{Set}{множеств} включающих в себя определённое количество \hyperlink{Intersection}{пересекающихся} \hyperlink{Set}{множеств}}.
+
+\textbf{\hyperlink{Set}{Множеств} включающих в себя ровно одно \hyperlink{Set}{множество}:} \(n=\binom{n}{1}\)
+
+\textbf{\hyperlink{Set}{Множеств} включающих в себя ровно два \hyperlink{Set}{множества}:} \(\binom{n}{2}\)
+\[\ldots\]
+\textbf{\hyperlink{Set}{Множеств} включающих в себя ровно \(i\) \hyperlink{Set}{множеств}:} \(\binom{n}{i}\)
+
+Сложив/отняв всё получим, что \(e\) считается ровно столько раз \[S=\sum_{i=1}^{k+1}(-1)^{i-1}\binom{k+1}{i}=-\sum_{i=1}^{k+1}(-1)^{i}\binom{k+1}{i}\]
+Если запишем разложение \((1-1)^{k+1}\) по формуле \hyperlink{Binomial Theorem}{Бинома Ньютона} получим: \[0=(1-1)^{k+1}=\sum_{i=0}^{k+1}(-1)^{i}\binom{k+1}{i}=1-S \Leftrightarrow S=1\]
+
+\problems
+
+\begin{problem}[Окружная олимпиада Москвы 2006/6/1]
+  В саду у Ани и Вити росло \(2006\) розовых кустов. Витя полил половину всех кустов, и Аня полила половину всех кустов. При этом оказалось, что ровно три куста, самые красивые, были политы и Аней, и Витей. Сколько розовых кустов остались неполитыми?
+\end{problem}
+
+\begin{problem}[Турнир Ломоносова 2001/2]
+  В группе из \(50\) ребят некоторые знают все буквы, кроме \texttt{Р}, которую просто пропускают при письме, а остальные знают все буквы, кроме \texttt{К}, которую тоже пропускают. Однажды учитель попросил \(10\) учеников написать слово \texttt{КОТ}, \(18\) других учеников -- слово \texttt{РОТ}, а остальных -- слово \texttt{КРОТ}. При этом слова \texttt{КОТ} и \texttt{РОТ} оказались написанными по \(15\) раз. Сколько ребят написали своё слово верно?
+\end{problem}
+
+\begin{problem}[Турнир городов 1998/осень/тренировочный/8-9/1]
+  Куб со стороной \(20\) разбит на \(8000\) единичных кубиков, и в каждом кубике записано число. Известно, что в каждом столбике из \(20\) кубиков, параллельном ребру куба, сумма чисел равна \(1\) (рассматриваются столбики всех трёх направлений). В некотором кубике записано число \(10\). Через этот кубик проходит три слоя \(1\times20\times20\), параллельные граням куба. Найдите сумму всех чисел вне этих слоёв.
+\end{problem}
+
+\begin{problem}
+  Пусть \(A\) -- множество из восьми элементов. Найдите максимальное количество подмножеств \(A\) состоящих из трёх элементов, таких, что пересечение любых двух из них не является множеством состоящим из двух элементов.
+\end{problem}
+
+\begin{problem}
+  Даны натуральные \(m \geqslant n>0\). Найдите кол-во различных сопоставлений элементов \(M=\{1, \ldots, m\}\) элементам \(N=\{1, \ldots, n\}\) (не обязательно каждому элементу из \(N\) соответствует уникальный элемент из \(M\)) таких, что у каждого элемента из \(N\) будет пара.
+\end{problem}
+
+\begin{problem}[IMO 1991 P3]
+  Пусть \(S=\{1, 2, 3, \ldots, 280\}\). Найдите минимальное натуральное \(n\) такое, что в любом подмножестве из \(S\) состоящем из \(n\) элементов существует \(5\) попарно взаимно простых чисел.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \textbf{Ответ:} \(3\)
+
+  Обозначим \(2\) \hyperlink{Set}{множества}:
+  \begin{itemize}
+    \item \(V\) -- кусты политые Витей
+    \item \(A\) -- кусты политые Аней
+  \end{itemize}
+  Причём \(|V|=|A|=\frac{2006}{2}=1003,\, |V \medcap A|=3\), поэтому применив \hyperlink{Inclusion-Exclusion Formula Case 2}{формулу включений-исключений} поймём, какие цветы они полили вместе \[|V \medcup A|=|V|+|A|-|V \medcap A|=1003+1003-3=2003\]
+  Следовательно неполитых кустов осталось: \(\boxed{2006-2003=3}\)
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \(8\)
+
+  Заметим, что все кого попросили написать \texttt{КРОТ} написали либо \texttt{РОТ}, либо \texttt{КОТ}, т.е. не справились с заданием, таких ребят: \(50-10-18=22\)
+
+  Но при этом в \hyperlink{Union}{объединении} детей написавших \texttt{РОТ} или \texttt{КОТ}: \(15+15=30\)
+
+  Получается \textbf{всего детей написавших правильно:} \(30-22=8\)
+
+  Остальные написали \texttt{ОТ}, что неправильно.
+\end{solution}
+
+\begin{solution}
+  \textbf{Ответ:} \(333\)
+
+  Обозначим \(3\) \hyperlink{Set}{множества}:
+  \begin{itemize}
+    \item \(X\) -- числа в кубиках первого слоя проходящего через кубик с \(10\)
+    \item \(Y\) -- числа в кубиках второго слоя проходящего через кубик с \(10\)
+    \item \(Z\) -- числа в кубиках третьего слоя проходящего через кубик с \(10\)
+  \end{itemize}
+  Пусть \(S(A)\) -- сумма всех чисел в \(A\). Заметим, что для \(S\) работают те же соображения \hyperlink{Inclusion-Exclusion Formula Case 3}{формулы включений-исключений}. Т.к. сумму чисел во всех кубиках нетрудно вычислить, достаточно посчитать: \begin{multline*}
+    S(X \medcup Y \medcup Z)=S(X)+S(Y)+S(Z)-S(X \medcap Y)-S(X \medcap Z)-S(Y \medcap Z)+ \\
+    +S(X \medcap Y \medcap Z)=20\cdot1+20\cdot1+20\cdot1-1-1-1+10=67
+  \end{multline*}
+  \textbf{Сумма чисел во всех кубиках:} \(20\cdot20\cdot1=400\)
+
+  \textbf{Сумма в кубиках не содержащих слои \(X,\, Y,\, Z\):} \(400-67=333\)
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} \(8\)
+
+  \textbf{Оценка:} БОО \(A=\{1, 2, 3, \ldots, 8\}\), а число спрашиваемое в задаче -- \(n\). А \hyperlink{Subset}{подмножества} на которых оно достигается: \(B_{1},\, \ldots,\, B_{n}\)
+  
+  Рассмотрим элемент \(a \in A,\, B_{1},\, \ldots,\, B_{k}\), тогда \[8=|A|\geq\left|\bigcup_{i=1}^{k}B_{i}\right|=\underbrace{(3-1)+\ldots+(3-1)}_{k}+1=2k+1\Rightarrow3 \geqslant k\]
+  Каждый элемент содержится в не более, чем в трёх \hyperlink{Set}{множествах}, т.е. \[3\cdot|A|\geqslant\sum_{i=1}^{n}|B_{i}|=3n\Rightarrow8 \geqslant n\]
+
+  \textbf{Пример:} \vspace{1em}
+  
+  \begin{tabularx}{\linewidth}{|C|C|C|C|C|C|C|C|C|} \hline
+    & \(1\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) & \(7\) & \(8\) \\ \hline
+    \(B_{1}\) & \(+\) & \(+\) & \(+\) & \(-\) & \(-\) & \(-\) & \(-\) & \(-\) \\ \hline
+    \(B_{2}\) & \(+\) & \(-\) & \(-\) & \(+\) & \(+\) & \(-\) & \(-\) & \(-\) \\ \hline
+    \(B_{3}\) & \(+\) & \(-\) & \(-\) & \(-\) & \(-\) & \(+\) & \(+\) & \(-\) \\ \hline
+    \(B_{4}\) & \(-\) & \(+\) & \(-\) & \(+\) & \(-\) & \(-\) & \(+\) & \(-\) \\ \hline
+    \(B_{5}\) & \(-\) & \(+\) & \(-\) & \(-\) & \(-\) & \(+\) & \(-\) & \(+\) \\ \hline
+    \(B_{6}\) & \(-\) & \(-\) & \(+\) & \(+\) & \(-\) & \(-\) & \(-\) & \(+\) \\ \hline
+    \(B_{7}\) & \(-\) & \(-\) & \(+\) & \(-\) & \(+\) & \(+\) & \(-\) & \(-\) \\ \hline
+    \(B_{8}\) & \(-\) & \(-\) & \(-\) & \(-\) & \(+\) & \(-\) & \(+\) & \(+\) \\ \hline
+  \end{tabularx}
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} \(\displaystyle \sum_{i=0}^{n}(-1)^{i}\binom{n}{i}(n-i)^{m}\)
+
+  Посчитаем сопоставления не подходящие под условие и отнимем от \textbf{общего кол-ва}. Обозначим \(n\) \hyperlink{Set}{множеств}: \(F_{1},\, \ldots,\, F_{n}\), где \(F_{i}\) -- \hyperlink{Set}{множество} сопоставлений, где у \(i\) нет пары. По \hyperlink{Inclusion-Exclusion Formula}{обобщённой формуле включений-исключений}: \[\left|\bigcup_{i=1}^{n}F_{i}\right|=\sum_{i=1}^{n}(-1)^{i-1}\sum_{f_{1}<\ldots<f_{i}}\left|\bigcap_{j=1}^{i}F_{f_{j}}\right|=\sum_{i=1}^{n}(-1)^{i-1}\binom{n}{i}(n-i)^{m}\]
+  Теперь по полочкам, почему второе равенство имеет смысл:
+  \begin{enumerate}
+    \item Чтобы затронуть все сопоставления в которых нет \(i\) элементов умножаем на \hyperlink{Binomial Coefficient}{бином}, т.к. \hyperlink{Cardinality}{мощность} каждого такого \hyperlink{Set}{множества} симметрична одинакова.
+    \item Мы выбрали \(i\) элементов, у которых нет пары следовательно у \(m\) элементов из \(M\) могут быть в паре только \(n-i\) элементов из \(N\). Для каждого считаем, отсюда и выходит степень.
+  \end{enumerate}
+  \textbf{Общее кол-во сопоставлений:} \(n^{m}\)
+
+  \textbf{Отображений:} \[n^{m}-\sum_{i=1}^{n}(-1)^{i-1}\binom{n}{i}(n-i)^{m}=\sum_{i=0}^{n}(-1)^{i}\binom{n}{i}(n-i)^{m}\]
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Ответ:} \(217\)
+
+  Обозначим \(A_{m}\), как \hyperlink{Set}{множество} элементов \(S\) делящихся на \(m\). Будем рассматривать \hyperlink{Subset}{подмножество} \(T \subset S\).
+
+  \emergencystretch=3em\textbf{Оценка:} Рассмотрим \(|A_{2} \medcup A_{3} \medcup A_{5} \medcup A_{7}|\), по \hyperlink{Inclusion-Exclusion Formula}{обобщённой формуле включений-исключений}: \begin{multline*}
+    |T|=|A_{2} \medcup A_{3} \medcup A_{5} \medcup A_{7}|=|A_{2}|+|A_{3}|+|A_{5}|+|A_{7}|- \\
+    -|A_{2\cdot3}|-|A_{2\cdot5}|-|A_{2\cdot7}|-|A_{3\cdot5}|-|A_{3\cdot7}|-|A_{5\cdot7}|+|A_{2\cdot3\cdot5}|+|A_{2\cdot3\cdot7}|+|A_{2\cdot5\cdot7}|+ \\
+    +|A_{3\cdot5\cdot7}|-|A_{2\cdot3\cdot5\cdot7}|=\floor{\frac{280}{2}}+\floor{\frac{280}{3}}+\floor{\frac{280}{5}}+\floor{\frac{280}{7}}- \\
+    -\floor{\frac{280}{6}}-\floor{\frac{280}{10}}-\floor{\frac{280}{14}}-\floor{\frac{280}{15}}-\floor{\frac{280}{21}}-\floor{\frac{280}{35}}+ \\
+    +\floor{\frac{280}{30}}+\floor{\frac{280}{42}}+\floor{\frac{280}{70}}+\floor{\frac{280}{105}}-\floor{\frac{280}{210}}=140+93+56+40- \\
+    -46-28-20-18-13-8+9+6+4+2-1=216
+  \end{multline*}
+  Если \(n\leqslant216\), то в \(T\) по \hyperlink{Pigeonhole Principle}{принципу Дирихле} из любой пятёрки чисел будут находиться \(2\) имеющие общий делитель.
+
+  \textbf{Доказательство:} Без этого \hyperlink{Subset}{подмножества} в \(S\) остаётся \(8\) составных чисел, при этом тут \(4\) простых числа, поэтому в \(S\) \(59\) простых чисел и \(220\) составных.
+
+  Если в \(T\) хотя бы \(5\) чисел, каждое из которых простое или равно \(1\), то очевидно, что пятёрка существует. Следовательно, таких чисел в \(T\) не больше \(4\), и в нём хотя бы \(217-4=213\) составных чисел. Значит в \(S \backslash T\) составных не больше \(7\), поэтому достаточно показать \(8\) непересекающихся наборов из пяти взаимно простых чисел, что и будет значить, что один из них входит в \(T\):
+
+  {\vspace{0.5em} \Large \begin{tabularx}{\linewidth}{CCCCC}
+    \(2\cdot2\) & \(3\cdot3\) & \(5\cdot5\) & \(7\cdot7\) & \(13\cdot13\) \\ 
+    \(2\cdot23\) & \(3\cdot19\) & \(5\cdot17\) & \(7\cdot13\) & \(11\cdot11\) \\
+    \(2\cdot29\) & \(3\cdot23\) & \(5\cdot19\) & \(7\cdot17\) & \(11\cdot13\) \\
+    \(2\cdot31\) & \(3\cdot29\) & \(5\cdot23\) & \(7\cdot19\) & \(11\cdot17\) \\
+    \(2\cdot37\) & \(3\cdot31\) & \(5\cdot29\) & \(7\cdot23\) & \(11\cdot19\) \\
+    \(2\cdot41\) & \(3\cdot37\) & \(5\cdot31\) & \(7\cdot29\) & \(11\cdot23\) \\
+    \(2\cdot43\) & \(3\cdot41\) & \(5\cdot37\) & \(7\cdot31\) & \(13\cdot17\) \\
+    \(2\cdot47\) & \(3\cdot43\) & \(5\cdot41\) & \(7\cdot37\) & \(13\cdot19\)
+  \end{tabularx}}
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Set},title={Источники}]
+
+\end{document}

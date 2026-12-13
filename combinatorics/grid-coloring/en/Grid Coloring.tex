@@ -1,0 +1,1042 @@
+\documentclass[10pt]{book}
+\usepackage[english]{babel}
+\usepackage[english]{EtoL}
+
+\newsavebox{\imgbox}
+\sbox{\imgbox}{\includegraphics[width=0.4\textwidth]{Grid Coloring-2.png}}
+
+\begin{document}
+
+\chap{Colorings and Grids}{Mussin Salim, Akhmedova Feride, Abdirov Omar}
+
+\begin{quote}[Karl Marx (1818-1883) -- German philosopher and sociologist]
+  A novice in politics, like a novice in the natural sciences, \\
+  is like a painter who knows only two colors -- white and black, \\
+  or, if you will, black-and-white and red.
+\end{quote}
+
+\begin{center}
+  \includegraphics[width=0.5\textwidth]{Grid Coloring-1-pixel.png}
+\end{center}
+
+Contrary to (or perhaps in line with) Karl Marx’s words, black and white paint will be quite enough for our purposes!
+
+What matters today is not \textbf{how many} colors you have, but \textbf{how} you use them.
+
+\textbf{Colorings and counting in grids} are topics that future \textit{mathematicians} are quite likely to encounter along the way. They may not always appear in their pure form, but rather as \textit{echoes}/parts of the solution to another combinatorial problem.
+Even if a problem doesn’t directly call for these ideas, it may still rely on reasoning that has its roots in concepts of colorings and grids that we’ll be exploring today.
+
+So, let’s move on to some theory and examples!
+
+\newpage
+
+\addcontentsline{toc}{section}{Colorings}
+\sect{Colorings: theory (that’s all?)}
+
+In fact, most of the \textbf{theory} on this topic mostly comes down to knowing which colorings actually make sense to use. After that, it’s all about gaining experience that helps you solve such problems efficiently.
+
+Let’s take a look at the types of colorings that are traditionally used (consider them using a \(10\times10\) grid as an example -- starting from the simplest ones and moving toward the more complex):
+
+\vspace{1em}
+
+\addcontentsline{toc}{subsection}{Coloring Types}
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(i%2==0){
+          cell((i,j),gray);}
+        else{
+          cell((i,j));}}}
+  \end{asy}
+  \hspace{1em}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(j%2==0){
+          cell((i,j),gray);}
+        else{
+          cell((i,j));}}}
+  \end{asy}
+
+  \hypertarget{Zebra Coloring}{\textbf{Zebra}}
+
+  Not the most common coloring, but an occasionally useful one.
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if((i+j)%2==0){
+          cell((i,j),gray);}
+        else{
+          cell((i,j));}}}
+  \end{asy}
+  \hspace{1em}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; i=i+2){
+      for(int j=0; j<10; j=j+2){ 
+        if((i+j)%4==0){
+          cell((i,j),gray,0,2);}
+        else{
+          cell((i,j),white,0,2);}}}
+  \end{asy}
+
+  \hypertarget{Checkerboard Coloring}{\textbf{Checkerboard}}
+
+  The most -- common and often the most useful -- coloring, one you’ve known since early childhood.
+\end{minipage}
+
+\vspace{1em}
+
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if((i+j+1)%4!=2 && (i%4==3 || (j+1)%4==3)){
+          cell((i,j),gray);}
+        else{
+          cell((i,j));}}}
+  \end{asy}
+  \hspace{1em}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(i%4!=3 && (j+1)%4!=3){
+          cell((i,j),gray);}
+        else{
+          cell((i,j));}}}
+  \end{asy}
+
+  \textbf{``Prison''}
+
+  These colorings are quite rare, yet don’t be misled -- they may appear where you’d least expect them.
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \begin{asy}
+      unitsize(0.24cm);
+      for(int i=0; i<10; ++i){
+        for(int j=0; j<10; ++j){      
+          if((i-j)%4==0){
+            cell((i,j),blue,"\(1\)",6);}
+          if((i-j)%4==1){
+            cell((i,j),red,"\(2\)",6);}
+          if((i-j)%4==2){
+            cell((i,j),green,"\(3\)",6);}
+          if((i-j)%4==3){
+            cell((i,j),yellow,"\(4\)",6);}}}
+  \end{asy}
+  \hspace{1em}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if((i-j)%4==1){
+          cell((i,j),gray);}
+        else{
+          cell((i,j));}}}
+  \end{asy}
+
+  \hypertarget{Diagonal Coloring}{\textbf{Diagonal}}
+
+  In its four-color form, it’s one of the most well-known and frequently used in problems.
+\end{minipage}
+
+\newpage
+
+\begin{center}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(j%4==0){
+          cell((i,j),blue,"\(1\)",6);}
+        if(j%4==1){
+          cell((i,j),red,"\(2\)",6);}
+        if(j%4==2){
+          cell((i,j),green,"\(3\)",6);}
+        if(j%4==3){
+          cell((i,j),yellow,"\(4\)",6);}}}
+  \end{asy}
+  \hspace{1em}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(j%4==1){
+          cell((i,j),gray);}
+        else{
+            cell((i,j));}}}
+  \end{asy}
+  \hspace{1em}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(i%4==0){
+          cell((i,j),blue,"\(1\)",6);}
+        if(i%4==1){
+          cell((i,j),red,"\(2\)",6);}
+        if(i%4==2){
+          cell((i,j),green,"\(3\)",6);}
+        if(i%4==3){
+          cell((i,j),yellow,"\(4\)",6);}}}
+  \end{asy}
+  \hspace{1em}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(i%4==1){
+          cell((i,j),gray);}
+        else{
+            cell((i,j));}}}
+  \end{asy}
+
+  \textbf{Stripes}
+
+  This coloring is less common than the previous ones, yet in the situations where it applies, it can be remarkably powerful.
+
+  \vspace{1em}
+
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(i%2==0 && j%2==0){
+          cell((i,j),blue,"\(1\)",6);}
+        if(i%2==0 && j%2==1){
+          cell((i,j),red,"\(2\)",6);}
+        if(i%2==1 && j%2==1){
+          cell((i,j),green,"\(3\)",6);}
+        if(i%2==1 && j%2==0){
+          cell((i,j),yellow,"\(4\)",6);}}}
+  \end{asy}
+  \hspace{1em}
+  \begin{asy}
+    unitsize(0.24cm);
+    for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){
+        if(i%2==0 && j%2==1){
+          cell((i,j),gray);}
+        else{
+            cell((i,j));}}}
+  \end{asy}
+
+  \hypertarget{Square Coloring}{\textbf{Square}}
+
+  Similar to the diagonal coloring, this one appears quite often, as it’s essentially an improved version of the \hyperlink{Checkerboard Coloring}{checkerboard} coloring.
+\end{center}
+
+Of course, there also exist \(3\)-color, \(5\)-color, and even \(n\)-color colorings that follow the same principle. The number of colors you use depends on the problem you’re solving -- and, returning to the quote from the beginning, your sense of when and which coloring to use comes with experience in olympiad mathematics. So, let’s not waste any time and move on to the problems! As usual, we’ll start with a few examples.
+
+\newpage
+
+\example
+
+\hspace{2mm} A child took a box of candies from the top shelf -- a box of size \(10cm\times10cm\). He managed to eat all of them before realizing that he wasn’t supposed to touch the box at all. Now he has \(25\) candies, each of size \(1cm\times4cm\), and he wants to use them to fill the box again. Can he do this if he’s not allowed to break the candies, place them on top of each other, or put them diagonally?
+
+\begin{wrapfigure}[6]{r}{0.24\textwidth}
+  \centering
+  \vspace{-1em}
+  \begin{asy}
+  unitsize(0.28cm);
+  for(int i=0; i<10; ++i){
+      for(int j=0; j<10; ++j){      
+        if((i-j)%4==0){
+          cell((i,j),blue,"\(1\)",7.2);}
+        if((i-j)%4==1){
+          cell((i,j),red,"\(2\)",7.2);}
+        if((i-j)%4==2){
+          cell((i,j),green,"\(3\)",7.2);}
+        if((i-j)%4==3){
+          cell((i,j),yellow,"\(4\)",7.2);}}}
+  \end{asy}
+\end{wrapfigure}
+
+Let’s use the \hyperlink{Diagonal Coloring}{four-color diagonal coloring}:
+
+Notice that each candy always covers exactly one square of each color. Now, if we count, say, the number of squares of color \textcolor{blue}{1}, we get \(2+6+10+6+2=26\), while there are only \(25\) candies -- a contradiction. Therefore, the parents will definitely notice that the child has touched the candies!
+
+\medskip
+
+\example
+
+\begin{wrapfigure}{l}{0.35\textwidth}
+  \includegraphics[width=0.35\textwidth]{Grid Coloring-4.png}
+\end{wrapfigure}
+
+In the square world there were two kingdoms. In one kingdom, measuring \(8km\times8km\), lived square kings and their square subjects, while in the neighboring kingdom lived square pests who, one day, destroyed the opposite corner plots of the realm, which is two \(1km\times1km\) squares. As time passed, the city grew old, and the king decided to restore it. He hired a crew that works only with rectangular areas of size \(1km\times2km\) -- they refuse to work with any other shapes or sizes. Can the crew renovate the entire city completely?
+
+\begin{wrapfigure}[8]{r}{0.24\textwidth}
+  \centering
+  \vspace{-1em}
+  \begin{asy}
+  size(2.8cm);
+  for(int i=0; i<8; ++i){
+    for(int j=0; j<8; ++j){
+      if((i+j)!=0 && (i+j)!=14){
+          if((i+j)%2==0 && (i+j)!=0 && (i+j)!=14){
+            cell((i,j),gray);}
+          else{
+            cell((i,j));}}}}
+  \end{asy}
+\end{wrapfigure}
+
+Let’s color the first kingdom in a \hyperlink{Checkerboard Coloring}{checkerboard} pattern, where each \(1km^{2}\) corresponds to one square on the board.
+
+Notice that no matter how a rectangular area is placed, it always covers one black and one white square. Since there are more white squares than black ones, the crew will not be able to completely restore the city.
+
+If we take a look at the solutions to these two examples, we can see that colorings are, at their core, a kind of \hyperlink{Invariant}{invariant} -- something you’ve probably already encountered before!
+
+Indeed, they help us find something unchanging in places where it seems nothing could possibly stay the same.
+
+With this newly gained knowledge -- it’s problem-solving time!
+
+\problems
+
+\addtocounter{problem}{-1}
+
+\begin{problem}
+  Can a \(9\times9\) board be completely covered with \(1\times3\) strips, without overlaps?
+\end{problem}
+
+\begin{problem}
+  In a kindergarten, there is a huge \(9\times9\)  wardrobe with compartments where children have placed their shoes, \(1\) pair per compartment. The cleaner didn’t like the order and decided to move each pair of shoes to a neighboring compartment. Can she do this?
+\end{problem}
+
+\begin{problem}
+  Is it possible for a knight to visit every square of a chessboard exactly once, starting from the lower-left corner and finishing in the upper-right corner?
+\end{problem}
+
+\begin{problem}
+  Is it possible for a knight to make a tour of a \(4 \times N\) board, visiting every square exactly once and returning to the starting point?
+\end{problem}
+
+\begin{problem}
+  In the lower-left corner of an \(8\times8\) board, there are nine checkers arranged in a \(3\times3\) square. A checker may jump onto an empty cell by leaping over an adjacent checker, that is, by reflecting symmetrically with respect to its center (jumps are allowed vertically, horizontally, and diagonally). Is it possible, after some number of moves, to rearrange all the checkers again into a \(3\times3\) square in the upper-left corner? And in the upper-right corner?
+\end{problem}
+
+\begin{problem}
+  A white \(8\times8\) board is given. You are allowed to choose any rectangular block consisting of three cells and recolor all of them to the opposite color (white \(\leftrightarrow\) black). Is it possible, using several such operations, to repaint the entire board black?
+\end{problem}
+
+\begin{problem}
+  An equilateral triangle is divided into \(n^{2}\) equal smaller equilateral triangles. Some of them are numbered consecutively from \(1\) to \(m\) so that triangles with consecutive numbers share a side. Prove that \[n^{2}-n+1 \geqslant m\]
+\end{problem}
+
+\begin{problem}[European Mathematical Cup 2020/3]
+  Two types of tiles, depicted on the figure below, are given.
+
+  \begin{center}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{asy}
+          unitsize(1cm);
+          
+          draw((0,0)--(0,2));
+          draw((1,0)--(1,2));
+          draw((2,0)--(2,2));
+          draw((3,0)--(3,2));
+          draw((4,0)--(4,1));
+          draw((0,0)--(4,0));
+          draw((0,1)--(4,1));
+          draw((0,2)--(1,2));
+          draw((2,2)--(3,2));
+        \end{asy}
+    \end{minipage}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{asy}
+          unitsize(1cm);
+          
+          draw((0,1)--(0,2));
+          draw((1,0)--(1,2));
+          draw((2,0)--(2,2));
+          draw((3,0)--(3,1));
+          draw((1,0)--(3,0));
+          draw((0,1)--(3,1));
+          draw((0,2)--(2,2));
+        \end{asy}
+    \end{minipage}
+  \end{center}
+
+  Find all positive integers \(n\) such that an \(n \times n\) board consisting of \(n^{2}\) unit squares can be covered without gaps with these two types of tiles (rotations and reflections are allowed) so that no two tiles overlap and no part of any tile covers an area outside the \(n \times n\) board.
+\end{problem}
+
+\Square
+
+\solutions
+
+\addtocounter{problem}{-1}
+
+\begin{solution}
+  \textbf{Answer:} Yes.
+  
+  \textbf{Example:} Simply arrange \(3\) strips in a row.
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} No.
+
+  \textbf{Proof:} Suppose it is possible. Then imagine the wardrobe as a \(9\times9\) board and color it in a \hyperlink{Checkerboard Coloring}{checkerboard} pattern. Notice that each pair of shoes, after being swapped, changes the color of the cell it was standing on. Therefore, the number of white cells must be equal to the number of black ones. However, on a \(9\times9\) board they are not equal \(\Contradiction\).
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} No.
+
+  \textbf{Proof:} Notice that after each move, the knight changes the color of the square it stands on. Hence, to get from a black square to another black one (from the bottom-left corner to the top-right corner), it must make an even number of moves. On the other hand, to visit all squares exactly once, it must make \(8\cdot8-1=63\) moves \(\Contradiction\).
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} No.
+
+  \textbf{Proof:} Number the cells of the board as shown in the table below. It can be seen that from a cell numbered \(1/2\), one can move only to a cell numbered \(3/4\) respectively. At the same time, the total number of cells with numbers \(1/2\) is the same as the number of cells with numbers \(3/4\), and it is impossible to move from \(1\) to \(2\). Therefore, if the knight is on a cell numbered \(3/4\), it must jump to a cell numbered \(1/2\) (so as not to create a difference in the number of visited cells in the first and second groups). But since it is impossible to move from \(3\) to \(2\), the sequence \(1\to3\to1\) will repeat indefinitely; similarly, \(2\to4\to2\). Hence, the knight cannot return to the cell on which it originally stood.
+
+  \vspace{1em}
+  \centering
+  {\newcommand{\cell}[1]{
+  \raisebox{1.5pt}{\fbox{#1}}}
+
+  \centering
+  \setlength\fboxsep{2mm}
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{2.0}
+
+  \begin{tabular}{|c|c|c|c|c|c|c|c|} \hline
+    \cell{1} & \cell{2} & \cell{1} & \cell{2} & \cell{1} & \cell{2} & \cell{1} & \cell{2} \\ \hline
+    \cell{3} & \cell{4} & \cell{3} & \cell{4} & \cell{3} & \cell{4} & \cell{3} & \cell{4} \\ \hline
+    \cell{4} & \cell{3} & \cell{4} & \cell{3} & \cell{4} & \cell{3} & \cell{4} & \cell{3} \\ \hline
+    \cell{2} & \cell{1} & \cell{2} & \cell{1} & \cell{2} & \cell{1} & \cell{2} & \cell{1} \\ \hline
+  \end{tabular}}
+  \vspace{1em}
+
+\end{solution}
+
+\newpage
+
+\begin{wrapfigure}[1]{r}{0.25\linewidth}
+  \centering
+  \vspace{-3em}
+  \begin{asy}
+    size(3cm);
+    for(int i=0; i<8; ++i){
+      for(int j=0; j<8; ++j){
+
+        if(j%2==0){
+          cell((i,j),gray);}
+        else{
+            cell((i,j));}
+        
+        if(i<3 && j<3){
+            fill(circle(((2i+1)/2,(2j+1)/2),1/4), black);}}}
+  \end{asy}
+\end{wrapfigure}
+
+\begin{minipage}{\linewidth}
+    \begin{solution}
+      Let us color the board in a \hyperlink{Zebra Coloring}{zebra} pattern, as shown in the figure. It is easy to notice that when making a move, the piece does not change the color of the square it stands on. It remains to observe that in the initial position the pieces occupy six black squares and three white ones, while in the final position there are three black and six white squares. Therefore, the answer in both cases is no.
+    \end{solution}
+\end{minipage}
+
+\vspace{3cm-6em}
+
+\begin{minipage}{\linewidth}
+    \begin{solution}
+      \textbf{Answer:} No.
+
+      \textbf{Proof:} Color the board in three colors along the diagonals (like the \hyperlink{Diagonal Coloring}{diagonal} coloring, but with three colors): all cells of one diagonal get the same color, and the colors of the diagonals go around \(1,\,2,\,3,\,1,\,2,\,3,\,\ldots\) Then every rectangle of three cells contains exactly one cell of each color. One of the colors occupies \(22\) cells of the board and each of the other two occupies \(21\); let color \(1\) have \(22\) cells and color \(2\) have \(21\).
+
+      Each operation recolors exactly one cell of color \(1\) and exactly one cell of color \(2\), so the parity of the number of black cells of color \(1\) and the parity of the number of black cells of color \(2\) change simultaneously. At the start both numbers are \(0\), so the parities are always equal. But in a completely black board these numbers are \(22\) and \(21\), whose parities differ \(\Contradiction\).
+    \end{solution}
+\end{minipage}
+
+\vspace{1em}
+
+\begin{wrapfigure}[1]{r}{0.25\linewidth}
+  \centering
+  \vspace{-3em}
+  \begin{asy}
+    size(3cm);
+    int n=5;
+    pair A=dir(210), B=dir(90), C=dir(-30);
+
+    for (int i=0; i<n; ++i){
+      for (int j=0; j<n-i; ++j){
+        path p=(A+i*((B-A)/n)+j*((C-A)/n))--(A+(i+1)*((B-A)/n)+j*((C-A)/n))--(A+i*((B-A)/n)+(j+1)*((C-A)/n))--cycle;
+
+        fill(p, gray+opacity(0.5));
+        
+        draw(p);}}
+  \end{asy}
+\end{wrapfigure}
+
+\begin{minipage}{\linewidth}
+  \begin{solution}
+    Let us color the triangles as shown in the figure on the right. Then the number of \textbf{black} triangles will be \(\frac{n(n+1)}{2}\), and the number of \textcolor{white}{white} ones -- \(\frac{n(n-1)}{2}\).
+
+    Two triangles with consecutive numbers are of different colors, therefore among the numbered triangles there are at most \(1\) more \textbf{black} than \textcolor{white}{white}. Therefore \[m \leqslant n^{2}-n+1=\frac{n(n-1)}{2}+\left(\frac{n(n-1)}{2}+1\right)\]
+  \end{solution}
+\end{minipage}
+
+\newpage
+
+\begin{minipage}{\linewidth}
+  \begin{solution}
+    \textbf{Answer:} \(n=4k\), where \(k>1\)
+
+    \textbf{Proof:} Suppose the board can be tiled. Let the number of \(F\) -- shaped figures be \(f\), and the number of \(Z\) -- shaped figures be \(z\). Then \[2 \mid 6f+4z=n^{2} \Rightarrow 2 \mid n\]
+
+    \begin{wrapfigure}[1]{r}{0.25\linewidth}
+      \centering
+      \vspace{-5em}
+      \begin{asy}
+        unitsize(0.3cm);
+        for(int i=0; i<10; i=i+2){
+          for(int j=0; j<10; j=j+2){ 
+            if((i+j)%4==0){
+              cell((i,j),gray,0,2);}
+            else{
+              cell((i,j),white,0,2);}}}
+      \end{asy}
+    \end{wrapfigure}
+
+    \begin{minipage}{\linewidth}
+      Color the board in an \hyperlink{Checkerboard Coloring}{enlarged chessboard} pattern. Then each \(F\) -- figure covers an equal number of black and white cells, while a \(Z\) -- figure covers either \(3\) black (\(z_{1}\)) or \(3\) white (\(z_{2}\)) cells. Then \[\left[\begin{aligned}
+      & 3z_{1}+z_{2}+3f=\frac{n^{2}}{2}=z_{1}+3z_{2}+3f \\
+      & 3z_{1}+z_{2}+3f=\frac{n^{2}+4}{2}=z_{1}+3z_{2}+3f+4 \\
+      \end{aligned}\right. \Rightarrow 2 \mid z\]
+      \vspace{1mm}
+    \end{minipage}
+
+    \begin{wrapfigure}[1]{r}{0.25\linewidth}
+      \centering
+      \vspace{-4.5em}
+      \begin{asy}
+        unitsize(0.3cm);
+        for(int i=0; i<10; ++i){
+          for(int j=0; j<10; ++j){
+            if(i%2==0 && j%2==0){
+              cell((i,j),gray);}
+            else{
+                cell((i,j));}}}
+      \end{asy}
+    \end{wrapfigure}
+    
+    \begin{minipage}{\linewidth}
+      Since we proved that the side of a board is divisible by \(2\), we can represent it as \(2x\times2x\). Now color the board in a two-color pattern of \hyperlink{Square Coloring}{squares}. Then each \(F\) -- figure covers either \(2\) black cells (\(f_{2}\)) or none (\(f_{0}\)), and each \(Z\) always covers one black cell. Then
+    \end{minipage}
+    \[\left\{\begin{aligned}
+        & 2f_{2}+z=x^{2} \\
+        & 4f_{2}+6f_{0}+3z=3x^{2} \\
+      \end{aligned}\right. \Rightarrow 3f_{0}=f_{2} \Rightarrow 4 \mid f\]
+    \[8 \mid 6f+4z=n^{2} \Rightarrow 8 \mid n^{2} \Leftrightarrow 4 \mid n\]
+
+    \begin{minipage}{\linewidth}
+      It is clear that when \(n=4\), the square is too small to be covered.
+
+      Since it is possible to cover rectangles \(4\times3\) and \(4\times5\), it follows that one can cover rectangles \(4\times8\) and \(4\times12\), and therefore any rectangle \(4\times4k\), and consequently any square \(4k\times4k\).
+    \end{minipage}
+
+    \begin{figure}[H]
+      \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{asy}
+          unitsize(1cm);
+          for(int i=0; i<5; ++i){
+            for(int j=0; j<4; ++j){
+              draw((i,j)--(i+1,j)--(i+1,j+1)--(i,j+1)--cycle, linewidth(0.1));}}
+          draw((0,2)--(1,2)--(1,1)--(2,1)--(2,3)--(1,3)--(1,4), linewidth(2));
+          draw((2,2)--(3,2)--(3,1)--(4,1)--(4,0), linewidth(2));
+          draw((3,2)--(3,3)--(4,3)--(4,2)--(5,2), linewidth(2));
+          draw((0,0)--(0,4)--(5,4)--(5,0)--cycle, linewidth(2));
+        \end{asy}
+      \end{minipage} \hfill
+      \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{asy}
+          unitsize(1cm);
+          for(int i=0; i<3; ++i){
+            for(int j=0; j<4; ++j){
+              draw((i,j)--(i+1,j)--(i+1,j+1)--(i,j+1)--cycle, linewidth(0.1));}}
+          draw((1,0)--(1,1)--(2,1)--(2,2)--(1,2)--(1,3)--(2,3)--(2,4), linewidth(2));
+          draw((0,0)--(0,4)--(3,4)--(3,0)--cycle, linewidth(2));
+        \end{asy}
+      \end{minipage}
+    \end{figure}
+  \end{solution}
+\end{minipage}
+
+\newpage \clearpage
+
+\sect{History of coloring books}
+
+Surprisingly, such a simple idea -- so easy to make and so interesting in theory -- was realized quite recently: only in \(1879\). The pioneers of crafting coloring books for children were the American company \textbf{\textit{McLoughlin Brothers}}, with their publication \textbf{\textit{The Little Folks’ Painting Book}}. Since, by historical standards, this book is still rather young -- and because it was quite popular in the United States -- we not only know its author (\textit{Kate Greenaway}), but can even \file{https://archive.org/details/littlefolkspaint00weatiala}{take a look} at the book itself!
+
+Below are some of its illustrations:
+
+\vspace{1em}
+
+\includegraphics[width=0.4\textwidth]{Grid Coloring-2.png} \hfill
+\includegraphics[height=\ht\imgbox]{Grid Coloring-3.png}
+
+\vspace{1em}
+
+Due to the popularity of this book among American readers, artist \textit{Richard Outcault} began releasing his own coloring books featuring his already famous character -- \\ \textit{Buster Brown}.
+
+\AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{Grid coloring-0.pdf}}
+
+\textbf{Who’s that peeking out from around the corner? Buster Brown himself?!}
+
+\vspace{1mm} \hspace{9em}\begin{minipage}{\linewidth-9em}
+    The success of this character, born from the newspaper comic strips so dear to every American, gave marketers across the country a brilliant idea: how to subtly and effectively promote various products to children -- and, through them, to \\ their parents.
+
+    From that moment on, coloring books became firmly embedded in culture -- first American, and soon after global -- establishing themselves as one of the defining symbols of childhood.
+\end{minipage}
+
+\newpage
+
+\addcontentsline{toc}{section}{Grid counting}
+\sect{Grid counting}
+
+This topic is closely related to the previous one and, much like the preceding one, heavily relies on knowledge derived from practice, i.e. knowledge that comes with experience of solving problems on this topic.
+
+Nevertheless, some theory is  still present and admittedly wholesome.
+
+Before we start, let's see how exactly this subset of combinatorial problems differs from any other ``computational'' problem.
+
+Naturally, the difference lies in the way one works with the grid, as solving such problems usually involves knowledge from both combinatorics and geometry, making them especially satisfying.
+
+Now let's get to the point!
+
+\sect{Idea}
+\begin{enumerate}
+  \item In an \(n \times n\) table, where \(n\) is odd, every cell has another cell that is symmetric to it with respect to the center.
+  \item For figures whose cells lie \textit{close} to each other, it is often useful to examine the \textit{leftmost} or \textit{rightmost} when counting configurations. 
+  \item When the cells are colored according to a specific rule, it is useful to examine the case where a given cell can be colored in only \(1\) color.
+  \item Ideas from colorings, \hyperlink{Counting}{counting}, and related topics are often used.
+\end{enumerate}
+
+\newpage
+
+\example
+
+\hspace{2mm} In a  \(2019\times2019\) grid, a Crocodile chooses a rectangle of size \(1 \times n\), where \(n\)  is a natural number.
+The Bear is told that the grid should be divided into \(3\times3\) squares, and he may ask the Crocodile whether a part of the chosen rectangle lies within any given square. With optimal play by the Bear, the answer \textit{``Yes''} can be obtained in no more than \(\frac{673^{2}-1}{2}\) questions. How many ways could the Crocodile have chosen the rectangle?
+
+\begin{center}
+  \begin{asy}
+    unitsize(0.25cm);
+    for(int i=0; i<15; i=i+3){
+      for(int j=0; j<15; j=j+3){
+        if((i+j)%6==0){
+          cell((i,j),gray,0,3);}
+        else{
+          cell((i,j),0,3);}}}
+  \end{asy}
+  \hspace{4em}
+  \begin{asy}
+    import geometry;
+    unitsize(0.25cm);
+    for(int i=0; i<15; i=i+3){
+      for(int j=0; j<15; j=j+3){
+        if((i+j)%9!=0){
+          cell((i,j),gray,0,3);}
+        else{
+          cell((i,j),0,3);}}}
+  \end{asy}
+\end{center}
+
+Let's color the grid in a \hyperlink{Checkerboard Coloring}{checkerboard} pattern, as shown in the first figure, and let the Bear ask questions only about the white squares. There are exactly \[\frac{\left(\frac{2019}{3}\right)^{2}-1}{2}=\frac{673^{2}-1}{2}\]
+If \(n\geqslant7\), then each rectangle covers at least \(3\) squares. In that case, it is possible to ask only about the white squares arranged as in the second picture; however, the upper bound will then not be achieved.
+
+When \(n\leqslant3\), one can place the rectangle entirely inside of a square that is not asked about, so the estimate also fails.
+
+If the rectangle is vertical, then the number of  \textbf{possible positions within a single column is:} \(2019-n+1=2020-n\)
+
+Since there are \(2019\) columns, and the reasoning for rows can be inferred as an analogy, the total number of positions for a given \(n\) is  \[2\cdot2019\cdot(2020-n)\]
+Summing over all valid  \(n\) we get: \[2\cdot2019\cdot(2020\cdot3-4-5-6)=24409710\]
+
+\problems
+
+\begin{problem}
+  How many ways are there to color an  \(n \times n\) board using \(3\) colors?
+\end{problem}
+
+\begin{problem}
+  In how many ways can two squares be chosen on a chessboard, provided that neither is on the edge?
+\end{problem}
+
+\begin{problem}
+  In how many ways can a white king and a black king be placed on a chessboard so that the resulting position is legal in chess (that is, one that can occur in a normal game)?
+\end{problem}
+
+\begin{problem}
+  In how many ways can a white and a black rook be placed on a chessboard so that they do not attack each other?
+\end{problem}
+
+\begin{problem}
+  There is a square grid \(7\times7\), two cells of which are colored yellow, and the rest are green. Colorings that can be obtained from each other by rotating the grid are considered the same. How many different colorings are there?
+\end{problem}
+
+\begin{problem}
+  There is a grid \(2\times10\). Each cell can be painted either black or white. A cell is called \textit{stuck} if the following conditions are met:
+   \begin{itemize}
+       \item the cell is painted black
+       \item there is a white cell to the left of it in the same row.
+       \item there is a white cell above it in the same column.
+  \end{itemize}
+  Find the number of ways to color the table so that no \textit{stuck} cells are found on it.
+\end{problem}
+
+\begin{problem}
+  How many ways are there to color \(10\times10\) grid in white and black so that each square \(2\times2\) has exactly \(2\) white and \(2\) black cells?
+\end{problem}
+
+\begin{problem}
+  Let \(m\) and \(n\) be natural numbers. The grid \(2m\times2n\) is colored like a chessboard. Find the number of ways to place \(mn\) chips on the white squares so that there are no two chips on the white squares adjacent diagonally.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \textbf{Answer:} \(3^{n^{2}}\)
+  
+  Each cell can be colored in \(3\) colors.
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(630\)
+  
+  \textbf{Number of cells on the edge:} \(8+8+8+8-1-1-1-1=28\)
+
+  \textbf{Number of ways to choose 2 cells:} \(\binom{64-28}{2}=\frac{36!}{(36-2)!\cdot2!}=630\)
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(3612\)
+
+  It is obvious that position where two kings stand side by side is illegal. You can look at how to choose a position for the first king, and then put the second one in any place not adjacent to it. Let's consider such positions:
+  \begin{enumerate}
+      \item The King in the corner of the board (\(4\)): \(64-3-1=60\)
+      \item The King is on the edge of the board, but not in the corner (\(24\)): \(64-5-1=58\)
+      \item The King is not on the edge of the board (\(36\)): \(64-8-1=55\)
+  \end{enumerate}
+
+  \textbf{Number of legal positions for the king:} \(4\cdot60+24\cdot58+36\cdot55=3612\)
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(3136\)
+  
+
+  Note that rook always does not attack \(64-(8+8-1)=49\) cells. Because of that, the answer is always going to be that multiplied by number of cells, which is (\(64\)).
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(300\)
+  \begin{center}
+    \begin{asy}
+      unitsize(0.5cm);
+      real c=0;
+      for(int i=0; i<4; ++i){
+        for(int j=0; j<7; ++j){
+          ++c;
+          if(i<3 || (i<4 && j<3)){
+            cell((i,j),blue,string(c),12);
+            cell((6-i,6-j),red,string(c),12);}
+  
+          cell((3,3),black);}}
+      \end{asy}
+  \end{center}
+
+  Note that if, after rotating by \(180^{\circ}\), the coloring is still the same, then the cells are \textit{symmetrical} relative to the central one.
+  
+  Because the distance to the upper border \(\leftrightarrow\) distance to the bottom, and the distance to the left \(\leftrightarrow\) distance to the right.
+  
+  \textbf{Number of \textit{symmetrical} colorings:} \(\frac{7\cdot7-1}{2}=24\)
+
+  \textbf{Number of all possible colorings:} \(\binom{7\cdot7}{2}=\frac{49!}{(49-2)!\cdot2!}=1176\)
+
+  \textbf{Number of different colorings:} \(\frac{1176-24}{4}+\frac{24}{2}=300\)
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(117074\)
+
+  \begin{center}
+    \begin{asy}
+      unitsize(1cm);
+      cell((0,0),gray);
+      cell((1,0),gray);
+      cell((2,0),gray);
+      cell((3,0),gray);
+      cell((4,0),gray);
+      cell((5,0));
+      cell((6,0),gray);
+      cell((7,0));
+      cell((8,0));
+      cell((9,0));
+      cell((0,1));
+      cell((1,1),gray);
+      cell((2,1),gray);
+      cell((3,1));
+      cell((4,1));
+      cell((5,1));
+      cell((6,1),gray);
+      cell((7,1),gray);
+      cell((8,1),gray);
+      cell((9,1));
+
+      draw(brace((5,-0.1),(0,-0.1)));
+
+      label("\(k\)", (2.5,-1.1));
+    \end{asy}
+  \end{center}
+
+  Let \(k\) black cells go continuously in the second row, followed by a white one, then anything can be on top of these \(k+1\) cells (\textit{stuck} cells will not appear). And then in the columns \(2\times1\) there may be the following options:
+
+  \begin{center}
+    \begin{asy}
+      unitsize(1cm);
+      cell((0,0),gray);
+      cell((0,1),gray);
+    \end{asy}
+    \hspace{1em}
+    \begin{asy}
+      unitsize(1cm);
+      cell((0,0));
+      cell((0,1));
+    \end{asy}
+    \hspace{1em}
+    \begin{asy}
+      unitsize(1cm);
+      cell((0,0));
+      cell((0,1),gray);
+    \end{asy}
+  \end{center}
+
+  Therefore for the given \(k\) \textbf{answer} is \(2^{k+1}\cdot3^{10-(k+1)}\)
+
+  Summing over all \(k\), we get: \[\sum_{k=0}^{9}2^{k+1}\cdot3^{9-k}+2^{10}=2\cdot(3^{10}-2^{10})+2^{10}=2\cdot(3^{10}-2^{9})=117074\]
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Answer:} \(2^{2020}-2\) \vspace{0.5em}
+  
+  \begin{wrapfigure}[1]{r}{0.35\linewidth}
+    \centering
+    \vspace{-7em}
+    \begin{asy}
+      unitsize(1cm);
+      cell((0,0),gray);
+      cell((1,0));
+      cell((2,0),gray);
+      cell((3,0));
+      cell((0,1));
+      cell((1,1),gray);
+      cell((2,1));
+      cell((3,1),gray);
+      cell((0,2));
+      cell((1,2),gray);
+      cell((2,2));
+      cell((3,2),gray);
+      cell((0,3),gray);
+      cell((1,3));
+      cell((2,3),gray);
+      cell((3,3));
+    \end{asy}
+  \end{wrapfigure}
+
+  \begin{minipage}{\linewidth}
+    Let's denote the coloring of the row \textit{alternating} if the cells are colored as white-black-white-black-\(\ldots\) or black-white-black-white-\(\ldots\).
+    
+    If the first row is colored in \textit{alternating} coloring, then the next row should also be colored in it (if not, then there are two adjacent cells of the same color in it, but then in the square \(2\times2\) where those are lower cells, the upper ones should also be of the same color \(\Rightarrow\!\Leftarrow\)).
+    
+    Obviously, if all the rows are colored this way, then the condition is met, therefore there are \(2^{2019}\) \textbf{ways to color the table.} 
+  \end{minipage} \vspace{0.5em}
+
+  \begin{minipage}{\linewidth}
+    Let's prove that if the first row is not colored \textit{alternating} way, then the coloring of the next row is uniquely determined, and, as a result, the entire table is uniquely determined too.
+
+    If it is not colored this way, then there are two neighboring cells of the same color. Then two neighboring cells beneath them should be of the opposite color. Knowing both cells in the column and the cell in the upper right/left corner, you can unambiguously restore the next cell. Therefore the next row can be uniquely restored and it will not be colored in \textit{alternating} coloring.
+
+    Furthermore, \textbf{number of ways to color grid this way} is equal to \textbf{number of ways to color one row this way}, and numerically equals \(2^{2019}-2\)
+  \end{minipage}
+
+  \begin{figure}[H]
+    \begin{minipage}{0.45\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(1cm);
+        cell((0,0),"\(?\)",24);
+        cell((1,0));
+        cell((2,0));
+        cell((3,0),"\(?\)",24);
+        cell((0,1),gray);
+        cell((1,1),gray);
+        cell((2,1),gray);
+        cell((3,1));
+      \end{asy}
+    \end{minipage} \(\to\) \hfill
+    \begin{minipage}{0.45\linewidth}
+      \begin{asy}
+        unitsize(1cm);
+        cell((0,0));
+        cell((1,0));
+        cell((2,0));
+        cell((3,0),gray);
+        cell((0,1),gray);
+        cell((1,1),gray);
+        cell((2,1),gray);
+        cell((3,1));
+      \end{asy}
+    \end{minipage}
+  \end{figure}
+
+  By combining both values we are getting the answer.
+\end{solution}
+
+\newpage
+
+\begin{solution}
+  \textbf{Answer:} \(\binom{m+n}{m}=\frac{(m+n)!}{m! \cdot n!}\)
+
+  Let's divide the board into \(mn\) squares \(2\times2\), as shown on the picture, then there is no more than one chip in each square, but since there are only \(mn\) chips, it follows that there is exactly one chip in each square.
+
+  \begin{center}
+    \begin{asy}
+      unitsize(0.5cm);
+      for(int i=0; i<14; i=i+2){
+        for(int j=0; j<8; j=j+2){
+          cell((i,j),gray);
+          cell((i+1,j));
+          cell((i+1,j+1),gray);
+          cell((i,j+1));
+          cell((i,j),0,2,1.5);}}
+    \end{asy}
+  \end{center}
+
+  Let's denote the squares with the chip in the upper-left square or in the lower-right square as \(UL\) and \(LR\), respectively.
+  
+  \begin{figure}[H]
+    \begin{minipage}{0.45\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.5cm);
+        cell((0,0),gray);
+        cell((1,0));
+        cell((1,1),gray);
+        cell((0,1));
+        cell((2,0),gray);
+        cell((3,0));
+        cell((3,1),gray);
+        cell((2,1));
+        cell((2,2),gray);
+        cell((3,2));
+        cell((3,3),gray);
+        cell((2,3));   
+
+        fill(circle((0.5,1.5),1/4), black);
+        fill(circle((2.5,1.5),1/4), black);
+        fill(circle((2.5,3.5),1/4), black);
+      \end{asy}
+      \caption*{\(UL\)}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.5cm);
+        cell((0,0),gray);
+        cell((1,0));
+        cell((1,1),gray);
+        cell((0,1));
+        cell((0,2),gray);
+        cell((1,2));
+        cell((1,3),gray);
+        cell((0,3));
+        cell((2,2),gray);
+        cell((3,2));
+        cell((3,3),gray);
+        cell((2,3));   
+
+        fill(circle((1.5,0.5),1/4), black);
+        fill(circle((1.5,2.5),1/4), black);
+        fill(circle((3.5,2.5),1/4), black);
+      \end{asy}
+      \caption*{\(LR\)}
+    \end{minipage}
+  \end{figure}
+
+  A square to the left or top of \(UL\) must also be \(UL\), so their set forms an area aligned along the top and left edges of the board, similar could be noticed for \(LR\). This means that the border between the two areas forms a path between the lower-left and upper-right corner \(2m\times2n\).
+
+  \begin{center}
+    \begin{asy}
+      void UL(real x, real y){
+        cell((2*x,2*y),gray);
+        cell((2*x+1,2*y));
+        cell((2*x+1,2*y+1),gray);
+        cell((2*x,2*y+1));
+
+        fill(circle((2*x+0.5,2*y+1.5),1/4), black);}
+      void LR(real x, real y){
+        cell((2*x,2*y),gray);
+        cell((2*x+1,2*y));
+        cell((2*x+1,2*y+1),gray);
+        cell((2*x,2*y+1));
+
+          fill(circle((2*x+1.5,2*y+0.5),1/4), black);}
+      unitsize(0.5cm);
+      LR(0,0);
+      LR(1,0);
+      LR(2,0);
+      LR(3,0);
+      LR(4,0);
+      LR(5,0);
+      LR(6,0);
+      UL(0,1);
+      UL(1,1);
+      UL(2,1);
+      UL(3,1);
+      LR(4,1);
+      LR(5,1);
+      LR(6,1);
+      UL(0,2);
+      UL(1,2);
+      UL(2,2);
+      UL(3,2);
+      LR(4,2);
+      LR(5,2);
+      LR(6,2);
+      UL(0,3);
+      UL(1,3);
+      UL(2,3);
+      UL(3,3);
+      UL(4,3);
+      UL(5,3);
+      LR(6,3);
+
+      draw((0,0)--(0,2)--(8,2)--(8,6)--(12,6)--(12,8)--(14,8), linewidth(1.5));
+    \end{asy}
+  \end{center}
+
+  \newpage
+  
+  Alternatively, any path from the lower-left corner to the upper-right corner, where each step consists of two units, can serve as the boundary of squares \(UL\) and squares \(LR\). And this is already a well-known task (if we consider this as a sequence of moves, then we need to choose where \(m\) moves up or \(n\) moves to the right will stand).
+\end{solution}
+
+\end{document}
