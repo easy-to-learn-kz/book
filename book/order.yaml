@@ -9,27 +9,40 @@
 #   T19/Z662   уровень взят из списка как есть (в кавычках название строки в списке)
 #   estimated  в списке главы нет, уровень оценён по содержанию и источникам задач (13.12.2026)
 #
-# Формат: одна глава = один элемент; build.py читает только поля id, path, tex, level.
+# Порядок всей книги (TG 8902, 13.12.2026): этот список единственный источник порядка и для PDF
+# (book/build.py), и для сайта (site/build.py: оглавление 01-40, Назад/Дальше). Интерлюдии стоят
+# вперемешку с математическими главами; "Как побеждать" (06) раньше "Как провалить" (05).
+#
+# Формат: один элемент = одна глава книги, по порядку.
+#   - interlude: "NN"   интерлюдия book/interludes/ru/NN.tex (из translations/ru/NN_*.md), в комментарии название
+#   - id: ...           математическая глава; build.py читает поля id, path, tex, level, section
 
-chapters:
+book:
+  - interlude: "02"   # Это спорт
+  - interlude: "03"   # Будь спортсменом
+  - interlude: "10"   # Введение в математику
+  - interlude: "07"   # Разделы математики
   - id: counting
     path: combinatorics/counting
     tex: Counting
     section: combinatorics
     level: 2
     level_source: T19/Z662 "2 chapter easy to learn (2)"; в главу влиты "сочетание с повторениями (3)" и перестановки с повторениями (без уровня)
+  - interlude: "04"   # Виды олимпиад
   - id: divisibility
     path: number-theory/divisibility
     tex: Divisibility, Ualikhan Alnur
     section: number-theory
     level: 3
     level_source: T19/Z662 "Теория чисел (3)"
+  - interlude: "09"   # Зачем мы доказываем?
   - id: knights-and-knaves
     path: combinatorics/knights-and-knaves
     tex: Knights and Knaves
     section: combinatorics
     level: 3
     level_source: T19/Z662 "Новый документ (3)" (позже "Рыцари и Лжецы")
+  - interlude: "16"   # Методы доказательства
   - id: pigeonhole-principle
     path: combinatorics/pigeonhole-principle
     tex: Pigeonhole Principle
@@ -42,6 +55,7 @@ chapters:
     section: algebra
     level: 4
     level_source: T19/Z662 "Глава Многочлены 1 (4)"
+  - interlude: "13"   # Структура решения
   - id: sets-inclusion-exclusion
     path: combinatorics/sets-inclusion-exclusion
     tex: Set
@@ -54,6 +68,7 @@ chapters:
     section: combinatorics
     level: 4
     level_source: estimated (в T19/Z662 нет; базовые графы, задачи problems.ru, Эйлер, Всесоюзная 8 кл.)
+  - interlude: "14"   # Как записать решение?
   - id: weighing-and-pouring
     path: combinatorics/weighing-and-pouring
     tex: Weighing and Pouring
@@ -66,6 +81,7 @@ chapters:
     section: combinatorics
     level: 4
     level_source: T19/Z662 "Методы раскрасок (3)" + "ПОДСЧЕТ СПОСОБОВ РАСКРАСКИ ТАБЛИЦ (5)" влиты в одну главу; 4 = среднее (estimated)
+  - interlude: "06"   # Как побеждать на олимпиадах
   - id: induction
     path: number-theory/induction
     tex: Induction
@@ -78,6 +94,7 @@ chapters:
     section: algebra
     level: 5
     level_source: T19/Z662 "Треугольник Паскаля (5)"
+  - interlude: "11"   # Пифагор убил своего ученика за открытие новых чисел
   - id: invariant
     path: number-theory/invariant
     tex: Invariant
@@ -90,6 +107,7 @@ chapters:
     section: combinatorics
     level: 5
     level_source: T19/Z662 "Биноминальные Коэффициенты и Бином Ньютона (5)"
+  - interlude: "05"   # Как провалить олимпиаду
   - id: numeral-systems
     path: number-theory/numeral-systems
     tex: Numeral System
@@ -102,6 +120,7 @@ chapters:
     section: algebra
     level: 6
     level_source: estimated (в T19/Z662 нет; задачи JBMO, BMO, IZhO, USAMO)
+  - interlude: "17"   # Что делать, если нет идей?
   - id: combinatorial-geometry
     path: combinatorics/combinatorial-geometry
     tex: Combinatorial Geometry
@@ -114,6 +133,7 @@ chapters:
     section: algebra
     level: 6
     level_source: estimated (в T19/Z662 нет; задачи ТурГор, ММО, ВсОШ 9-11 класс)
+  - interlude: "19"   # Ищи крайнее
   - id: catalan-numbers
     path: combinatorics/catalan-numbers
     tex: Catalan Numbers
@@ -132,6 +152,7 @@ chapters:
     section: combinatorics
     level: 6
     level_source: T19/Z662 "Плоские графы (6)"
+  - interlude: "29"   # Число пи
   - id: algebraic-identities-factorials
     path: algebra/algebraic-identities-factorials
     tex: Algebraic Identities and Factorials
@@ -150,8 +171,5 @@ chapters:
     section: algebra
     level: 7
     level_source: estimated (в главу влит материал Юркевича Мирона, в T19/Z662 "Функциональные уравнения... (8)"; основа "Фуры 1: Подстановки" без уровня; задачи до IMO SL A1, IZhO)
-
-interludes:
-  # translations/ru/*.md, порядок по translations/ru/README.md (06 перед 05, как в решении 7 PLAN.md)
-  start: ["02", "03", "04", "06", "05", "07", "09", "16", "13", "14", "17", "19", "10", "11", "29"]
-  end: ["39", "40"]
+  - interlude: "39"   # Как успешные олимпиадники проваливаются в жизни
+  - interlude: "40"   # Советы победителям
