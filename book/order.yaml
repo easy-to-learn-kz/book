@@ -22,6 +22,7 @@ book:
   - interlude: "03"   # Будь спортсменом
   - interlude: "10"   # Введение в математику
   - interlude: "07"   # Разделы математики
+  - interlude: "11"   # Пифагор убил своего ученика за открытие новых чисел
   - id: counting
     path: combinatorics/counting
     tex: Counting
@@ -94,7 +95,6 @@ book:
     section: algebra
     level: 5
     level_source: T19/Z662 "Треугольник Паскаля (5)"
-  - interlude: "11"   # Пифагор убил своего ученика за открытие новых чисел
   - id: invariant
     path: number-theory/invariant
     tex: Invariant
