@@ -16,6 +16,19 @@
 
 Каждая глава собирается и отдельно, как самостоятельный документ.
 
+## Как помочь
+
+Нашёл ошибку, хочешь добавить задачу или перевести главу: простая инструкция в [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Сайт и автоматическая сборка
+
+Сайт [easytolearn.kz](https://easytolearn.kz) собирается из этого репозитория (`site/`: `build.py`, `tex2html.py`, `md2html.py`, `prerender_math.py`). GitHub Actions на каждый pull request собирает PDF и сайт, чтобы было видно, не сломалось ли что-то. После каждого изменения в `main` PDF и сайт собираются заново и публикуются на easytolearn.kz.
+
+```sh
+python3 site/build.py            # сайт в site/_site (нужны Pillow, Playwright с Chromium, pdftocairo, pdfcrop)
+python3 site/build.py --serve    # собрать и открыть на http://localhost:8000
+```
+
 ## Как собрать книгу
 
 Нужны Python 3 и [tectonic](https://tectonic-typesetting.github.io/). Пакет `asymptote.sty` берётся из системного TeX (`kpsewhich asymptote.sty`), программа `asy` нужна только для перерисовки рисунков.
