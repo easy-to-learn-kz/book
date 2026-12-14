@@ -4,19 +4,18 @@
 #
 # kind:   ai-generated-ours | wikimedia-commons | public-domain-book | author-drawing | project-made |
 #         generated-by-script | screenshot | photo-person | unknown
-# status: ok | check-mascot (ours, but contains the mascot whose source is not recorded) |
-#         confirm-author (made in the project, authorship to be confirmed) | unknown (replace, redraw or get permission before publishing)
+# status: ok | confirm-author (made in the project, authorship to be confirmed) | unknown (replace, redraw or get permission before publishing)
 # book_pages: PDF page numbers in book/EasyToLearn-ru.pdf (build of 13.12.2026); empty = not in the Russian book.
 # License of the book text and of the project's own pictures: CC BY-SA 4.0 (LICENSE).
 # Checked 13.12.2026.
 
 mascot:
-  used_in: "book/covers/front.pdf and 15 chapter-cover image files: the 13 with status check-mascot, Graph-1.png, Rearrangement Inequalities-1.png"
-  kind: unknown
-  source: "reference image supplied by the project owner in the project chat (12.12.2026); cut out and placed by script"
-  author: unknown
-  license: unknown
-  notes: "Blue striped triangle character with antlers and a round shield. Its original author and license are not recorded. Confirm that the project owns it (or who drew it) before publishing."
+  used_in: "book/covers/front.pdf and 15 chapter-cover image files (Graph-1.png, Rearrangement Inequalities-1.png and the 13 pixel covers)"
+  kind: project-made
+  source: "Easy to Learn project; cut out and placed by script (12.12.2026)"
+  author: "Easy to Learn project (confirmed by the project owner 14.12.2026)"
+  license: "CC BY-SA 4.0 (with the book)"
+  notes: "Blue striped triangle character with antlers and a round shield."
 
 images:
   - path: "combinatorics/counting/ru/Counting-1-pixel.png"
@@ -44,8 +43,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Island in the sea. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Island in the sea. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/knights-and-knaves/kk/Knights and Knaves-1-pixel.png"
     chapter: "knights-and-knaves (kk)"
     book_pages: []
@@ -53,8 +52,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Same file as ru. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Same file as ru. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/pigeonhole-principle/ru/Pigeonhole Principle-1-pixel.png"
     chapter: "pigeonhole-principle"
     book_pages: [106]
@@ -62,8 +61,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Dovecote 3x4. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Dovecote 3x4. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/pigeonhole-principle/ru/Pigeonhole Principle-5-pixel.png"
     chapter: "pigeonhole-principle"
     book_pages: [108]
@@ -98,8 +97,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Beam balance, tap, jar and pot. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Beam balance, tap, jar and pot. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/grid-coloring/ru/Grid Coloring-1-pixel.png"
     chapter: "grid-coloring"
     book_pages: [169]
@@ -107,8 +106,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Painter with black and white paint, chessboard canvas. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Painter with black and white paint, chessboard canvas. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/grid-coloring/en/Grid Coloring-1-pixel.png"
     chapter: "grid-coloring (en)"
     book_pages: []
@@ -116,8 +115,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Same file as ru. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Same file as ru. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/grid-coloring/ru/Grid Coloring-2-pixel.png"
     chapter: "grid-coloring"
     book_pages: [171]
@@ -134,8 +133,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Falling dominoes. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Falling dominoes. Contains the project triangle mascot (see the mascot entry)."
   - path: "number-theory/induction/kk/Induction-1-pixel.png"
     chapter: "induction (kk)"
     book_pages: []
@@ -143,8 +142,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Same file as ru. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Same file as ru. Contains the project triangle mascot (see the mascot entry)."
   - path: "algebra/pascal-triangle/ru/blez-pixel.png"
     chapter: "pascal-triangle"
     book_pages: [200]
@@ -152,8 +151,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "17th-century scholar with a calculating machine (not a portrait). Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "17th-century scholar with a calculating machine (not a portrait). Contains the project triangle mascot (see the mascot entry)."
   - path: "number-theory/numeral-systems/ru/Numeral System-1-pixel.png"
     chapter: "numeral-systems"
     book_pages: [226]
@@ -161,8 +160,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Six-panel comic without text; captions typeset in LaTeX. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Six-panel comic without text; captions typeset in LaTeX. Contains the project triangle mascot (see the mascot entry)."
   - path: "number-theory/numeral-systems/kk/Numeral System-1-pixel.png"
     chapter: "numeral-systems (kk)"
     book_pages: []
@@ -170,8 +169,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Same file as ru. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Same file as ru. Contains the project triangle mascot (see the mascot entry)."
   - path: "number-theory/numeral-systems/ru/Numeral System-2-pixel.png"
     chapter: "numeral-systems"
     book_pages: [228]
@@ -233,8 +232,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Three similar 18th-century scholars; captions typeset in TikZ. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Three similar 18th-century scholars; captions typeset in TikZ. Contains the project triangle mascot (see the mascot entry)."
   - path: "algebra/functional-equations/ru/Functional Equations-1-pixel.png"
     chapter: "functional-equations"
     book_pages: [327]
@@ -242,8 +241,8 @@ images:
     source: ""
     author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
-    notes: "Two detectives at a green door. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    status: "ok"
+    notes: "Two detectives at a green door. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/binomial-coefficients/ru/binom_cube.png"
     chapter: "binomial-coefficients"
     book_pages: [219]
@@ -522,7 +521,7 @@ images:
     author: "probably Мусин Салим (chapter author)"
     license: "CC BY-SA 4.0 (with the book), once confirmed"
     status: "confirm-author"
-    notes: "Graph with a \"прогулка по графу\" label; only basic shapes and text. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    notes: "Graph with a \"прогулка по графу\" label; only basic shapes and text. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/grid-coloring/ru/Grid Coloring-6.png"
     chapter: "grid-coloring"
     book_pages: [178]
@@ -539,7 +538,7 @@ images:
     source: "cover build script (SVG to PDF), layout after the project owner's mockup"
     author: "Easy to Learn project"
     license: "CC BY-SA 4.0 (with the book)"
-    status: "check-mascot"
+    status: "ok"
     notes: "Hex tiles, brush texture, gradients and labels are generated by code. One embedded raster is the triangle mascot, see the mascot entry."
   - path: "combinatorics/pigeonhole-principle/ru/Pigeonhole Principle-2.png"
     chapter: "pigeonhole-principle"
@@ -585,7 +584,7 @@ images:
     author: "unknown (pencil drawing)"
     license: "unknown"
     status: "unknown"
-    notes: "Pencil drawing: adult and child \">\" two children. May be by the chapter author (Курманкулов Султан); not confirmed. Contains the hidden triangle mascot pasted in by script (12.12.2026); the mascot is cut from a reference image supplied by the project owner, author and license not recorded, see the mascot entry."
+    notes: "Pencil drawing: adult and child \">\" two children. May be by the chapter author (Курманкулов Султан); not confirmed. Contains the project triangle mascot (see the mascot entry)."
   - path: "combinatorics/grid-coloring/en/Grid Coloring.pdf"
     chapter: "grid-coloring (en)"
     book_pages: []
