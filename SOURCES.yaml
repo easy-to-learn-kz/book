@@ -10,7 +10,7 @@
 # Checked 13.12.2026.
 
 mascot:
-  used_in: "book/covers/front.pdf and 15 chapter-cover image files (Graph-1.png, Rearrangement Inequalities-1.png and the 13 pixel covers)"
+  used_in: "book/covers/front.pdf and 15 chapter-cover image files (Graph-1.png and the 14 pixel covers)"
   kind: project-made
   source: "Easy to Learn project; cut out and placed by script (12.12.2026)"
   author: "Easy to Learn project (confirmed by the project owner 14.12.2026)"
@@ -576,15 +576,15 @@ images:
     license: "CC BY-SA 4.0 (with the book)"
     status: "ok"
     notes: "Vector figure plus two copies of Graph-3.png."
-  - path: "algebra/rearrangement-inequality/ru/Rearrangement Inequalities-1.png"
+  - path: "algebra/rearrangement-inequality/ru/Rearrangement Inequalities-1-pixel.png"
     chapter: "rearrangement-inequality"
     book_pages: [278]
-    kind: "unknown"
+    kind: "ai-generated-ours"
     source: ""
-    author: "unknown (pencil drawing)"
-    license: "unknown"
-    status: "unknown"
-    notes: "Pencil drawing: adult and child \">\" two children. May be by the chapter author (Курманкулов Султан); not confirmed. Contains the project triangle mascot (see the mascot entry)."
+    author: "Easy to Learn project (AI-generated pixel art, Google Gemini image model, text prompt only, no input image)"
+    license: "CC BY-SA 4.0 (with the book)"
+    status: "ok"
+    notes: "Balance scale with coin stacks (rearrangement idea), no people; contains the project triangle mascot. Replaced the pencil drawing of unknown origin on 14.12.2026."
   - path: "combinatorics/grid-coloring/en/Grid Coloring.pdf"
     chapter: "grid-coloring (en)"
     book_pages: []
