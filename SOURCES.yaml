@@ -585,15 +585,6 @@ images:
     license: "CC BY-SA 4.0 (with the book)"
     status: "ok"
     notes: "Balance scale with coin stacks (rearrangement idea), no people; contains the project triangle mascot. Replaced the pencil drawing of unknown origin on 14.12.2026."
-  - path: "combinatorics/grid-coloring/en/Grid Coloring.pdf"
-    chapter: "grid-coloring (en)"
-    book_pages: []
-    kind: "unknown"
-    source: ""
-    author: "unknown"
-    license: "unknown"
-    status: "unknown"
-    notes: "Cartoon castle with blue roofs, clip art (Grid Coloring-4.png in structured/), embedded in this committed en draft PDF. The image file itself is not published, so the en chapter does not rebuild from this copy."
   - path: "tex/guide/EtoL Guide-1.jpg"
     chapter: "tex/guide"
     book_pages: []
