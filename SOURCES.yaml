@@ -556,8 +556,8 @@ images:
     source: ""
     author: "unknown"
     license: "unknown"
-    status: "unknown"
-    notes: "Cartoon: man holding rabbits next to cages, speech bubble \"зайцев много, клеток мало\". Origin not recorded; looks like an internet cartoon. Redraw or ask the chapter author (Мусин Салим)."
+    status: "kept-by-owner"
+    notes: "Cartoon: man holding rabbits next to cages, speech bubble \"зайцев много, клеток мало\". Origin not recorded; looks like an internet cartoon. Kept in the book by decision of the project owner (14.12.2026)."
   - path: "combinatorics/graph-walks/ru/Graph-3.png"
     chapter: "graph-walks"
     book_pages: [146]
