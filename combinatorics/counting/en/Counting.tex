@@ -1,0 +1,870 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\setbox0=\vbox{\begin{asy}
+  settings.outformat="pdf";
+  unitsize(0.25cm);
+
+  fill(shift(-1,-1)*scale(2)*unitsquare, orange);
+  shipout("square");
+\end{asy}
+\begin{asy}
+  settings.outformat="pdf";
+  unitsize(0.25cm);
+
+  fill(rotate(45)*scale(1/sqrt(2))*shift(-1,-1)*scale(2)*unitsquare, yellow);
+  shipout("rhombus");
+\end{asy}
+\begin{asy}
+  settings.outformat="pdf";
+  unitsize(0.25cm);
+
+  fill(scale(2/(1+sin(radians(54))))*shift(0,-(1-sin(radians(54)))/2)*(point(polygon(5),2)--intersectionpoint(point(polygon(5),1)--point(polygon(5),3), point(polygon(5),2)--point(polygon(5),4))--point(polygon(5),3)--intersectionpoint(point(polygon(5),2)--point(polygon(5),4), point(polygon(5),3)--point(polygon(5),5))--point(polygon(5),4)--intersectionpoint(point(polygon(5),1)--point(polygon(5),4), point(polygon(5),3)--point(polygon(5),5))--point(polygon(5),5)--intersectionpoint(point(polygon(5),1)--point(polygon(5),4), point(polygon(5),2)--point(polygon(5),5))--point(polygon(5),1)--intersectionpoint(point(polygon(5),1)--point(polygon(5),3), point(polygon(5),2)--point(polygon(5),5))--cycle), purple);
+  shipout("star");
+\end{asy}
+}
+
+\chap{Counting in Combinatorics}{Kurmanalina Tomiris, Abdirov Omar, Lim Erik}
+
+\begin{quote}
+  Out with friends and want to impress them?
+
+  Want to show off the skills you picked up in math class?
+
+  Ask them to count the number of ways to seat you all in a movie theater.
+
+  We guarantee: you will be able to name the answer in less than a minute.
+\end{quote}
+
+\hypertarget{Counting}{}There are \textit{different} methods for counting the ways to arrange things. I will tell you about several of them:
+
+\addcontentsline{toc}{section}{Classical Counting Formulas}
+\addcontentsline{toc}{subsection}{Product Rule}
+\hypertarget{Product Rule}{\sect{Product Rule}}
+
+If we need to take one element from each of several groups, and within each group the elements are distinct, then the number of such selections equals the product of the numbers of elements in the groups.
+
+Indeed, the number of ways to choose the first element from its group equals \textbf{the number of elements in that group}, and similarly for the second element; multiplying these two values we get \textbf{the total number of ways} to choose two elements from two groups, since each element of the first group can be paired with any element of the second. Clearly, this count includes every possible selection and counts none of them twice; for more groups the proof is similar.
+
+
+\example
+
+\hspace{2mm} There are three cities: \(A\), \(B\) and \(C\). Three roads lead from \(A\) to \(B\), and five roads lead from \(B\) to \(C\). How many different routes lead from \(A\) to \(C\) if there is no direct road between \\ \(A\) and \(C\)?
+
+Let us label the roads with letters and digits: the roads from \(A\) to \(B\) will be \(a,\,b,\,c\), and those from \(B\) to \(C\) will be \(1,\,2,\,3,\,4,\,5\).
+
+\begin{center}
+  \begin{asy}
+    size(11cm);
+    defaultpen(1.5bp);
+    pair A=(0,0), B=(4,0), C=(8,0), a=(2,1), c=(2,-1), C1=(6,2), C2=(6,1), C4=(6,-1), C5=(6,-2);
+
+    draw(A..a..B, blue);
+    draw(A--B, blue);
+    draw(A..c..B, blue);
+    draw(B..C1..C, red);
+    draw(B..C2..C, red);
+    draw(B--C, red);
+    draw(B..C4..C, red);
+    draw(B..C5..C, red);
+
+    vertice(A);
+    vertice(B);
+    vertice(C);
+
+    label("\(A\)", A, 2*dir(-90), fontsize(16pt));
+    label("\(B\)", B, 3*dir(-110), fontsize(16pt));
+    label("\(C\)", C, 2*dir(-60), fontsize(16pt));
+    label("\(a\)", B..a..A, fontsize(16pt));
+    label("\(b\)", B--A, fontsize(16pt));
+    label("\(c\)", B..c..A, fontsize(16pt));
+    label("\(1\)", C..C1..B, fontsize(16pt));
+    label("\(2\)", C..C2..B, fontsize(16pt));
+    label("\(3\)", C--B, fontsize(16pt));
+    label("\(4\)", C..C4..B, fontsize(16pt));
+    label("\(5\)", C..C5..B, fontsize(16pt));
+  \end{asy}
+\end{center}
+
+Then any route from \(A\) to \(C\) can be written as a pair consisting of a letter and a digit. For example, the route \(b4\) means that we went from \(A\) to \(B\) along road \(b\), and from \(B\) to \(C\) along road \(4\). Let us write all such pairs as a table:
+
+{\vspace{0.5em} \Huge \begin{tabularx}{\linewidth}{CCCCC}
+  \(a1\) & \(a2\) & \(a3\) & \(a4\) & \(a5\) \\[0.5em]
+  \(b1\) & \(b2\) & \(b3\) & \(b4\) & \(b5\) \\[0.5em]
+  \(c1\) & \(c2\) & \(c3\) & \(c4\) & \(c5\) \\[0.5em]
+\end{tabularx}}
+
+There are \(3\cdot5=15\) routes in total. As we see, their number equals the number of roads from \(A\) to \(B\) times the number of roads from \(B\) to \(C\).
+
+
+\example
+
+\hspace{2mm} Beksan bet Timur that after rolling three dice (\(D6\)) each of them would show a value of at least \(4\). How many outcomes are winning for Timur (that is, outcomes where at least one die shows less than \(4\))?
+
+Counting Timur's wins directly is a bit unpleasant; it is much more convenient to count \textbf{the cases when he loses}. This illustrates a useful idea: \textit{count the total number of outcomes and subtract the unfavorable ones}.
+
+\textbf{Total number of outcomes:} \(6\cdot6\cdot6=216\)
+
+\textbf{Unfavorable (every value is at least 4):} \(3\cdot3\cdot3=27\)
+
+\textbf{Outcomes where Timur wins:} \(216-27=189\)
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{subsection}{Permutations}
+
+\hypertarget{Permutation}{\sect{Permutations}}
+
+\begin{wrapfigure}{r}{0.15\linewidth}
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabularx}{\linewidth}{CCC}
+    \includegraphics{square.pdf} & \includegraphics{rhombus.pdf} & \includegraphics{star.pdf} \\
+    \includegraphics{square.pdf} & \includegraphics{star.pdf} & \includegraphics{rhombus.pdf} \\
+    \includegraphics{rhombus.pdf} & \includegraphics{square.pdf} & \includegraphics{star.pdf} \\
+    \includegraphics{rhombus.pdf} & \includegraphics{star.pdf} & \includegraphics{square.pdf} \\
+    \includegraphics{star.pdf} & \includegraphics{square.pdf} & \includegraphics{rhombus.pdf} \\
+    \includegraphics{star.pdf} & \includegraphics{rhombus.pdf} & \includegraphics{square.pdf}
+  \end{tabularx}
+\end{wrapfigure}
+
+Suppose we have \(n\) distinct elements. Let us arrange them in all possible orders. The resulting arrangements are called \textbf{permutations}, and their number is: \[P_{n}=n!=1\cdot2\cdot3\cdot\ldots\cdot n\]
+The first position can hold any of the \(n\) elements; the second position can no longer hold that same element, so any of the \(n-1\) remaining ones fits there, and so on; by the \hyperlink{Product Rule}{product rule} we obtain the formula above. It is also clear that every permutation is counted and none is counted twice.
+
+The picture on the right shows all permutations of \(n=3\) elements. According to the formula, there should be exactly: \[P_{3}=P(3)=3!=1\cdot2\cdot3=6\] of them, and indeed there are.
+
+\begin{note}
+  In \(n!\) the symbol \(!\) is called the factorial and denotes the product of all integers from \(1\) to \(n\).
+  
+  By definition: \(0!=1\)
+\end{note}
+
+\medskip
+
+\example
+
+\hspace{2mm} \(10\) boys and \(10\) girls have come to a toi (a celebration). In how many ways can they split into pairs for the next dance?
+
+Let us \textit{``fix''} the girls. Then the number of ways to split the participants into pairs is determined by choosing a boy for each girl, that is, by a \hyperlink{Permutation}{permutation} of the ten boys, which gives \(10!\)
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{subsection}{Arrangements}
+
+\hypertarget{Arrangement}{\sect{Arrangements}}
+
+\begin{wrapfigure}{r}{0.15\linewidth}
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabularx}{0.7\linewidth}{CC}
+    \includegraphics{square.pdf} & \includegraphics{rhombus.pdf} \\
+    \includegraphics{rhombus.pdf} & \includegraphics{square.pdf} \\
+    \includegraphics{square.pdf} & \includegraphics{star.pdf} \\
+    \includegraphics{star.pdf} & \includegraphics{square.pdf} \\
+    \includegraphics{rhombus.pdf} & \includegraphics{star.pdf} \\
+    \includegraphics{star.pdf} & \includegraphics{rhombus.pdf}
+  \end{tabularx}
+\end{wrapfigure}
+
+Suppose we have \(n\) distinct elements. Let us choose \(k\) of them and \textit{arrange} them in all possible orders. The resulting arrangements are called \textbf{arrangements} (\(k\)-permutations) of \(n\) objects taken \(k\) at a time, and their number is: \[_{n}P_{k}=P(n,k)=P_{n}^{k}=A_{n}^{k}=n\cdot(n-1)\cdot\ldots\cdot(n-k+1)=\frac{n!}{(n-k)!}\]
+There are many notations, but we will use the last one. The proof is similar to that of the formula for \hyperlink{Permutation}{permutations}.
+
+The picture on the right shows all \textbf{arrangements} of \(n=3\) elements taken \(k=2\) at a time. According to the formula, there should be exactly: \[A_{3}^{2}=3\cdot(3-2+1)=6\]
+
+\medskip
+
+\example
+
+\hspace{2mm} Alnur is a big fan of doner kebabs, and luckily for him there are \(8\) doner shops nearby. Unfortunately, Alnur does not have much money, so he can choose only \(4\) places to go to for doners. In how many ways can he make this choice?
+
+The order in which Alnur visits the eateries \textbf{matters}. So the problem reduces to computing the number of \hyperlink{Arrangement}{arrangements} of \(8\) taken \(4\) at a time, that is: \[A_{8}^{4}=8\cdot7\cdot6\cdot5=\frac{8!}{(8-4)!}=1680\]
+
+\medskip
+
+\example
+
+\hspace{2mm} Timur keeps \(25\) chapcharaichiks in cages. In how many ways can he choose three of them for his breakfast, lunch and dinner if the order of the meals matters?
+
+Since the order matters, the problem reduces to the number of \hyperlink{Arrangement}{arrangements} of \(25\) taken \(3\) at a time, because Timur has \(3\) meals a day and \(25\) different birds to choose from: \[A_{25}^{3}=25\cdot24\cdot23=\frac{25!}{(25-3)!}=13800\]
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{subsection}{Combinations}
+\hypertarget{Binomial Coefficient}{\sect{Combinations}}
+
+Suppose we have \(n\) distinct elements. Let us choose \(k\) of them in all possible ways (that is, the set of chosen objects varies, but the order does not matter). The resulting selections are called \textbf{combinations} of \(n\) objects taken \(k\) at a time, and their number is: \[_{n}C_{k}=C(n,k)=C_{n}^{k}=\binom{n}{k}=\frac{n!}{(n-k)! \cdot k!}\]
+Clearly, there are always fewer \textbf{combinations} than \hyperlink{Arrangement}{arrangements} (since in \hyperlink{Arrangement}{arrangements} the order matters, while in \textbf{combinations} it does not). Moreover, their numbers differ by a factor of exactly \(k!\) (this is exactly how many times each \textbf{combination} is counted, since it is the number of \hyperlink{Permutation}{permutations} within one \textbf{combination}), that is, the following relation holds: \[C_{n}^{k}=\frac{A_{n}^{k}}{P_{k}}\]
+
+\begin{wrapfigure}[3]{r}{0.25\linewidth}
+  \centering
+  \vspace{-2em}
+  \begin{asy}
+    unitsize(0.22cm);
+    defaultpen(linewidth(1bp));
+    path square=shift(-1,-1)*scale(2)*unitsquare, rhombus=rotate(45)*scale(1/sqrt(2))*square, star=scale(2/(1+sin(radians(54))))*shift(0,-(1-sin(radians(54)))/2)*(point(polygon(5),2)--intersectionpoint(point(polygon(5),1)--point(polygon(5),3), point(polygon(5),2)--point(polygon(5),4))--point(polygon(5),3)--intersectionpoint(point(polygon(5),2)--point(polygon(5),4), point(polygon(5),3)--point(polygon(5),5))--point(polygon(5),4)--intersectionpoint(point(polygon(5),1)--point(polygon(5),4), point(polygon(5),3)--point(polygon(5),5))--point(polygon(5),5)--intersectionpoint(point(polygon(5),1)--point(polygon(5),4), point(polygon(5),2)--point(polygon(5),5))--point(polygon(5),1)--intersectionpoint(point(polygon(5),1)--point(polygon(5),3), point(polygon(5),2)--point(polygon(5),5))--cycle);
+
+    fill(square, orange);
+    fill(shift(3,0)*rhombus, yellow);
+    fill(shift(6,6)*square, orange);
+    fill(shift(4,4)*star, purple);
+    fill(shift(-1,4)*star, purple);
+    fill(shift(-3,6)*rhombus, yellow);
+
+    draw(ellipse((1.5,0), 4, 2), heavycyan);
+    draw(circle((5,5), 3), heavycyan);
+    draw(circle((-2,5), 3), heavycyan);
+  \end{asy}
+\end{wrapfigure}
+
+The picture on the right shows all combinations of \(n=3\) objects taken \(k=2\) at a time. According to the formula, there should be exactly: \[\binom{3}{2}=\frac{3!}{(3-2)!\cdot2!}=3\]
+
+\begin{note}
+  The number of combinations of \(n\) taken \(k\) at a time is also called a \textit{binomial coefficient}.
+\end{note}
+
+
+\example
+
+\hspace{2mm} The Kazakhstan Chess Boxing Championship is held as a single round robin. How many games will be played in total if \(18\) chess boxers take part in the tournament?
+
+Since each participant plays each other participant exactly once, the total number of games equals the number of all possible pairs of participants. The order within a pair does not matter (the game Ivanov:Kim and the game Kim:Ivanov are the same game), so we need the number of \hyperlink{Binomial Coefficient}{combinations} of eighteen taken \(2\) at a time: \[\binom{18}{2}=\frac{18!}{(18-2)!\cdot2!}=\frac{18\cdot17}{2\cdot1}=153\]
+
+\medskip
+
+\example
+
+\hspace{2mm} In how many ways can the letters of the word \texttt{ОБМАНЩИ} be rearranged so that the \textit{vowels} and the \textit{consonants} each appear in alphabetical order?
+
+\textbf{Important! Vowels and consonants do not depend on each other, i.e. even though the letter Б comes before the letter И in the alphabet, in our word it may stand after it!}
+
+\textbf{Key observation:} If we ignore the \textit{consonants} (or the \textit{vowels}, it makes no difference), the order of the \textit{vowels} is uniquely determined, so it is enough to choose the positions for all the \textit{vowels} at once. By the same reasoning, the \textit{consonants} then fill the remaining positions in a unique way. Also, all letters are distinct, so the problem reduces to the number of \hyperlink{Binomial Coefficient}{combinations} of three positions out of seven: \[\binom{7}{3}=\frac{7!}{(7-3)!\cdot3!}=\frac{7\cdot6\cdot5}{3!}=35\]
+
+\problems
+
+\begin{note}
+  In all these problems it is not necessary to compute the answer. If it is too large, or you simply do not feel like it, you can leave it as a final formula (using binomial coefficients, factorials, powers, etc.)
+\end{note}
+
+\begin{problem}
+  How many four-digit numbers divisible by \(5\) can be formed from odd digits?
+\end{problem}
+
+\begin{problem}
+  \(12\) boys, \(10\) girls and \(2\) teachers go on a hike. How many different duty groups of three people (one boy, one girl and one teacher) can be formed?
+\end{problem}
+
+\begin{problem}[Matprazdnik 1998/6/1]
+  On a globe, \(17\) parallels and \(24\) meridians are drawn. Into how many parts is the surface of the globe divided?
+\end{problem}
+
+\begin{problem}[problems.ru 60379]
+  From class 10 ``E'', which has \(19\) students, \(4\) people are assigned to cafeteria duty.
+  \begin{itemize}
+    \item[a)] In how many ways can this be done?
+    \addtocounter{square}{1} \item[b)] In how many ways can the duty team be formed so that it includes a student of this class, Akanaev Arlan?
+  \end{itemize}
+\end{problem}
+
+\begin{problem}[problems.ru 104046]
+  Timur lost his appetite and instead decided to set free three of the twenty-five chapcharaichiks. In how many ways can he do this?
+\end{problem}
+
+\vspace{1mm}
+
+\begin{minipage}{\linewidth}
+  \begin{wrapfigure}{r}{0.25\linewidth}
+    \centering
+    \vspace{-1em}
+    \begin{asy}
+      size(3cm);
+  
+      cell((0,0),0,3);
+      draw((0,1)--(1,0));
+      draw((1,0)--(2,1));
+      draw((2,1)--(3,0));
+      draw((0,1)--(1,2));
+      draw((1,2)--(2,1));
+      draw((2,1)--(3,2));
+      draw((0,2)--(1,3));
+      draw((1,3)--(2,2));
+      draw((2,3)--(3,2));
+    \end{asy}
+  \end{wrapfigure}
+  \begin{problem}[Correspondence Olympiad in Probability and Statistics 2013/6]
+    A square is divided into small triangles as shown in the figure on the right. In how many ways can exactly one third of the area of the square be shaded if the small triangles cannot be shaded partially?
+  \end{problem}
+  
+  \begin{problem}[problems.ru 30336]
+    The alphabet of the Lim-Lim tribe has \(6\) letters. A word is any sequence of six letters in which at least two letters are the same. How many words are there in the language of the Lim-Lim tribe?
+  \end{problem}
+\end{minipage}
+
+\Square
+
+\begin{problem}[problems.ru 30697]
+  In how many ways can a committee of three people be formed by choosing its members from four married couples so that no two members of the same family are on the committee?
+\end{problem}
+
+\begin{problem}[Vysshaya Proba 2014/8/8]
+  In how many ways can a white rook and a black king be placed on a chessboard so that the rook attacks the king but the king does not attack the rook? Placements obtained from each other by rotating the board are considered different.
+\end{problem}
+
+\begin{problem}[problems.ru 30343]
+  In how many ways can one choose from a full deck (\(52\) cards)
+  \begin{itemize}
+    \item [a)] \(4\) cards of different suits and different ranks?
+    \addtocounter{square}{1} \item [b)] \(6\) cards so that all four suits are represented among them?
+  \end{itemize}
+\end{problem}
+
+\begin{problem}[problems.ru 102883]
+  The largest possible number of bishops is placed on an \(8\times8\) chessboard so that no two bishops attack each other.
+
+  Prove that the number of all such placements is a perfect square.
+\end{problem}
+
+\begin{problem}[problems.ru 34862]
+  A parliament has \(30\) deputies. Every two of them are either friends or enemies, and each is friends with exactly six others. Every three deputies form a committee. Find the total number of committees in which all three members are pairwise friends or all three are pairwise enemies.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \textbf{Answer:} \(125\)
+  
+  By the \hyperlink{Divisibility}{divisibility rule for 5}: the last digit of the number must be divisible by \(5\). It must also be odd, and the only such digit among the odd digits is \(5\). The other positions can hold any odd digits. Therefore the answer is: \[1\cdot5\cdot5\cdot5=125\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(240\)
+
+  By the \hyperlink{Product Rule}{product rule}, the answer is: \[12\cdot10\cdot2=240\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(432\)
+
+  The meridians divide the sphere into \textit{``slices''}, as many as there are meridians. Each new parallel cuts every slice into one more part, so the answer is: \[24\cdot18=432\]
+\end{solution}
+
+\begin{solution}
+  a) \textbf{Answer:} \(3876\)
+  
+  \emergencystretch=1em
+  Since the order in which the students on duty are assigned does not matter, the total number of ways to choose them is: \[\binom{19}{4}=\frac{19!}{(19-4)!\cdot4!}=3876\]
+
+  b) \textbf{Answer:} \(816\)
+
+  The solution is similar to part a), except that one place is already taken by Arlan. So we need to choose three more from the remaining \(18\) students, and the total number of ways is: \[\binom{18}{3}=\frac{18!}{(18-3)!\cdot3!}=816\]
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(2300\)
+
+  Since in this case the order does not matter, the answer is: \[\binom{25}{3}=\frac{25!}{(25-3)!\cdot3!}=2300\]  
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(18564\)
+
+  Shading exactly one third of the square is the same as shading exactly \(6\) small triangles, and there are \(18\) of them in total. Since the order of shading does not matter, the total number of ways is: \[\binom{18}{6}=\frac{18!}{(18-6)!\cdot6!}=18564\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(45936\)
+
+  To count how many words there are in the dictionary of a Lim-Lim tribesman, it is enough to find the total number of all possible six-letter sequences (the letters do not have to form a word according to the rules of their language), and then subtract the number of ``wrong'' words, that is, those in which all letters are different.
+
+  \textbf{Total number of six-letter sequences:} \(6^{6}\)
+
+  \textbf{Number of words in which all 6 letters are different:} \(6!=720\)
+
+  \textbf{Number of words allowed in the language:} \(6^{6}-6!=46656-720=45936\)
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(32\)
+
+  First choose the married couple whose members \textit{will not be on} the committee. This can be done in \(4\) ways. From each of the remaining three couples we must choose one representative. Each couple has \(2\) possible candidates, so \textbf{the number of selections is:} \(2^{3}=8\).
+  
+  By the \hyperlink{Product Rule}{product rule} we get: \[4\cdot2^{3}=4\cdot8=32\]
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(672\)
+
+  First place the king, then the rook. Consider the possible positions of the king:
+  \begin{enumerate}
+    \item \textbf{The king is in a corner of the board (4 positions):}
+    
+    In this case, in its row and its column it attacks one square in each direction, \(2\) squares in total. Hence, of the \(14\) squares from which the rook attacks the king, \(2\) are unavailable because the king attacks them. The rook can be placed on \(12\) squares.
+    \item \textbf{The king is on the edge of the board but not in a corner (24 positions):}
+
+    Then the king attacks one square in one of its lines and two squares in the other, \(3\) squares in total. So the rook can stand on eleven squares.
+    \item \textbf{The king is not on the edge of the board (inner squares) (36 positions):}
+
+    In this case the king attacks two squares in each line, \(4\) squares in total, and the rook can occupy \(10\) squares.
+  \end{enumerate}
+
+  \begin{figure}[H]
+    \begin{minipage}{0.32\textwidth}
+      \centering
+      \begin{asy}
+        size(3cm);
+        
+        cell((0,0),gray);
+        cell((0,0),0,8);
+        for(int i=0; i<8; ++i){
+          for(int j=0; j<8; ++j){
+            if((i==0 || j==0) && i^2+j^2>1){
+              fill(circle((i+0.5, j+0.5),1/8), black);}}}
+        
+        label("K", (0.5,0.5));
+      \end{asy}
+      \caption*{Case 1}
+    \end{minipage} \hfill
+    \begin{minipage}{0.32\textwidth}
+      \centering
+      \begin{asy}
+        size(3cm);
+        
+        cell((0,2),gray);
+        cell(0,0,0,8);
+        for(int i=0; i<8; ++i){
+          for(int j=0; j<8; ++j){
+            if((i==0 || j==2) && i^2+(j-2)^2>1){
+              fill(circle((i+0.5, j+0.5),1/8), black);}}}
+        
+        label("K", (0.5,2.5));        
+      \end{asy}
+      \caption*{Case 2}
+    \end{minipage} \hfill
+    \begin{minipage}{0.32\textwidth}
+      \centering
+      \begin{asy}
+        size(3cm);
+
+        cell((2,4),gray);
+        cell((0,0),0,8);
+        for(int i=0; i<8; ++i){
+          for(int j=0; j<8; ++j){
+            if((i==2 || j==4) && (i-2)^2+(j-4)^2>1){
+              fill(circle((i+0.5, j+0.5),1/8), black);}}}
+        
+        label("K", (2.5,4.5));
+      \end{asy}
+      \caption*{Case 3}
+    \end{minipage}
+  \end{figure}
+
+  Applying the \hyperlink{Product Rule}{product rule} several times, we get the answer: \[4\cdot12+24\cdot11+36\cdot10=48+264+360=672\]
+\end{solution}
+
+
+\begin{solution}
+  a) \textbf{Answer:} \(17160\)
+
+  \textbf{The number of ways to choose a card of the first suit} is \(13\); for the second suit there is one fewer, since the rank of the card of the first suit can no longer be used. Continuing in the same way, we get the answer: \[13\cdot12\cdot11\cdot10=17160\]
+
+  b) \textbf{Answer:} \(8682544\)
+
+  Since there are \(6\) cards and only \(4\) suits, two cards remain, which are either of the same suit or of different suits.
+  \begin{enumerate}
+    \item \textbf{They are of the same suit:}
+    
+    \textbf{The number of ways to choose the cards of their suit} is \(\binom{13}{3}\), and \(13\) for each of the other suits; since this suit can be any of the \(4\), we multiply by \(4\).
+    \item \textbf{They are of different suits:}
+    
+    \emergencystretch=1.5em
+    \textbf{The number of ways to choose the cards of both} is \(\binom{13}{2}\) each, and again \(13\) for each of the other suits; since these two suits can be any two, we multiply by \(\binom{4}{2}\).
+  \end{enumerate}
+  We compute the answer: \[4\cdot\binom{13}{3}\cdot13^{3}+\binom{4}{2}\cdot\binom{13}{2}^{2}\cdot13^{2}=8682544\]
+\end{solution}
+
+\begin{solution}
+  Suppose at most \(k\) bishops can be placed on the white squares of the chessboard, and this can be done in \(n\) ways. This does not affect the placement of bishops on the \textbf{black} squares in any way. Since the set of \textbf{black} squares is obtained from the set of \textbf{\textcolor{srcgray}{white}} squares by rotating the board by \(90^{\circ}\), \(k\) bishops can also be placed on them, in the same number of ways. Therefore the total number of such placements is \(n^{2}\).
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(1990\)
+
+  Represent each deputy by a \textit{point}. Join two points with a \textcolor{red}{red} segment if the corresponding deputies are friends, and with a \textcolor{blue}{blue} one otherwise. Now the problem turns into \textit{counting the ``monochromatic'' triangles}; we find them by subtracting the \textcolor{red}{m}\textcolor{orange}{u}\textcolor{Yd}{l}\textcolor{green}{t}\textcolor{blue}{i}\-\textcolor{purple}{c}\textcolor{red}{o}\textcolor{orange}{l}\textcolor{Yd}{o}\textcolor{green}{r}\textcolor{blue}{e}\textcolor{purple}{d} ones from the total number of triangles.
+
+  Let us introduce the notion of an \textit{angle} as a triangle without one side (still \(3\) points), and the \textit{vertex of an angle} as the point of the angle from which two segments emanate.
+
+  Note that in monochromatic triangles all angles are monochromatic as well, while \textcolor{red}{m}\textcolor{orange}{u}\textcolor{Yd}{l}\textcolor{green}{t}\textcolor{blue}{i}\-\textcolor{purple}{c}\textcolor{red}{o}\textcolor{orange}{l}\textcolor{Yd}{o}\textcolor{green}{r}\textcolor{blue}{e}\textcolor{purple}{d} ones consist of two \textcolor{red}{m}\textcolor{orange}{u}\textcolor{Yd}{l}\textcolor{green}{t}\textcolor{blue}{i}\-\textcolor{purple}{c}\textcolor{red}{o}\textcolor{orange}{l}\textcolor{Yd}{o}\textcolor{green}{r}\textcolor{blue}{e}\textcolor{purple}{d} angles and one monochromatic angle; that is, all \textcolor{red}{m}\textcolor{orange}{u}\textcolor{Yd}{l}\textcolor{green}{t}\textcolor{blue}{i}\-\textcolor{purple}{c}\textcolor{red}{o}\textcolor{orange}{l}\textcolor{Yd}{o}\textcolor{green}{r}\textcolor{blue}{e}\textcolor{purple}{d} angles split into pairs forming \textcolor{red}{m}\textcolor{orange}{u}\textcolor{Yd}{l}\textcolor{green}{t}\textcolor{blue}{i}\-\textcolor{purple}{c}\textcolor{red}{o}\textcolor{orange}{l}\textcolor{Yd}{o}\textcolor{green}{r}\textcolor{blue}{e}\textcolor{purple}{d} triangles, so it is enough to count the number of such pairs.
+
+  Consider any point: \(6\) \textcolor{red}{red} and \(30-1-6=23\) \textcolor{blue}{blue} segments emanate from it. A \textcolor{red}{m}\textcolor{orange}{u}\textcolor{Yd}{l}\textcolor{green}{t}\textcolor{blue}{i}\-\textcolor{purple}{c}\textcolor{red}{o}\textcolor{orange}{l}\textcolor{Yd}{o}\textcolor{green}{r}\textcolor{blue}{e}\textcolor{purple}{d} angle consists of a vertex and two segments of different colors, so the number of \textcolor{red}{m}\textcolor{orange}{u}\textcolor{Yd}{l}\textcolor{green}{t}\textcolor{blue}{i}\-\textcolor{purple}{c}\textcolor{red}{o}\textcolor{orange}{l}\textcolor{Yd}{o}\textcolor{green}{r}\textcolor{blue}{e}\textcolor{purple}{d} angles whose vertex is this particular point equals the number of ways to choose a \textcolor{blue}{blue} and a \textcolor{red}{red} segment emanating from it, which by the \hyperlink{Product Rule}{product rule} is: \[6\cdot23\]
+
+  To count all the angles, we multiply by the number of points; hence \textbf{the number of \textcolor{red}{m}\textcolor{orange}{u}\textcolor{Yd}{l}\textcolor{green}{t}\textcolor{blue}{i}\-\textcolor{purple}{c}\textcolor{red}{o}\textcolor{orange}{l}\textcolor{Yd}{o}\textcolor{green}{r}\textcolor{blue}{e}\textcolor{purple}{d} triangles is:} \[\frac{6\cdot23\cdot30}{2}=2070\]
+
+  \textbf{The total number of triangles} equals the number of ways to choose \(3\) deputies out of \(30\), that is: \[\binom{30}{3}=\frac{30!}{(30-3)!\cdot3!}=4060\]
+
+  \textbf{The number of monochromatic triangles:} \[4060-2070=1990\]
+\end{solution}
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{section}{Newton's Anagram}
+\sect{Newton's Anagram}
+
+\begin{center}
+  \includegraphics[width=0.36\textwidth]{Counting-1-pixel.png}
+\end{center}
+
+Before starting a new topic, let us talk about a curious real-life application of it.
+
+{\emergencystretch=1em For example, \textbf{permutations with repetition} arise naturally in \textit{anagrams}, texts or words with rearranged letters. For example, the names \texttt{OMAR} and \texttt{ROMA} are \textit{anagrams}. Asked about real-life uses of \textit{anagrams}, our curious audience might name the scientific and literary worlds.\par}
+
+And while a clear illustration of the use of an \textit{anagram} in writing is the poem by \textbf{\textit{Dmitry Avaliani}} that I have placed at the beginning of the next segment,
+
+I suggest dwelling longer on the scientific world.
+
+It so happens that in practically every field of activity, be it sports, politics, painting and so on, people unite into professional communities, which, through the efforts of many of their members, help move forward the overall progress of their field and, (often) as a consequence, of humanity.
+
+Science is no exception in this respect, and since ancient times scientists, great and not so great, have jointly discussed, studied and debated various topics, laying the foundations of mathematics/physics/chemistry and so on along the way.
+
+But people are people, and, just as everywhere else, some scientists began to claim their colleagues' discoveries as their own.
+
+There are countless examples of this, from \textbf{\textit{Pythagoras}}, to whom the discoveries of his students were attributed (or perhaps who attributed them to himself), to the disputes between \textbf{\textit{Newton}} and \textbf{\textit{Hooke}} over who first discovered the law of universal gravitation, or the disputes of the same \textbf{\textit{Newton}} with \textbf{\textit{Leibniz}} over the discovery of differential and integral calculus.
+
+And at some point, in order to prove their priority, mathematicians of the 16th--18th centuries began to use \textit{anagrams} for this purpose.
+\begin{quote}
+  How?
+\end{quote}
+In fact, in a quite logical and natural way.
+
+Before finishing and publishing the full version of a scientific work, they would briefly write down the essence of their discovery, and \textit{anagrammatize} the resulting letter before sending it to the scientific community, so that after finishing the work on the proof of the discovery they could decipher their letter and prove that they had known about this phenomenon long before others, but had simply been busy writing out the proof.
+
+This practice is associated, for example, with the already mentioned \textbf{\textit{Isaac Newton}}, who encrypted his discovery of differential calculus as follows: \[6accdae13eff7i3l9n4o4qrr4s8t12ux\]
+
+This \textit{anagram} comes from \textbf{\textit{Newton's}} second letter \textbf{\textit{to Leibniz}}, which he sent in the course of their correspondence through Oldenburg in \(1677\).
+
+In this letter \textbf{\textit{Newton}} answered some of \textbf{\textit{Leibniz's}} questions about his method of infinite series and came close to revealing his \textit{``method of fluxions''}, but then decided to hide it in the form of an \textit{anagram}. After describing his method of tangents and the treatment of maxima and minima, he wrote:
+\begin{quote}
+  The foundations of these operations are evident enough; but because I cannot proceed with the explanation of them now, I have preferred to conceal them thus: \(6accdae13eff7i3l9n4o4qrr4s8t12ux\). On this foundation I have also tried to simplify the theories which concern the quadrature of curves, and I have arrived at certain general theorems.
+\end{quote}
+{\emergencystretch=1em The \textit{anagram} expresses, in \textbf{\textit{Newton's}} terminology, the fundamental law (or fundamental theorem) of calculus:
+\begin{quote}
+  ``Data aequatione quotcunque fluentes quantitates involvente, fluxiones invenire; et vice versa''
+\end{quote}
+which translates into English as:
+\begin{quote}
+  ``Given an equation involving any number of fluent quantities to find the fluxions, and vice versa''
+\end{quote}
+and the Russian translation reads:
+\begin{quote}
+  ``Given an equation containing any number of flowing (fluent) quantities, find their derivatives (fluxions), and vice versa''
+\end{quote}
+If we arrange the letters of the Latin version of this phrase in alphabetical order (and assume that he counted the diphthong \texttt{ae} as a separate symbol, and the letters \texttt{u} and \texttt{v} as the same), the number of occurrences of each letter in this sentence is as follows:
+
+{\vspace{0.5em} \large \setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{CCCC}
+    \(\overbrace{aaaaaa}^{6}\) & \(cc\) & \(d\) & \(ae\) \\
+    \(\overbrace{eeeeeeeeeeeee}^{13}\) & \(ff\) & \(\overbrace{iiiiiii}^{7}\) & \(\overbrace{lll}^{3}\) \\
+    \(\overbrace{nnnnnnnnn}^{9}\) & \(\overbrace{oooo}^{4}\) & \(\overbrace{qqqq}^{4}\) & \(rr\) \\
+    \(\overbrace{ssss}^{4}\) & \(\overbrace{ttttttttt}^{9}\) & \(\overbrace{uuuuuuuvvvvv}^{12}\) & \(x\)
+\end{tabularx}}
+
+This almost agrees with \textbf{\textit{Newton's}} \textit{anagram}, except for the fact that I counted not \(8\) but \(9\) letters \texttt{t} in the phrase.
+
+It is quite possible that \textbf{\textit{Newton's}} original spelling contained one \texttt{t} fewer, or that the \textit{anagram} itself was copied incorrectly, although both of \textbf{\textit{Newton's}} biographers (\textbf{\textit{Westfall}} and \textbf{\textit{Christianson}}), as well as Calinger's \textbf{\textit{``Classics of Mathematics''}}, give exactly this version.
+
+Another hypothesis is that \textbf{\textit{Newton}} simply miscounted. And although this version seems completely absurd at first glance, it is quite plausible, since there is a well-known psychological phenomenon of overlooking the second letter in a short word (for example, in the pronoun \texttt{it}) when quickly counting the occurrences of a given letter in a text; and since the Latin version of \textbf{\textit{Newton's}} phrase contains \texttt{et}, it is easy to suppose that \textbf{\textit{Isaac}} simply overlooked this small component while counting.
+
+Ironically (especially in the context of using \textit{anagrams} as proof of scientific priority), when this letter was written and delivered, neither \textbf{\textit{Newton}} nor \textbf{\textit{Leibniz}} had published a single work related to calculus, although, according to historians, both scientists already had this method. Had \textbf{\textit{Newton}} set out the foundations of his discovery directly and fully in his letter, he would undoubtedly have secured priority on this matter (after all, the correspondence went through \textbf{\textit{Oldenburg}}). However, because of excessive secrecy and caution he missed this opportunity, which later led to bitter priority disputes between him and \textbf{\textit{Leibniz}} that poisoned the lives of both great mathematicians.
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{section}{Counting Formulas with Repetition}
+\addcontentsline{toc}{subsection}{Permutations with Repetition}
+
+\sect{Permutations with Repetition}
+
+% removed draft note (TG 8693)
+% \textbf{A teeeeny comment from the editor-in-chief (Erik):} \begin{quote}
+%   This subsection was not in the article, so my colleague Abdirov Omar wrote it, because the topic deserves a mention. So do not be surprised by the changed style of presentation. Enjoy!
+% \end{quote}
+
+\begin{quote}[Dmitry Avaliani (the whole text is anagrammatic)]
+  Аз есмь строка, живу я, мерой остр.
+
+  За семь морей ростка я вижу рост.
+
+  Я в мире -- сирота.
+
+  Я в Риме — Ариост.
+\end{quote}
+
+\begin{wrapfigure}{r}{0.45\linewidth}
+  \centering
+  \vspace{-1em}
+  \includegraphics[width=\linewidth]{Counting-2-pixel.png}
+
+  {\footnotesize Dmitry Avaliani, master of anagrams (not to be confused with airlines)}
+\end{wrapfigure}
+
+Before moving on to the topic of this section, let us solve a classic combinatorial problem:
+
+\textbf{How many different words (not necessarily meaningful) can be formed from the letters of the word ``pact''?}
+
+I am sure that you, my dear reader, will have no trouble solving a problem of this kind. In essence, everything comes down to arranging \(4\) distinct objects in all possible ways, that is, counting the number of \hyperlink{Permutation}{arrangements} of \(4\) taken \(4\) at a time. And that is: \[4!=24\]
+
+{\large \setlength{\tabcolsep}{0pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+    pact & catp & cpat & acpt & actp & atcp \\
+    capt & ctap & cpta & apct & aptc & atpc \\
+    ctpa & patc & pcat & tcpa & tcap & tacp \\
+    ptca & ptac & pcta & tpca & tpac & tapc
+\end{tabular*}}
+
+This problem is indeed easy, and an impatient student may well ask the rhetorical question: \begin{quote}
+  Then why did we solve it?
+\end{quote}
+
+
+To answer this perfectly fair question, let us change the problem: in the word ``pact'' replace the letters \texttt{c} and \texttt{t} with \texttt{p} and \texttt{a}, respectively, so that we get the word ``papa''.
+
+After making the replacement, we find that some of these permutations turn into identical words. For example, all permutations in the first column become the word ``papa'' after the replacement. The permutations of the second column turn into ``paap'', and so on.
+
+Strictly speaking, all \(24\) permutations split into such \textit{groups of four}, so \textbf{the number of distinct permutations} that can be obtained from the word ``papa'' is: \[\frac{24}{4}=6\]
+And while the word ``papa'' is short enough that all its \textbf{permutations} can be listed by hand, \textbf{the number of distinct permutations} of the word ``пауперизация'' cannot be enumerated so easily.
+\begin{quote}
+  What will help us in this case?
+\end{quote}
+The most attentive readers have probably already guessed that this whole discussion is taking place in a section called \textit{``Permutations with Repetition''} for a reason, and they are absolutely right. These are exactly what allow us to solve such problems quickly, efficiently and without artificially going through all possible cases.
+
+
+\textbf{Let us state the general case of the problem:}
+
+Suppose we have \(n\) elements of \(k\) different types: \(n_{1}\) elements of the first type, \(n_{2}\) elements of the second type, \(\ldots,\, n_{k}\) elements of the \(k\)-th type (it follows logically that \\ \(n_{1}+n_{2}+\ldots+n_{k}=n\)). Arranging them in all possible ways gives \textbf{permutations with repetition}, and their number is: \[\binom{n}{n_{1}, n_{2}, \ldots, n_{k}}=P_{n}(n_{1}, n_{2}, \ldots, n_{k})=\frac{n!}{n_{1}! \cdot n_{2}! \cdot\ldots\cdot n_{k}!}\]
+
+\textbf{Total number of permutations:} \(n!\)
+
+Let us look at some word and count how many times it is repeated among these \(n!\) (looking at the example, one gets the feeling that each arrangement is counted the same number of times). Consider a simple example: \[\underbrace{a_{1}a_{1} \ldots a_{1}}_{n_{1}}\underbrace{a_{2}a_{2} \ldots a_{2}}_{n_{2}} \ldots \underbrace{a_{k}a_{k} \ldots a_{k}}_{n_{k}}\]
+
+If we swap letters of the first type with each other, the underlying permutation clearly does not change. The same holds for letters of the second type, and so on, so this word is counted exactly: \[n_{1}! \cdot n_{2}! \cdot\ldots\cdot n_{k}!\]
+times.
+
+But if we take any other word, the reasoning for it is the same, so the formula above is correct.
+
+Now let us count \textbf{the number of permutations} of the word ``пауперизация''; by the formula it is: \[\binom{12}{2,2,2,1,1,1,1,1,1}=\frac{12!}{2!\cdot2!\cdot2!\cdot1!\cdot1!\cdot1!\cdot1!\cdot1!\cdot1!}=59875200\]
+
+\begin{note}
+  By analogy with the definition of \hyperlink{Binomial Coefficient}{combinations}, these values are called \textit{multinomial coefficients}.
+\end{note}
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{subsection}{Combinations with Repetition}
+\sect{Combinations with Repetition}
+
+\begin{quote}
+  How many words can be formed from the letters a, a, a, b?
+  
+  You might answer 4!, but that is the wrong answer. \textbf{Answer:} 4
+\end{quote}
+
+Suppose we have \(n\) distinct elements. Let us choose \(k\) of them in all possible ways, where each element may appear in the selection several times (from \(0\) up to all \(k\) times); such selections are called \textbf{combinations with repetition}, and their number is: \[\binom{(n-1)+k}{n-1}=\overline{C_{n}^{k}}=\frac{(n+k-1)!}{(n-1)! \cdot k!}\]
+
+Picture the elements as boxes of the same size standing in a row, and the things we select as balls; then what we select is determined by the box in which each ball lies. In total there are always \(k\) balls, and they are separated only by the walls of the boxes. If we consider \(n+k-1\) cells, each holding either a box wall or a ball, then it is enough to count all possible positions of the \(n-1\) walls (we assume the outer walls are already in place), and fill all the other cells with balls; this is the total number of \textbf{combinations with repetition} (clearly every option is counted, and counted exactly once).
+
+\medskip
+
+\example
+
+\hspace{2mm} Imagine that you are at a candy factory, right next to a conveyor belt carrying candies of four kinds. You plunge your hands into this stream and pull out twenty pieces. How many different ``candy combinations'' can you end up with in your handful?
+
+If we let the number \(1\) correspond to the first kind, the number \(2\) to the second, and so on, then the initial set in our problem is: \[U=\{1,\,2,\,3,\,4\}\]
+From this set we choose \(20\) elements (that is, those very \(20\) candies from the conveyor). Naturally, the kinds of candies may repeat.
+
+\textbf{Question:} \textit{Does the order of the elements in the selection matter?}
+
+It follows from the problem that the order does not matter. We do not care whether we first get \(16\) lollipops and then \(4\) chocolates, or the other way round.
+
+To find \textbf{the total number of such selections}, we use the formula: \[\binom{(4-1)+20}{4-1}=\frac{(4+20-1)!}{(4-1)!\cdot20!}=1771\]
+
+\hypertarget{Counting-9}{\example}
+
+\hspace{2mm} How many non-negative integer solutions does the equation \(x+y+z+q=8\) have?
+
+Let us restate the problem in terms of \textit{balls} and \textit{boxes}: as in the proof of the formula, let the units be balls and \(x,\,y,\,z,\,q\) be boxes. From here all the logic of the proof of the formula carries over, so the answer is: \[\binom{(4-1)+8}{4-1}=\frac{(4+8-1)!}{(4-1)!\cdot8!}=165\]
+
+\problems
+
+\begin{problem}[Yakovlev, MathUs]
+  A store sells orange, grape, peach and apple juice. You need to buy \(7\) cartons of juice. How many different sets can be made if only the contents matter, not the order of purchase?
+\end{problem}
+
+\hypertarget{Counting-2}{\begin{problem}[Yakovlev, MathUs]
+  How many solutions in positive integers does the equation \(x+y+z=5\) have?
+\end{problem}}
+
+\begin{problem}[Phystech 2011/9/20]
+  \(19\) deputies of the City Assembly take part in a vote to elect a Chairman from \(5\) candidates. Each deputy votes for exactly one candidate. After the vote, minutes of the meeting are drawn up that state only the number of votes cast for each candidate (without saying who voted for whom). How many different minutes are possible?
+\end{problem}
+
+\begin{problem}
+  To hold an olympiad, the teachers divide \(70\) students as follows: the alphabetical list of students is divided into \(4\) parts. The first part goes to the first room, the second to the second, and so on. Each room must get at least one student. In how many ways can such a distribution be made?
+\end{problem}
+
+\begin{problem}[problems.ru 30732]
+  In how many ways can the number \(10^{10}\) be written as a product of three positive integers if products differing in the order of the factors are considered different?
+\end{problem}
+
+\begin{problem}
+  In how many ways can \(6\) apples and \(5\) oranges be distributed among three different people so that each gets at least one fruit?
+\end{problem}
+
+\begin{problem}
+  In the eastern game of ``nardy'' (backgammon), \(15\) white and \(15\) black checkers are placed on \(24\) points. Each point is either empty, or occupied by several white checkers, or by several black checkers. In how many ways can all the checkers be placed?
+\end{problem}
+
+\begin{problem}
+  In how many ways can the letters of the word \texttt{ДЛИННОШЕЕЕ} be rearranged so that the three letters \texttt{Е} are not all consecutive?
+\end{problem}
+
+\begin{problem}
+  In how many ways can the letters of the word \texttt{ZMEEED} be rearranged so that no two letters \texttt{E} are adjacent?
+\end{problem}
+
+\begin{problem}
+  In how many ways can the digits of the number \(46574657\) be rearranged so that no two equal digits are adjacent?
+\end{problem}
+
+\begin{problem}
+  \emergencystretch=2em
+  How many six-digit numbers can be formed from the digits of the number \(4655478687\) so that no two equal digits are adjacent?
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \textbf{Answer:} \(120\)
+
+  Clearly \(n=4\) (the \(4\) kinds of juice) and \(k=7\) (the \(7\) cartons); substituting into the formula gives the answer: \[\binom{(4-1)+7}{4-1}=\frac{(4+7-1)!}{(4-1)!\cdot7!}=120\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(6\)
+
+  This is similar to \hyperlink{Counting-9}{Example \(9\)}, but here the numbers are positive integers and there are \(3\) of them. To make the problem similar, subtract \(1\) from each number to get the equation: \[(x'+1)+(y'+1)+(z'+1)=5 \Leftrightarrow x'+y'+z'=2\]
+  Now it is the same thing, only some values change: \[\binom{(3-1)+2}{3-1}=\frac{(3+2-1)!}{(3-1)!\cdot2!}=6\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(8855\)
+
+  In the formula, \(n=5\) (the \(5\) kinds of votes) and \(k=19\) (the \(19\) voters), so the answer is: \[\binom{(5-1)+19}{5-1}=\frac{(5+19-1)!}{(5-1)!\cdot19!}=8855\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(52394\)
+
+  We do the same as in \hyperlink{Counting-2}{\textcolor{black}{\textbf{No.~2.}}}, i.e. subtract \(1\) from each number; now it is as if \(66\) students have to be distributed among \(4\) rooms. Substituting into the formula: \[\binom{(4-1)+66}{4-1}=\frac{(4+66-1)!}{(4-1)!\cdot66!}=52394\]
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(4356\)
+
+  Factor the number into primes: \[10^{10}=(2\cdot5)^{10}=2^{10}\cdot5^{10}\]
+  Each of the three positive integer factors will have the form \(2^{a}\cdot5^{b}\), where \(0\leqslant a,b\leqslant10\), and the sum of the exponents over all three factors must be \(10\), which already starts to look like \hyperlink{Counting-9}{Example \(9\)}: \[\left\{\begin{aligned}
+    & a_{1}+a_{2}+a_{3}=10 \\
+    & b_{1}+b_{2}+b_{3}=10
+  \end{aligned}\right.\]
+  \textbf{The number of partitions for each of the equations:} \[\binom{(3-1)+10}{3-1}=\frac{(3+10-1)!}{(3-1)!\cdot10!}=66\]
+  Since the powers of \(2\) and the powers of \(5\) are distributed independently, the final \textbf{number of options} is \(66^{2}=4356\)
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(465\)
+
+  \textbf{The total number of ways to distribute the apples and oranges among 3 people:} \[\binom{(3-1)+6}{3-1}\cdot\binom{(3-1)+5}{3-1}=\frac{(3+6-1)!}{(3-1)!\cdot6!}\cdot\frac{(3+5-1)!}{(3-1)!\cdot5!}=588\]
+  Now let us count the cases in which at least one person is left without fruit.
+
+  Choose one such person (\(3\) options) and give all the apples and oranges to the remaining two. \textbf{The number of such distributions:} \[3\cdot\binom{(2-1)+6}{2-1}\cdot\binom{(2-1)+5}{2-1}=3\cdot\frac{(2+6-1)!}{(2-1)!\cdot6!}\cdot\frac{(2+5-1)!}{(2-1)!\cdot5!}=126\]
+  But we must add back the cases in which one person got all the fruit, because we subtracted them twice. Let the three people be Petya, Adina and Denis. If we pick Petya as the person excluded from the distribution and all the fruit goes to Denis, then when Adina is the one excluded, we count the case of greedy Denis again.
+  
+  \textbf{The total number of distributions satisfying the condition:} \[588-126+3=465\]
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(\displaystyle \sum_{p=1}^{15}\binom{24}{p}\cdot\binom{14}{p-1}\cdot\binom{38-p}{23-p}\)
+
+  Let \(p\) be the number of points occupied by \textbf{\textcolor{srcgray}{white}} checkers, where \(1\leqslant p \leqslant15\). Then the number of points occupied by \textbf{black} checkers or left empty is \(24-p\). We solve the problem for a fixed \(p\) and then sum over all values to cover all cases.
+
+  \textbf{The number of ways to choose the points for the white checkers:} \(\binom{24}{p}\)
+
+  \textbf{The number of ways to distribute the \textbf{\textcolor{srcgray}{white}} checkers over these points so that each has at least one checker} is found as in \hyperlink{Counting-2}{\textcolor{black}{\textbf{No.~2.}}}: subtract \(1\) from each, and it is like distributing \(15-p\) \textit{balls} into \(p\) \textit{boxes}: \[\binom{14}{p-1}=\binom{(p-1)+(15-p)}{p-1}\]
+  \textbf{The number of ways to distribute the black checkers over the remaining points:} \[\binom{38-p}{23-p}=\binom{((24-p)-1)+15}{(24-p)-1}\]
+  Multiplying everything, we get \textbf{the total number of ways for a given \(p\):} \[\binom{24}{p}\cdot\binom{14}{p-1}\cdot\binom{38-p}{23-p}\]
+  \textbf{The number of placements:} \[\sum_{p=1}^{15}\binom{24}{p}\cdot\binom{14}{p-1}\cdot\binom{38-p}{23-p}\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(282240\)
+
+  In the permutations where the \(3\) letters \texttt{Е} are consecutive, they can be glued together and treated as one letter, so:
+
+  \textbf{The number of permutations with three consecutive \texttt{Е}:} \[\binom{8}{1,1,1,2,1,1,1}=\frac{8!}{1!\cdot1!\cdot1!\cdot2!\cdot1!\cdot1!\cdot1!}=20160\]
+  \textbf{The total number of permutations:} \[\binom{10}{1,1,1,2,1,1,3}=\frac{10!}{1!\cdot1!\cdot1!\cdot2!\cdot1!\cdot1!\cdot3!}=302400\]
+  \textbf{The number of permutations without three consecutive \texttt{Е}:} \(302400-20160=282240\)
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(24\)
+
+  First place the \textit{consonants}, and then put the letters \texttt{E} into the gaps between them.
+
+  \textbf{The number of arrangements of the \textit{consonants}:} \(3!=6\)
+
+  \textbf{The number of ways to place the \texttt{E}'s:} \[\binom{4}{3}=C_{4}^{3}=\frac{4!}{(4-3)!\cdot3!}=4\]
+  \textbf{The number of suitable arrangements:} \[3!\cdot4=24\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(864\)
+
+  \textbf{The total number of permutations:} \[\binom{8}{2,2,2,2}=\frac{8!}{2!\cdot2!\cdot2!\cdot2!}=2520\]
+  \textbf{The number of permutations in which a given digit appears twice in a row:} \[\binom{7}{2,2,2,1}=\frac{7!}{2!\cdot2!\cdot2!\cdot1!}=630\]
+  \textbf{The number of permutations in which two given digits each appear twice in a row:} \[\binom{6}{2,2,1,1}=\frac{6!}{2!\cdot2!\cdot1!\cdot1!}=180\]
+  The remaining values are found similarly.
+
+  \textbf{By the \hyperlink{Inclusion-Exclusion Formula Case 3}{inclusion--exclusion formula}, the number of such permutations is:} \[2520-4\cdot630+6\cdot180-4\cdot60+24=864\]
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(4020\)
+
+  A six-digit number may contain one, two or three pairs of equal digits.
+
+  \textbf{The number of ways to choose a pair of digits:} \[\binom{5}{1}=\frac{5!}{(5-1)!\cdot1!}=5\]
+  \textbf{The total number of such permutations:} \[\binom{6}{2,1,1,1,1}=\frac{6!}{2!\cdot1!\cdot1!\cdot1!\cdot1!}=360\]
+  \textbf{The number of permutations in which a given digit appears twice in a row:} \[\binom{5}{1,1,1,1,1}=\frac{5!}{1!\cdot1!\cdot1!\cdot1!\cdot1!}=120\]
+  \textbf{The number of suitable permutations for one pair of digits:} \[5\cdot(360-120)=1200\]
+  \textbf{The number of suitable permutations for two pairs of digits:} \[\binom{5}{2}\cdot\binom{3}{2}\cdot\left(\binom{6}{2,2,1,1}-2\cdot\binom{5}{2,1,1,1}+\binom{4}{1,1,1,1}\right)=2520\]
+  \textbf{The number of suitable permutations for three pairs of digits:} \[\binom{5}{3}\cdot\left(\binom{6}{2,2,2}-3\cdot\binom{5}{2,2,1}+3\cdot\binom{4}{2,1,1}-\binom{3}{1,1,1}\right)=300\]
+  \textbf{Total number of suitable numbers:} \[1200+2520+300=4020\]
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+{\emergencystretch=3em
+\printbibliography[heading=subbibintoc,keyword={Counting},title={Sources}]
+}
+
+\end{document}

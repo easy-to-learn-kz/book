@@ -1,0 +1,273 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{Pigeonhole_Principle.bib}
+  @online{Pigeonhole_Principle-1,
+    author   = {ВикипедиЯ},
+    title    = {Принцип Дирихле},
+    url      = {https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF_%D0%94%D0%B8%D1%80%D0%B8%D1%85%D0%BB%D0%B5_(%D0%BA%D0%BE%D0%BC%D0%B1%D0%B8%D0%BD%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%BA%D0%B0)},
+    urldate  = {2025-12-18},
+    langid   = {russian},
+    keywords = {Pigeonhole Principle}
+  }
+
+  @online{Pigeonhole_Principle-2,
+    author   = {ВикипедиЯ},
+    title    = {Дирихле},
+    url      = {https://ru.wikipedia.org/wiki/%D0%94%D0%B8%D1%80%D0%B8%D1%85%D0%BB%D0%B5,_%D0%9F%D0%B5%D1%82%D0%B5%D1%80_%D0%93%D1%83%D1%81%D1%82%D0%B0%D0%B2_%D0%9B%D0%B5%D0%B6%D1%91%D0%BD},
+    urldate  = {2025-12-18},
+    langid   = {russian},
+    keywords = {Pigeonhole Principle}
+  }
+
+  @online{Pigeonhole_Principle-3,
+    organization = {МЦНМО},
+    url          = {https://problems.ru},
+    urldate      = {2025-12-15},
+    addendum     = {ID: 21976, 21995, 32057, 65595, 37549},
+    langid       = {russian},
+    keywords     = {Pigeonhole Principle}
+  }
+\end{filecontents*}
+
+\addbibresource{Pigeonhole_Principle.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Pigeonhole Principle}{Mussin Salim}
+
+\begin{quote}[Wiesław Brudziński (1920-1996) -- Polish satirist]
+  A cowardly hare is funny, a brave hare -- even funnier.
+
+  Only a hare baked in sour cream keeps its dignity.
+\end{quote}
+
+\EtoLcover{Pigeonhole Principle-1-pixel.png}
+
+\sect{Goals:}
+\begin{enumerate}
+  \item Understand the essence of this principle.
+  \item Solve a few interesting problems on this topic.
+  \item Convince ourselves that this topic is easy:)
+\end{enumerate}
+
+\needspace{12\baselineskip}
+
+\begin{wrapfigure}{r}{0.25\linewidth}
+  \vspace{1em}
+  \includegraphics[width=\linewidth]{Pigeonhole Principle-2.jpg}
+\end{wrapfigure}
+
+Since you have picked up this book, each of you has surely come across math problems about rabbits and cages. And yes, this is the simplest formulation of the \hypertarget{Pigeonhole Principle}{\textbf{Pigeonhole Principle}}. The principle itself is quite simple and intuitive, and its statement goes like this:
+
+\textit{If there are more rabbits than cages to put them in, then there must be a cage containing at least 2 rabbits.}
+
+You may run into this in everyday life too: for example, when as a child you put toys into boxes, if you had more toys than boxes, there was always a box with at least two toys.
+
+\begin{fact}
+  Just above you can see \textbf{\textit{Dirichlet}} himself. You are unlikely to have seen his photo before, but now you are a little more cultured.
+  
+  \textbf{Full name}: Johann Peter Gustav Lejeune Dirichlet
+  
+  \textbf{Date of birth:} February \(13\), \(1805\)
+  
+  A German mathematician who made significant contributions to mathematical analysis, function theory and number theory.
+\end{fact}
+
+
+\example
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{Pigeonhole Principle-3.png}
+\end{center}
+
+\hspace{2mm} What is the largest number of rabbits that can be put into \(5\) cages so that each cage contains at most \(1\) rabbit?
+
+We put one rabbit into each cage and get the answer \(5\). If there are more, then by the \hyperlink{Pigeonhole Principle}{Pigeonhole Principle} some cage will contain at least \(2\) of them.
+
+\bigskip
+
+\example
+
+\begin{wrapfigure}[6]{l}{0.2\textwidth}
+  \vspace{-1em}
+  \includegraphics[width=\linewidth]{Pigeonhole Principle-5-pixel.png}
+\end{wrapfigure}
+
+\leavevmode\hspace{2mm} Bees fly to a meadow for pollen and make honey from it. A beekeeper made observations and found out that about \(1600\) bees arrive per day.
+
+However, he had not read this book, which talked about the \hyperlink{Pigeonhole Principle}{Pigeonhole Principle}, and so he asked himself:
+
+\begin{quote}
+  Is it possible that at least two bees are in the meadow during the same minute?
+\end{quote}
+
+He really wanted to see them at the same time. Help him figure out whether this is possible.
+
+The bees will be the \textit{rabbits}, and the minutes in a day will be the \textit{cages}.
+
+\textbf{Number of bees:} \(1600\)
+
+\textbf{Number of minutes in a day:} \(24\cdot60=1440\)
+
+There are more rabbits than cages, so by the \hyperlink{Pigeonhole Principle}{Pigeonhole Principle} some cage (minute) will contain at least \(2\) rabbits (bees).
+
+\problems
+
+\begin{problem}[problems.ru 21976]
+  Given \(8\) distinct positive integers not exceeding \(15\). Prove that among their positive pairwise differences there are three equal ones.
+\end{problem}
+
+\begin{problem}[problems.ru 21995]
+  Prove that among any six people there are either three who pairwise know each other or three who pairwise do not know each other.
+\end{problem}
+
+\begin{problem}[Lomonosov Tournament 1985/17]
+  A company that studies fish has \(25\) employees. It is known that among any three employees there are two friends. Prove that there is an employee who has at least \(12\) friends.
+\end{problem}
+
+\begin{problem}[Matregata 2015/16/8/4.3]
+  Recall that a game of \enquote{Battleship} starts by placing on a \(10\times10\) board one \enquote{ship} of four cells (a \(1\times4\) rectangle), \(2\) of three cells, \(3\) of two cells, and \(4\) one-cell ships. By the rules they must not touch, even at corners. What is the smallest size to which the square playing field can be reduced while keeping this rule?
+\end{problem}
+
+\begin{problem}
+  Fittingly, this problem involves the digit \(\theproblem\). Prove that the sequence \[\theproblem,\, \theproblem\theproblem,\, \theproblem\theproblem\theproblem,\, \ldots,\, \underbrace{\theproblem\ldots\theproblem}_{2025}\] contains a term divisible by \(2023\).
+\end{problem}
+
+\hypertarget{Pigeonhole Principle Generalization}{\begin{problem}[Generalized Pigeonhole Principle]
+  If \(m\) rabbits are put into \(n\) cages, then there is a cage containing at least \(\ceil{\frac{m}{n}}\) rabbits and a cage containing at most \(\floor{\frac{m}{n}}\).
+\end{problem}}
+
+\begin{problem}[problems.ru 37549]
+  Prove that no line can intersect all three sides of a triangle (at points other than the vertices).
+\end{problem}
+
+\begin{problem}[problems.ru 21983]
+  \(51\) holes were made in a square cardboard mat of size \(1m\times1m\). Prove that at least \(3\) holes can be covered with an iron square of size \(20cm\times20cm\).
+\end{problem}
+
+\begin{problem}[Kazakhstan 2022/10-11/4]
+  Given a polynomial \(P(x)\) of degree \(699\) with positive integer coefficients such that \(P(1)\leqslant2022\). Prove that there are several consecutive coefficients whose sum equals \\ \(22,\, 55\) or \(77\).
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  The largest possible difference is \(15-1=14\), and all differences are positive, so we have \(14\) \textbf{cages}. And the \textbf{rabbits}: \[\binom{8}{2}=\frac{8!}{(8-2)!\cdot2!}=28\]
+
+  The only case in which there are no three equal differences is when each difference occurs exactly \(2\) times. But the difference \(14\) can be obtained in only one way, so this case is impossible.
+\end{solution}
+
+\begin{solution}
+  Suppose not. Then consider some person. By the \hyperlink{Pigeonhole Principle}{Pigeonhole Principle}, the group contains three people who either all know him or all do not know him. Then the relations among these three must be opposite to their relations with the person we chose initially (otherwise we find the triple required in the problem). But then they themselves form the required triple of people.
+\end{solution}
+
+\begin{solution}
+  If everyone is friends with each other, there is nothing to prove. Consider two employees \(A\) and \(B\) who are not friends, and consider a third employee \(C\); if he is friends with neither \(A\) nor \(B\), we get a contradiction. Therefore every employee (other than \(A\) and \(B\)) is friends with either \(A\) or \(B\), which gives \(23\) \textit{rabbits} and \(2\) \textit{cages}. Hence one employee has at least \(12\) friends.
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(7\times7\)
+
+  You can see an example below; now let us see why a \(6\times6\) square does not work.
+
+  Suppose it is possible; then split it into smaller \(2\times2\) squares. Note that each small square can contain at most one ship.
+
+  \textbf{Squares:} \(9\)
+
+  \textbf{Ships:} \(1+2+3+4=10\)
+
+  By the \hyperlink{Pigeonhole Principle}{Pigeonhole Principle}, one of the small squares will contain at least \(2\) ships, which is a contradiction.
+
+  \begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+      \centering
+      \begin{asy}
+        size(4cm);
+
+        for(int i=0; i<7; ++i){
+          for(int j=0; j<7; ++j){
+            cell(i,j);}}
+        cell((0,0),gray);
+        cell((2,0),gray);
+        cell((4,0),gray);
+        cell((6,0),gray);
+        cell((0,2),gray);
+        cell((1,2),gray);
+        cell((5,2),gray);
+        cell((6,2),gray);
+        cell((0,4),gray);
+        cell((1,4),gray);
+        cell((2,4),gray);
+        cell((3,4),gray);
+        cell((5,4),gray);
+        cell((6,4),gray);
+        cell((0,6),gray);
+        cell((1,6),gray);
+        cell((2,6),gray);
+        cell((4,6),gray);
+        cell((5,6),gray);
+        cell((6,6),gray);
+      \end{asy}
+      \caption*{Example}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\textwidth}
+      \centering
+      \begin{asy}
+        size(4cm);
+
+        for(int i=0; i<3; ++i){
+          for(int j=0; j<3; ++j){
+            cell((2*i,2*j),0,2,1.5);}}
+      \end{asy}
+      \caption*{Bound}
+    \end{minipage}
+  \end{figure}
+\end{solution}
+
+\begin{solution}
+  \emergencystretch=2em \textbf{Total number of residues modulo 2023 (\textit{cages}):} \(2023\)
+
+  \textbf{Total number of numbers (\textit{rabbits}):} \(2025\)
+
+  There are more numbers, so there are two numbers that give the same residue, i.e.
+  \begin{multline*}\underbrace{\theproblem\ldots\theproblem}_{m}\equiv\underbrace{\theproblem\ldots\theproblem}_{n}\pmod{2023}\Leftrightarrow\\\underbrace{\theproblem\ldots\theproblem}_{|m-n|}0\ldots0=|\underbrace{\theproblem\ldots\theproblem}_{m}-\underbrace{\theproblem\ldots\theproblem}_{n}|\equiv0\pmod{2023}\end{multline*}
+
+  Since \(2023\) and \(10\) are coprime, \(\underbrace{\theproblem\ldots\theproblem}_{|m-n|}\) is the number we need.
+\end{solution}
+
+\begin{solution}
+  Suppose not; then each cage contains fewer than \(\ceil{\frac{m}{n}}\), i.e. at most \(\ceil{\frac{m}{n}}-1\) rabbits, so in total: \[m \leqslant n\cdot\left(\ceil{\frac{m}{n}}-1\right) \leqslant n\cdot\floor{\frac{m}{n}} \leqslant n\cdot\frac{m}{n}=m\]
+  Hence equality holds, but then \(\ceil{\frac{m}{n}}-1=\floor{\frac{m}{n}}=\frac{m}{n}\), which cannot all hold simultaneously. The second statement of the problem is proved similarly.
+\end{solution}
+
+\begin{solution}
+  If a vertex of the triangle lies on the line, that is some kind of nonsense. The line divides the plane into two half-planes; by the \hyperlink{Pigeonhole Principle}{Pigeonhole Principle} one of them contains at least \(\ceil{\frac{3}{2}}=2\) vertices, hence they form a side that the line does not intersect.
+\end{solution}
+
+\begin{solution}
+  Split the mat into a grid of \(20cm\times20cm\) squares; there will be \[\floor{\frac{1m}{20cm}}^{2}=25\] of them.
+  By the \hyperlink{Pigeonhole Principle Generalization}{Generalized Pigeonhole Principle}, some small square will contain \(\ceil{\frac{51}{25}}=3\) holes, as required.
+\end{solution}
+
+\begin{solution}
+  Let \(a_{1},\, \ldots,\, a_{700}\) be the coefficients of \(P(x)\). Introduce a new sequence: \[s_{i}=a_{1}+\ldots+a_{i}\]
+  for all \(i\) from \(1\) to \(700\). Since the coefficients are positive integers, no two numbers in the sequence are equal.
+
+  Consider the numbers of the form \(s_{i},\, s_{i}+22,\, s_{i}+77\); there are \(700\cdot3=2100\) of them, and the values they can take range from \(1\) to \[s_{i}+77 \leqslant s_{700}+77=P(1)+77\leqslant2022+77=2099\]
+  By the \hyperlink{Pigeonhole Principle}{Pigeonhole Principle} there are \(2\) equal values; by considering the cases it is \linebreak not hard to see that what the problem asks for exists.
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Pigeonhole Principle},title={Sources}]
+
+\end{document}

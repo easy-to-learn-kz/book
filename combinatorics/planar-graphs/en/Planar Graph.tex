@@ -1,0 +1,187 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{Planar_Graph.bib}
+  @online{Planar_Graph-1,
+    author   = {Клековкин, Геннадий and Коннова, Лариса and Коннов, Валерий},
+    title    = {Теорема Эйлера о плоском графе},
+    url      = {https://studme.org/256259/matematika_himiya_fizik/teorema_eylera_ploskom_grafe},
+    urldate  = {2025-12-15},
+    langid   = {russian},
+    keywords  = {Planar Graph}
+  }
+
+  @incollection{Planar_Graph-2,
+    author    = {Генкин, С.~А. and Иттенберг, И.~В. and Фомин, Д.~В.},
+    title     = {Графы-2},
+    chapter   = {2.6},
+    pages     = {152--170},
+    booktitle = {Ленинградские математические кружки},
+    publisher = {АСА},
+    location  = {Киров},
+    date      = {1994},
+    isbn      = {5-87400-072-0},
+    langid    = {russian},
+    keywords  = {Planar Graph}
+  }
+\end{filecontents*}
+
+\addbibresource{Planar_Graph.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Planar Graphs}{Kurmanalina Tomiris}
+
+
+\begin{center}
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.75\linewidth]{Planar Graph-1-pixel.png}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \node[anchor=north west, font=\large\bfseries] at (0.03,0.98) {Anything in mathematics:};
+      \node[font=\small\bfseries, text width=0.15\linewidth, align=center] at (0.234,0.80) {Euler};
+      \node[font=\small\bfseries, text width=0.15\linewidth, align=center] at (0.500,0.80) {Also Euler};
+      \node[font=\small\bfseries, text width=0.15\linewidth, align=center] at (0.770,0.80) {Probably still Euler};
+    \end{scope}
+  \end{tikzpicture}
+\end{center}
+
+We have already talked about \hyperlink{Combinatorial Geometry}{\textit{combo-geo}}; now let us see how it shows up in the world of \hyperlink{Graph}{graphs}.
+
+A \hypertarget{Planar Graph}{\textbf{planar graph}} is a \hyperlink{Graph}{graph} that can be drawn in the plane so that its edges do not cross. The regions into which the \hyperlink{Graph}{graph} divides the plane are called its \textit{faces}. The unbounded part of the plane is also counted as a face and is called the \textit{outer face}.
+
+
+\begin{theorem}{Euler Characteristic}{Euler's Polyhedron Theorem}
+  For a connected planar graph, the number of vertices \(V\), edges \(E\) and faces \(F\) satisfy the relation \[V-E+F=2\]
+\end{theorem}
+
+{\large \textbf{First proof:} By \hyperlink{Induction}{induction} on the number of \textit{faces}.}
+
+\vspace{0.5em}
+
+\textbf{Base case:} If \(F=1\), then the \hyperlink{Graph}{graph} contains no \hyperlink{Cycle}{cycles}, i.e.\ it is a \hyperlink{Tree}{tree}, and for a tree \[E=V-1 \Rightarrow V-E+F=V-(V-1)+1=2\]
+
+\textbf{Inductive step:} Suppose the formula holds for all connected \hyperlink{Planar Graph}{planar graphs} with \(F=k\). Consider a graph with \(F=k+1\). It has an edge separating two different faces. Remove such an edge: the number of vertices does not change, while the numbers of edges and faces each decrease by \(1\), so the quantity \(V-E+F\) does not change. We obtain a graph with \(k\) faces, for which the formula holds by the induction hypothesis.
+
+\vspace{0.5em}
+
+{\large \textbf{Second proof:} Via a \hyperlink{Spanning Tree}{spanning tree}.}
+
+\vspace{0.5em}
+
+Take a \hyperlink{Spanning Tree}{spanning tree} and add the edges of the \hyperlink{Graph}{graph} back one by one. Each time an edge is added, \(E\) and \(F\) both increase by \(1\), i.e.\ the quantity \(V-E+F\) does not change, so it suffices to compute the initial value: \[E=V-1,\, F=1 \Rightarrow V-E+F=V-(V-1)+1=2\]
+
+\vspace{0.5em}
+
+{\large \textbf{Third proof:} \textit{Dismantling} the \hyperlink{Graph}{graph}.}
+
+\vspace{0.5em}
+
+Consider two operations that do not change this quantity: \begin{itemize}
+  \item \textbf{Removing an edge that separates two faces.}
+  
+  \(E\) and \(F\) decrease by \(1\), while \(V\) stays the same.
+  \item \textbf{Removing a vertex of degree one.}
+  
+  \(V\) and \(E\) decrease by \(1\), while \(F\) stays the same.
+\end{itemize}
+\begingroup\emergencystretch=1em By applying these operations repeatedly, any connected \hyperlink{Planar Graph}{planar graph} can be reduced to the \textit{trivial graph} (consisting of a single \textit{isolated vertex}); for it we compute: \[\left\{\begin{aligned}
+  & V=1 \\
+  & E=0 \\
+  & F=1
+\end{aligned}\right. \Rightarrow V-E+F=1-0+1=2\]\par\endgroup
+
+
+Now let us solve some problems.
+
+\medskip
+
+\example
+
+\hspace{2mm} In the country of Lakeland there are seven lakes connected by ten non-intersecting canals, and one can sail from any lake to any other. How many islands are there in this country?
+
+Consider the \hyperlink{Planar Graph}{planar graph} whose vertices correspond to the lakes and whose edges correspond to the canals. Suppose it divides the plane into \(F\) regions. By \hyperlink{Euler Characteristic}{\textbf{Euler's polyhedron theorem}} we have: \[V-E+F=2 \Leftrightarrow 7-10+F=2 \Leftrightarrow F=5\]
+One of these regions corresponds to the mainland, and the others to islands. Hence the number of islands is \(4\).
+
+\medskip
+
+\example
+
+\hspace{2mm} Inside a square, \(20\) points are marked and joined by non-intersecting segments to each other and to the vertices of the square so that the square is divided into triangles. How many triangles are obtained?
+
+Regard the marked points and the vertices of the square as the vertices of a \hyperlink{Graph}{graph}, and the segments joining them together with the sides of the square as its edges. This graph is \hyperlink{Planar Graph}{planar} and divides the plane into several regions. For each region, count the number of its boundary edges and add up all these numbers. Since every edge lies on the boundary of exactly two regions, the sum equals twice the number of edges.
+
+All regions except the outer one are triangles, and the outer region is bounded by four edges. Therefore \[3(F-1)+4=2E \Leftrightarrow E=\frac{3(F-1)}{2}+2\]
+Since there are \(24\) vertices, applying \hyperlink{Euler Characteristic}{\textbf{Euler's polyhedron theorem}} we get \[V-E+F=2 \Leftrightarrow 24-\left(\frac{3(F-1)}{2}+2\right)+F=2 \Leftrightarrow F-1=42\]
+
+\problems
+
+\hypertarget{Planar Graph-1}{\begin{problem}[problems.ru 30797--30799]
+  Prove that \begin{enumerate}
+    \item for a planar graph without loops or multiple edges that has at least two edges, the inequality \(2E\geqslant3F\) holds.
+    \addtocounter{square}{1} \item for a connected planar graph (without loops or multiple edges) with \(V\geqslant3\) vertices, the inequality \(3V-6 \geqslant E\) holds.
+    \addtocounter{square}{1} \item the bound from the previous part also holds for a disconnected planar graph with \(V\geqslant3\) vertices.
+  \end{enumerate}
+\end{problem}}
+
+\begin{problem}[problems.ru 30800]
+  Prove that the complete graph on five vertices (\(K_{5}\)) is not planar.
+\end{problem}
+
+\begin{problem}[problems.ru 30802]
+  Prove that a graph on \(10\) vertices, each of degree \(5\), is not planar.
+\end{problem}
+
+\begin{problem}[problems.ru 30803]
+  Prove that every planar graph has a vertex of degree at most \(5\).
+\end{problem}
+
+\begin{problem}[problems.ru 30804]
+  Each edge of the complete graph on \(11\) vertices is colored in one of two colors, red or blue. Prove that the subgraph formed by the edges of one of these colors is not planar.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \begin{enumerate}
+    \item On each edge place two points, one in each of the two pieces adjacent to it. Then every piece receives at least three points. Hence the total number of points is at least \(3F\). On the other hand, we placed exactly two points on each edge, so there are \(2E\) points in total.
+    \item \emergencystretch=1em Applying \hyperlink{Euler Characteristic}{Euler's polyhedron theorem} and the inequality from the previous part, we get: \[V-E+\frac{2}{3}E \geqslant V-E+F=2\Leftrightarrow3V-6 \geqslant E\]
+    \item Join by an edge two vertices from different connected components that lie on the boundary of the same face; the graph remains planar. Repeating this, we obtain a connected planar graph with the same \(V\geqslant3\) vertices and \(E'\geqslant E\) edges. By part 2, \(E\leqslant E'\leqslant3V-6\).
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}
+  \[\left\{\begin{aligned}
+    & V=5 \\
+    & E=\binom{5}{2}=\frac{5!}{(5-2)!\cdot2!}=10
+  \end{aligned}\right.\Rightarrow3V-6=9<10=E\]
+  This contradicts \hyperlink{Planar Graph-1}{\textcolor{black}{\textbf{Problem~1.}}}.
+\end{solution}
+
+\begin{solution}
+  \[\left\{\begin{aligned}
+    & V=10 \\
+    & E=\frac{10\cdot5}{2}=25
+  \end{aligned}\right.\Rightarrow3V-6=24<25=E\]
+  This also contradicts \hyperlink{Planar Graph-1}{\textcolor{black}{\textbf{Problem~1.}}}.
+\end{solution}
+
+\begin{solution}
+  Suppose not; then \[E\geqslant\frac{V\cdot6}{2}=3V>3V-6\]
+  A contradiction by \hyperlink{Planar Graph-1}{\textcolor{black}{\textbf{Problem~1.}}}.
+\end{solution}
+
+\begin{solution}
+  Suppose not; then both of these graphs are \hyperlink{Planar Graph}{planar}. Let us apply \hyperlink{Planar Graph-1}{\textcolor{black}{\textbf{Problem~1.}}}: by it, each of the two graphs has at most \(3\cdot11-6=27\) edges, so there are at most \(27+27=54\) edges in total. But \[E=\binom{11}{2}=\frac{11!}{(11-2)!\cdot2!}=55>54.\] A contradiction.
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Planar Graph},title={Sources}]
+
+\end{document}

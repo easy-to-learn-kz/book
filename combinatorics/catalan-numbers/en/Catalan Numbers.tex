@@ -1,0 +1,612 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{Catalan_Numbers.bib}
+  @online{Catalan_Numbers-1,
+    author   = {Спивак, А.},
+    title    = {Числа Каталана},
+    url      = {https://old.mccme.ru/circles/oim/materials/spivak-04-1.pdf},
+    urldate  = {2025-12-16},
+    langid   = {russian},
+    keywords = {Catalan Numbers}
+  }
+\end{filecontents*}
+
+\addbibresource{Catalan_Numbers.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Catalan Numbers}{}
+
+\begin{quote}[Francis Bacon (1561–1626) -- English philosopher and historian.]
+  An ant is a wise creature for itself, but it is a shrewd thing in a garden.
+\end{quote}
+
+Let us begin by reading this problem from the final round of the Kazakhstan MO, grade \(9\). It is an intro, a warm-up problem that opens the set.
+
+At first glance it seems hard, but it turns out to consist of two simple problems.
+
+\textbf{4.} In a regular \(n\)-gon (\(n\geqslant4\)) each diagonal is colored in one of two colors. Then, in every pair of intersecting diagonals of the same color, one of the two diagonals is removed. What is the largest number of diagonals that can remain after such operations? (Diagonals emanating from the same vertex are \textbf{not considered} intersecting.)
+
+
+\textbf{Answer:} \(2n-6\)
+
+\textbf{Solution:} Suppose we have performed all the operations. Consider all diagonals of the first color, and let their number be \(k\). Since these diagonals do not intersect, they divide the polygon into parts, whose number equals \(k+1\). In every part that is not a triangle, draw additional diagonals that divide these parts into triangles. But in a \textit{triangulation} of a polygon (a division of it into triangles by diagonals) it is divided into exactly \(n-2\) triangles. Thus, \[k+1 \leqslant n-2 \Leftrightarrow k \leqslant n-3\]
+The same bound holds for the diagonals of the second color. Therefore the total number of diagonals is at most \(2n-6\).
+
+The bound is attained: from two adjacent vertices draw all diagonals, from one in the first color and from the other in the second. Diagonals of the same color emanate from the same vertex and do not intersect, and there are \(2(n-3)=2n-6\) of them in total. In the figure \(n=8\).
+
+\begin{center}
+  \begin{asy}
+    unitsize(1.6cm);
+    int n=8;
+    pair A(int i){ return dir(90+180/n-360*(i-1)/n); }
+    for(int j=3; j<=n-1; ++j) draw(A(1)--A(j), V+1bp);
+    for(int j=4; j<=n; ++j) draw(A(2)--A(j), O+1bp);
+    path p=A(1); for(int i=2; i<=n; ++i) p=p--A(i); draw(p--cycle, black+0.8bp);
+    for(int i=1; i<=n; ++i){ dot(A(i)); label("$A_{"+string(i)+"}$", A(i), unit(A(i))); }
+  \end{asy}
+\end{center}
+
+\begin{fact}
+  \(P1\) and \(P4\) at the final round of the Kazakhstan MO are often fairly easy, and there is no need to be afraid of them.
+\end{fact}
+
+This is where the main topic begins. It is connected with two different problems that eventually turn out to be one and the same. Just like in movies where two storylines unexpectedly merge into one.
+
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{c|c|c|ccc}
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(3);
+        
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(4);
+        
+        draw(point(p,2)--point(p,4));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,2)--point(p,4));
+        draw(point(p,2)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,3)--point(p,5));
+        draw(point(p,3)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,6));
+        draw(point(p,3)--point(p,5));
+        draw(point(p,3)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,1)--point(p,5));
+        draw(point(p,3)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(4);
+        
+        draw(point(p,1)--point(p,3));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,3)--point(p,5));
+        draw(point(p,3)--point(p,1));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,4));
+        draw(point(p,2)--point(p,4));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,1)--point(p,4));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,4));
+        draw(point(p,2)--point(p,6));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    & &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,4)--point(p,1));
+        draw(point(p,4)--point(p,2));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,5));
+        draw(point(p,2)--point(p,5));
+        draw(point(p,3)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,5));
+        draw(point(p,2)--point(p,4));
+        draw(point(p,2)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    & &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,5)--point(p,2));
+        draw(point(p,5)--point(p,3));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,6));
+        draw(point(p,3)--point(p,6));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,5));
+        draw(point(p,2)--point(p,6));
+        draw(point(p,3)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    & &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(5);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,1)--point(p,4));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,1)--point(p,4));
+        draw(point(p,1)--point(p,5));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,3));
+        draw(point(p,3)--point(p,6));
+        draw(point(p,4)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    \\
+    & & &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,2)--point(p,4));
+        draw(point(p,2)--point(p,5));
+        draw(point(p,2)--point(p,6));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.13\linewidth}
+      \centering
+      \begin{asy}
+        unitsize(0.68cm);
+        path p=polygon(6);
+        
+        draw(point(p,1)--point(p,4));
+        draw(point(p,1)--point(p,5));
+        draw(point(p,2)--point(p,4));
+        draw(p);
+      \end{asy}
+    \end{minipage}
+  \end{tabular}
+\end{table}
+
+The first to encounter the \textbf{Catalan numbers} was \textbf{\textit{Leonhard Euler}}. He counted the number of ways a convex polygon can be divided into triangles by non-intersecting diagonals. As examples one can take the cases of a triangle, a square, a pentagon and a hexagon. Note that in each of these cases, regardless of the number of sides of the \(n\)-gon, the number of diagonals equals \(n-3\), and the number of triangles is always \(n-2\). It is easy to prove that this relation holds for all polygons in general. The numbers of different \textit{triangulations} of this kind for each of these four polygons are the first \(4\) terms of the Catalan sequence.
+
+Euler, using the \hyperlink{Induction}{method of mathematical induction}, which, in his words, turned out to be laborious here, obtained the following formula: \[\frac{2\cdot6\cdot10\cdot\ldots\cdot(4n-10)}{(n-1)!}\]
+
+The answer for \(n=3\) is \textbf{trivial}: no diagonals need to be drawn.
+
+For \(n=4\) one can draw either of the two diagonals, so there are \textbf{two ways}.
+
+For \(n=5\) -- two diagonals from any vertex, \(5\) \textbf{ways}.
+
+For \(n=6\) we get the first nontrivial answer: \(14\) \textbf{ways}.
+
+
+\begin{center}
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,5)--point(p,6), O);
+      draw(point(p,5)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage} \hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,4)--point(p,6), O);
+      draw(point(p,4)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage} \hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,3)--point(p,6), O);
+      draw(point(p,3)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage} \hfill
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,2)--point(p,6), O);
+      draw(point(p,2)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage}
+  \begin{minipage}{0.18\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(1cm);
+      defaultpen(linewidth(2bp));
+      path p=polygon(7);
+      
+      draw(p);
+      draw(point(p,1)--point(p,6), O);
+      draw(point(p,1)--point(p,7), O);
+      draw(point(p,6)--point(p,7), O);
+    \end{asy}
+  \end{minipage}
+\end{center}
+
+\textbf{What about the heptagon?}
+
+\textit{Do we really have to draw all the ways?}
+
+No, we can single out one of the sides and classify the dissections according to which triangle is adjacent to this side.
+
+We have \(5\) \textbf{different cases}.
+
+In the first and the last of them the number of dissections equals \(14\), since after cutting off the triangle a hexagon remains. In the second and fourth cases, cutting out the triangle splits the heptagon into a triangle and a pentagon. In the third case the heptagon splits into two quadrilaterals.
+
+So, \textbf{the number of ways to \textit{triangulate} a heptagon} equals: \[14+5+2\cdot2+5+14=42\]
+
+There is also another method: Euler's contemporary \textbf{\textit{Johann Andreas von Segner}} obtained a mysterious recurrence formula for the \textit{Catalan sequence} of the form \[1, 1, 2, 5, \ldots\]
+
+Write in a row all the \textit{Catalan numbers} found so far, and below them write the same numbers in reverse order. Multiply each upper number by the corresponding lower one and add up the resulting products; the result is the next Catalan number.
+
+For example: \[1\cdot14+1\cdot5+2\cdot2+5\cdot1+14\cdot1=42\]
+
+Knowing all this, try to solve:
+
+\textbf{No.~1.} In how many ways can an \(8\)-gon be cut into triangles?
+
+\textbf{No.~2.} In how many ways can a \(9\)-gon be cut into triangles?
+
+\begin{center}
+  \textbf{\textit{Congratulations! You have completed the first part}} % removed draft note (TG 8689): :stars:
+\end{center}
+
+
+Let \(k\) be the last computed Catalan number, and let \(n\) be the index of the next number. Then this number is computed by the formula: \[\frac{k(4n-6)}{n}\]
+
+\textbf{No.~3.} In how many ways can a \(10\)-gon be cut into triangles?
+
+\textbf{\textit{Euler's}} problem on the \textit{triangulation of a polygon} is in a certain sense isomorphic to problems that seem completely unrelated to it. \textbf{\textit{Eugène Charles Catalan}} himself, the Belgian mathematician after whom the sequence is named, solved the following problem in \(1838\).
+
+Suppose we have a string of \(n\) letters arranged in a given order. We need to place \(n-1\) pairs of parentheses so that each pair contains exactly \(2\) ``expressions''. These ``expressions'' can be \textbf{only two adjacent letters}, and an expression in parentheses counts as a letter.
+
+In how many ways can the parentheses be placed?
+
+For two letters \(a\), \(b\) there is only one possibility:
+
+{\vspace{1em} \Large \hfill \((ab)\) \hfill \vspace{1em}}
+
+For \textbf{three letters} there are already two such possibilities:
+
+{\vspace{1em} \Large \hfill \(((ab)c)\) \hfill \((a(bc))\) \hfill \vspace{1em}}
+
+For \textbf{four letters} the number of ways increases to five:
+
+{\vspace{1em} \Large \hfill \((((ab)c)d)\) \hfill \(((a(bc))d)\) \hfill \(((ab)(cd))\) \hfill \((a((bc)d))\) \hfill \((a(b(cd)))\) \hfill \vspace{1em}}
+
+
+\hypertarget{Catalan Numbers}{\textbf{The Catalan number}} \(C_{n}\) is \textbf{the number of ways to place parentheses} in a product of \(n+1\) factors (we have shifted the sequence a little so that the formula works more conveniently). We also agree that \(C_{0}=C_{1}=1\).
+
+\(x_{1}x_{2} \ldots x_{n}x_{n+1}\) is ultimately obtained as the product of some product of the first several symbols and some product of the remaining ones: \[x_{1}x_{2} \ldots x_{n}x_{n+1}=(x_{1} \ldots x_{r})\cdot(x_{r+1} \ldots x_{n+1})\]
+The first \(r\) symbols can be combined in \(C_{r-1}\) ways, and the last \(n-r+1\) symbols in \(C_{n-r}\) ways. Thus, \[C_{n}=C_{0}C_{n-1}+C_{1}C_{n-2}+\ldots+C_{n-1}C_{0}\]
+In other words, to compute, for example, \(C_{9}\), it suffices to write out one after another the first \(9\) \hyperlink{Catalan Numbers}{Catalan numbers}, and below them the same numbers in reverse order; multiplying each upper number by the corresponding lower one and adding up, we get \(C_{9}=4862\).
+{\Large \setlength{\tabcolsep}{4pt}\[\begin{tabularx}{\linewidth}{CCCCCCCCC}
+  1 & 1 & 2 & 5 & 14 & 42 & 132 & 429 & 1430 \\[1em]
+  1430 & 429 & 132 & 42 & 14 & 5 & 2 & 1 & 1 \\
+\end{tabularx}\]}
+
+\begin{center}
+  \textbf{\textit{Congratulations! You have completed the second part}} % removed draft note (TG 8689): :stars:
+\end{center}
+
+\problems
+
+\addtocounter{problem}{3}
+
+\hypertarget{Catalan Numbers-4}{}\begin{problem}
+  Establish a connection between the \textbf{sequence of Euler numbers}, which gives the number of different triangulations of an \(n\)-gon, and the \textbf{sequence of Catalan numbers}.
+\end{problem}
+
+\begin{problem}[Lomonosov Tournament 1987/6]
+  \(10\) points are given on a circle. In how many ways can one draw five segments with no common points, with endpoints at the given points?
+\end{problem}
+
+\begin{problem}[Moscow MO 1950/7-8/2/4]
+  \(20\) points are located on a circle. These \(20\) points are joined in pairs by \(10\) chords that have no common endpoints and do not intersect. In how many ways can this be done?
+\end{problem}
+
+\begin{problem}[problems.ru 60448]
+  How many ways are there to cut a convex \((n+2)\)-gon into triangles by diagonals?
+\end{problem}
+
+\begin{problem}[Spivak, ex. 7]
+  Prove that \(C_{n-1}\) is odd if and only if \(n=2^{k}\), where \(k\) is a nonnegative integer.
+\end{problem}
+
+\hypertarget{Catalan Numbers-9}{}\begin{problem}[Spivak, ex. 8]
+  Consider the product \(((((ab)(cd))(ef))(gh))\). Erase all the closing parentheses, then replace all the letters with closing parentheses and erase the last of them: \[(((())())())()\]
+
+  As you can see, we have obtained a balanced arrangement of parentheses. Prove that in this way we get a bijection between arrangements of parentheses and ways of computing products.
+\end{problem}
+
+\begin{problem}[Spivak, ex. 9]
+  In how many ways can one go from the lower-left corner of a chessboard to its upper-right corner, moving one square to the right or up at each move and never ending up above the diagonal \(a1-h8\)?
+\end{problem}
+
+\begin{problem}[Spivak, ex. 10]
+  In how many ways can the numbers from \(1\) to \(2n\) be placed in a table with two rows and \(n\) columns so that in each row the numbers increase from left to right, and each number in the bottom row is less than the corresponding number above it in the top row?
+\end{problem}
+
+\Square
+
+\solutions
+
+\addtocounter{problem}{3}
+
+\begin{solution}
+  \textbf{Answer:} \(E_{n}=C_{n-2}\).
+
+  Denote the vertices of the \(n\)-gon by \(A_{1},A_{2},\ldots,A_{n}\). In any triangulation the side \(A_{1}A_{n}\) belongs to exactly one triangle \(A_{1}A_{k}A_{n}\), where \(2\leqslant k\leqslant n-1\). It divides the polygon into the \(k\)-gon \(A_{1}\ldots A_{k}\) and the \((n-k+1)\)-gon \(A_{k}\ldots A_{n}\), which are triangulated independently (if \(k=2\) or \(k=n-1\), one of the parts degenerates into a segment; set \(E_{2}=1\)). Therefore \[E_{n}=\sum_{k=2}^{n-1}E_{k}E_{n-k+1}.\]
+  Let \(D_{m}=E_{m+2}\). Then \(D_{0}=1\) and \(D_{m}=D_{0}D_{m-1}+D_{1}D_{m-2}+\ldots+D_{m-1}D_{0}\): this is Segner's recurrence formula with the same initial value as for the \hyperlink{Catalan Numbers}{Catalan numbers}. Hence \(D_{m}=C_{m}\), that is, \(E_{n}=C_{n-2}\).
+\end{solution}
+
+\begin{solution}
+  Let the number of such ways for \(2n\) points on a circle be \(w_{n}\).
+
+  One can notice that \(w_{1}=C_{1}\), \(w_{2}=C_{2}\), and for them one obviously derives the same recurrence formula as for the \hyperlink{Catalan Numbers}{Catalan numbers}, so we can conclude that \(w_{n}=C_{n}\). Therefore \[w_{5}=C_{5}=42\]
+\end{solution}
+
+\begin{solution}
+  As in the previous problem, we simply compute the \(10\)th \hyperlink{Catalan Numbers}{Catalan number} and voilà: \[w_{10}=C_{10}=16796\]
+\end{solution}
+
+\begin{solution}
+  After the previous problem we are getting a bit tired of computing such large numbers, so with the help of \hyperlink{Catalan Numbers-4}{\textcolor{black}{\textbf{No.~4.}}} we pull off the following trick.
+
+  Let us generalize \textbf{Euler's} result: \begin{align*}
+    C_{n-2}=E_{n} &=\frac{2\cdot6\cdot10\cdot\ldots\cdot(4n-10)}{(n-1)!} \to \\
+    \to C_{n}=E_{n+2} &=\frac{2\cdot6\cdot10\cdot\ldots\cdot(4n-2)}{(n+1)!}=\frac{2^{n}\cdot1\cdot3\cdot5\cdot\ldots\cdot(2n-1)}{(n+1)!}= \\
+    &=\frac{1\cdot(2\cdot1)\cdot3\cdot(2\cdot2)\cdot5\cdot(2\cdot3)\cdot\ldots\cdot(2n-1)\cdot(2 \cdot n)}{(n+1)! \cdot n!}= \\
+    &=\frac{1}{n+1}\cdot\binom{2n}{n}
+  \end{align*}
+\end{solution}
+
+\begin{solution}
+  We prove it by \hyperlink{Induction}{induction} on \(n\); the \textbf{base case} is easily checked, so now on to the \textbf{inductive step}:
+
+  It is known that \(C_{t-1}\) is odd if and only if \(t=2^{k}\), where \(k\) is a nonnegative integer. Let us prove it for \(t+1\):
+
+  Consider the terms in the recurrence formula for \(C_{t}\):\[C_{t}=\sum_{i=0}^{t-1}C_{i}C_{t-1-i}\]
+
+  If \(i+1\) or \(t-i\) is not a power of \(2\), then the term is even.
+
+  Suppose they are both powers of \(2\); then \[2^{x}+2^{y}=(i+1)+(t-i)=t+1\]
+  If \(x \ne y\), then \(t+1\), first, is not a power of \(2\), and second, by the \hyperlink{Fundamental theorem of numeral systems}{fundamental theorem of numeral systems}, it can be represented as a sum of two distinct powers of \(2\) in a unique way; hence there is another term \[C_{t-1-i}C_{i}\] which together with the original one gives an even number.
+
+  If \(x=y\), then \(t+1=2^{x+1}\). In this case the term under consideration is the only one, since it has no pair. By the induction hypothesis it is odd.
+\end{solution}
+
+\begin{solution}
+  The corresponding product is uniquely recovered from each balanced bracket sequence. Hence there is a \hyperlink{Bijective}{bijection}.
+\end{solution}
+
+\begin{solution}
+  Let us try to reduce the problem to the \hyperlink{Catalan Numbers}{Catalan numbers}:
+
+  Let the number of such ways for an \(n \times n\) board be \(b_{n}\).
+
+  We immediately see that \(C_{0}=b_{1}=1=b_{2}=C_{1}\).
+
+  Imagine that each step to the right corresponds to an opening parenthesis, and each step up to a closing one. Since at any stage the number of steps up does not exceed the number of steps to the right, and in total there are as many steps to the right as steps up, the resulting sequence of moves, converted into bracket notation, satisfies the conditions of \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{No.~9.}}} It is also clear that any balanced bracket sequence can be converted back into an admissible sequence of moves.
+
+  Using the fact from \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{No.~9.}}} we get \(b_{n}=C_{n-1}\), or in our case: \[b_{8}=C_{7}=\frac{1}{8}\cdot\binom{14}{7}=429\]
+\end{solution}
+
+\begin{solution}
+  Let the number of such ways be \(t_{n}\).
+
+  We note right away that \(t_{1}=C_{1}\), \(t_{2}=C_{2}\).
+
+  We will write the numbers in order from left to right, switching from one row to the other when necessary (exactly in this order, otherwise the first condition will not hold).
+
+  Then we place parentheses in the same order in which we wrote the numbers. To a number in the top row we assign a closing parenthesis, and to a number in the bottom row an opening one. Since at any stage the number of closing parentheses cannot exceed the number of opening ones, the resulting sequence satisfies the condition of problem \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{No.~9.}}} Conversely, from any such balanced bracket sequence one can recover a table satisfying all the requirements.
+
+  So we have established a correspondence with the \hyperlink{Catalan Numbers}{Catalan numbers}, whence the answer: \[t_{n}=C_{n}=\frac{1}{n+1}\cdot\binom{2n}{n}\]
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Catalan Numbers},title={Sources}]
+
+\end{document}

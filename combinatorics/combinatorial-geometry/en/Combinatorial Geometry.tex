@@ -1,0 +1,747 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{Combinatorial_Geometry.bib}
+  @online{Combinatorial_Geometry-1,
+    organization = {МЦНМО},
+    url          = {https://problems.ru},
+    urldate      = {2025-12-15},
+    addendum     = {ID: 58291, 58292, 105109, 103733, 98446, 105097, 35132, 58111, 32093, 58307, 78835},
+    langid       = {russian},
+    keywords     = {Combinatorial Geometry}
+  }
+\end{filecontents*}
+
+\addbibresource{Combinatorial_Geometry.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Geometry in Combinatorics}{Kurmanalina Tomiris, Lim Erik}
+
+\begin{quote}
+  You may have heard of professions at the intersection of sciences -- for example, a bioengineer.
+
+  Mathematics also has topics that arise at the intersection of different areas.
+\end{quote}
+
+\begin{EtoLcoverbox}
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{asy}
+    size(9cm);
+    defaultpen(1.5bp);
+    pair[] V;
+    for(int i=0; i<16; ++i){
+      V[i]=dir(90+360/16*i);}
+
+    draw(V[0]--V[1]);
+    draw(V[0]--V[2]);
+    draw(V[0]--V[3], blue);
+    draw(V[0]--V[4]);
+    draw(V[0]--V[5]);
+    draw(V[0]--V[6], blue);
+    draw(V[0]--V[7], red);
+    draw(V[0]--V[8], blue);
+    draw(V[0]--V[9]);
+    draw(V[0]--V[10], red);
+    draw(V[0]--V[11], red);
+    draw(V[0]--V[12], red);
+    draw(V[0]--V[13], blue);
+    draw(V[0]--V[14], blue);
+    draw(V[0]--V[15], red);
+
+    draw(V[1]--V[2], blue);
+    draw(V[1]--V[3], blue);
+    draw(V[1]--V[4], red);
+    draw(V[1]--V[5], blue);
+    draw(V[1]--V[6], blue);
+    draw(V[1]--V[7], red);
+    draw(V[1]--V[8]);
+    draw(V[1]--V[9], red);
+    draw(V[1]--V[10], blue);
+    draw(V[1]--V[11]);
+    draw(V[1]--V[12]);
+    draw(V[1]--V[13]);
+    draw(V[1]--V[14], red);
+    draw(V[1]--V[15], red);
+
+    draw(V[2]--V[3], red);
+    draw(V[2]--V[4], red);
+    draw(V[2]--V[5], red);
+    draw(V[2]--V[6]);
+    draw(V[2]--V[7], red);
+    draw(V[2]--V[8]);
+    draw(V[2]--V[9], blue);
+    draw(V[2]--V[10]);
+    draw(V[2]--V[11], red);
+    draw(V[2]--V[12], blue);
+    draw(V[2]--V[13], blue);
+    draw(V[2]--V[14], blue);
+    draw(V[2]--V[15]);
+
+    draw(V[3]--V[4]);
+    draw(V[3]--V[5]);
+    draw(V[3]--V[6]);
+    draw(V[3]--V[7], blue);
+    draw(V[3]--V[8]);
+    draw(V[3]--V[9], blue);
+    draw(V[3]--V[10], red);
+    draw(V[3]--V[11], blue);
+    draw(V[3]--V[12]);
+    draw(V[3]--V[13], red);
+    draw(V[3]--V[14], red);
+    draw(V[3]--V[15], red);
+
+    draw(V[4]--V[5], blue);
+    draw(V[4]--V[6], blue);
+    draw(V[4]--V[7], blue);
+    draw(V[4]--V[8], red);
+    draw(V[4]--V[9], blue);
+    draw(V[4]--V[10], red);
+    draw(V[4]--V[11]);
+    draw(V[4]--V[12], red);
+    draw(V[4]--V[13], blue);
+    draw(V[4]--V[14]);
+    draw(V[4]--V[15]);
+
+    draw(V[5]--V[6], red);
+    draw(V[5]--V[7]);
+    draw(V[5]--V[8], blue);
+    draw(V[5]--V[9], red);
+    draw(V[5]--V[10]);
+    draw(V[5]--V[11], blue);
+    draw(V[5]--V[12], red);
+    draw(V[5]--V[13]);
+    draw(V[5]--V[14], blue);
+    draw(V[5]--V[15], red);
+
+    draw(V[6]--V[7], red);
+    draw(V[6]--V[8], red);
+    draw(V[6]--V[9]);
+    draw(V[6]--V[10], red);
+    draw(V[6]--V[11]);
+    draw(V[6]--V[12], blue);
+    draw(V[6]--V[13]);
+    draw(V[6]--V[14], red);
+    draw(V[6]--V[15], blue);
+
+    draw(V[7]--V[8]);
+    draw(V[7]--V[9]);
+    draw(V[7]--V[10], blue);
+    draw(V[7]--V[11]);
+    draw(V[7]--V[12], blue);
+    draw(V[7]--V[13], red);
+    draw(V[7]--V[14], blue);
+    draw(V[7]--V[15]);
+
+    draw(V[8]--V[9], blue);
+    draw(V[8]--V[10], blue);
+    draw(V[8]--V[11], red);
+    draw(V[8]--V[12], blue);
+    draw(V[8]--V[13], red);
+    draw(V[8]--V[14]);
+    draw(V[8]--V[15], red);
+
+    draw(V[9]--V[10], red);
+    draw(V[9]--V[11], red);
+    draw(V[9]--V[12]);
+    draw(V[9]--V[13], red);
+    draw(V[9]--V[14]);
+    draw(V[9]--V[15], blue);
+
+    draw(V[10]--V[11]);
+    draw(V[10]--V[12]);
+    draw(V[10]--V[13], blue);
+    draw(V[10]--V[14]);
+    draw(V[10]--V[15], blue);
+
+    draw(V[11]--V[12], blue);
+    draw(V[11]--V[13], blue);
+    draw(V[11]--V[14], red);
+    draw(V[11]--V[15], blue);
+
+    draw(V[12]--V[13], red);
+    draw(V[12]--V[14], red);
+    draw(V[12]--V[15]);
+
+    draw(V[13]--V[14]);
+    draw(V[13]--V[15]);
+
+    draw(V[14]--V[15], blue);
+
+    for(pair O:V){
+      vertice(O, black, lightblue);}
+  \end{asy}
+  \end{adjustbox}
+\end{EtoLcoverbox}
+
+\hypertarget{Combinatorial Geometry}{}In this collection we will be looking at \textit{combo geo}. You are probably already familiar with combinatorics as a field. But what \texttt{geo} is doing here is not yet entirely clear.
+
+It has little in common with classical geometry. Rather, it means that the problems will use some geometric considerations.
+
+Let us look at some examples and answer the question:
+
+\textbf{What is the essence of \textit{combo geo} problems?}
+
+\textbf{A hint in advance:} The first \(4\) examples all have the answer yes, and they should help you get better at reasoning in the plane. 
+
+
+\example
+
+\hspace{2mm} Construct a closed six-segment polygonal line that intersects each of its segments exactly \(1\) time. (A \textbf{polygonal line} is a figure formed by a finite number of segments laid off one after another; \textbf{closed} means that the start and the end of the polygonal line coincide, and \textbf{six-segment} means that there are \(6\) segments in total)
+
+\medskip
+
+\example
+
+\hspace{2mm} Is it possible to draw six points in the plane and connect them with non-intersecting segments so that each point is connected to exactly four others?
+
+\medskip
+
+\example
+
+\hspace{2mm} Is it possible to place guards around a point object so that nobody can sneak up unnoticed either to the object or to the guards? (each guard stands still and sees \(100\) meters strictly ahead)
+
+\medskip
+
+\example
+
+\hspace{2mm} Mark \(6\) points in the plane so that for each of them exactly three points lie at distance \(1\) from it.
+
+\begin{figure}[H]
+  \begin{minipage}[t]{0.24\linewidth}
+    \centering
+    \begin{asy}
+      size(2.9cm);
+      path p=polygon(3), q=scale(sin(radians(30))-tan(radians(20))*sin(radians(60)))*p;
+
+      for(int i=0; i<3; ++i){
+        draw(point(q,i-1)--point(p,i)--point(q,i+1));}
+
+      dot(p);
+      dot(q);
+    \end{asy}
+    \caption*{Example 1}
+  \end{minipage} \hfill
+  \begin{minipage}[t]{0.24\linewidth}
+    \centering
+    \begin{asy}
+      size(2.9cm);
+      path p=polygon(3), q=scale(-sin(radians(30))+tan(radians(20))*sin(radians(60)))*p;
+
+      draw(p);
+      draw(q);
+      for(int i=0; i<3; ++i){
+        draw(point(q,i-1)--point(p,i)--point(q,i+1));}
+
+      dot(p);
+      dot(q);
+    \end{asy}
+    \caption*{Example 2}
+  \end{minipage} \hfill
+  \begin{minipage}[t]{0.24\linewidth}
+    \centering
+    \begin{asy}
+      import geometry;
+      size(2.9cm);
+      pair[] V={(1,3),(1,-3),(8,0)};
+
+      fill(circle((0,0),1));
+            
+      draw((-9,-9)--(-9,9)--(9,9)--(9,-9)--cycle, invisible);
+      for(int i=0; i<4; ++i){
+        for(int j=0; j<2; ++j){
+          draw(line(V[j], false, V[2]));
+          draw(V[j]--V[2], arrow=ArcArrow(SimpleHead, position=0.75));
+          
+          dot(V[j]);}
+        V=rotate(90)*V;}
+    \end{asy}
+    \caption*{Example 3}
+  \end{minipage} \hfill
+  \begin{minipage}[t]{0.24\linewidth}
+    \centering
+    \begin{asy}
+      size(2.9cm);
+      path p=polygon(3), q=shift(0,abs(point(p,0)-point(p,1)))*p;
+
+      draw(p);
+      draw(q);
+      for(int i=0; i<3; ++i){
+        draw(point(p,i)--point(q,i), arrow=ArcArrow(SimpleHead, position=0.5));}
+      
+      dot(p);
+      dot(q);
+    \end{asy}
+    \caption*{Example 4}
+  \end{minipage}
+\end{figure}
+
+You have probably started to get a feel for what this topic is about, so let us now move on to harder examples.
+
+
+\example
+
+\hspace{2mm} In the plane, \(n\) lines are drawn, and each of them intersects exactly 1999 others. Find all \(n\) for which this is possible.
+
+Split all the drawn lines into groups of mutually parallel lines. Let there be \(k\) such groups. Since any two non-parallel lines intersect, each group contains \(n-1999\) lines. Therefore the following equality holds: \[n=k(n-1999) \Leftrightarrow n(k-1)=1999k\]
+
+Since \(k\) and \(k-1\) are coprime, \(1999\) (which is a prime number) is divisible by \(k-1\). Hence only the following cases are possible: \[k-1=\left[\begin{aligned}
+  & 1 \\
+  & 1999
+\end{aligned}\right. \Leftrightarrow n=\left[\begin{aligned}
+  & 3998 \\
+  & 2000
+\end{aligned}\right.\]
+
+\medskip
+
+\example
+
+\hspace{2mm} Inside a square with side \(10\), \(6\) distinct points are marked such that all pairwise distances between them are integers. Prove that some of these distances are equal.
+
+Clearly, the \textbf{diagonal of the square} is the longest possible segment inside the square (this is easily proved by a translation); its length is: \[\sqrt{10^{2}+10^{2}}=10\sqrt{2}\approx14<15\]
+
+\textbf{Total number of distances:} \[\binom{6}{2}=\frac{6!}{(6-2)!\cdot2!}=15\]
+
+There are more distances than values they can take, so by the \hyperlink{Pigeonhole Principle}{pigeonhole principle} there are \(2\) segments of equal length.
+
+
+\example
+
+\hspace{2mm} Is it possible to place \(100\) points in the plane (first the first one, then the second, and so on up to the hundredth) so that no three points are collinear and at every moment the figure formed by the points already placed has an axis of symmetry?
+
+\begin{center}
+  \begin{asy}
+    size(3cm);
+
+    draw(arc((0,0), 0.8, 60, 20), arrow=ArcArrow(SimpleHead));
+    draw(arc((0,0), 1, 180, 0));
+
+    for(int i=0; i<6; ++i){
+      dot(dir(140-20*i));}
+  \end{asy}
+\end{center}
+
+Divide a circle into \(100\) equal arcs and place the points on it one after another. Clearly, at no moment will any \(3\) of them be collinear, and the axis of symmetry will be either the diameter through the middle point or the diameter through the midpoint of the arc between the two middle points.
+
+\medskip
+
+\hypertarget{Combinatorial Geometry-8}{\example}
+
+\hspace{2mm} \(2000\) points are marked in the plane. Prove that there exists a line such that \(1000\) points lie on each side of it.
+
+Draw all possible lines through pairs of the points -- there are finitely many of them, while the directions in which lines can be drawn are infinitely many; therefore there exists a line that is parallel to none of the drawn ones (call it \(l\)).
+
+Move \(l\) far enough away so that there are no points at all on one side of it. Now we will gradually move it towards the points.
+
+Each time \(l\) passes through a point, exactly one point moves to the other half-plane, and since at some moment all the points will be on the other side of \(l\), there was a moment when each side of it contained \(1000\) points.
+
+
+\example
+
+\hspace{2mm} Five points are given in the plane, no three of which are collinear. Prove that four of these points are the vertices of a convex quadrilateral.
+
+As in the previous example, introduce \(l\) and also a line \(m\) such that they are perpendicular and \(m\) has the same property as \(l\) -- this will be a \textbf{coordinate system}. Using it, determine the \textit{leftmost} point, draw through it a line parallel to \(m\), and rotate it to the right until it hits a point; then keep rotating around that point, and so on. Eventually the line makes a full turn. Throughout the whole process all the marked points lie on one side of the line, so eventually it returns to its initial position, and the resulting figure is a convex polygon.
+
+There are \(3\) possible cases: \begin{enumerate}
+  \item The polygon is a pentagon.
+  \item The polygon is a quadrilateral.
+  \item The polygon is a triangle.
+\end{enumerate}
+
+In the first case, we can take any \(4\) points; they satisfy the conditions of the problem.
+
+In the second case, take the \(4\) points forming this polygon; this also works.
+
+The last case is more interesting. Let the vertices of the triangle be \(A,\,\allowbreak B,\,\allowbreak C\), and let the two points inside be \(M,\, N\). The line \(MN\) intersects two sides of the triangle, WLOG \(BC\) and \(AC\); but then the four points \((A,\, B,\, M,\, N)\) form the quadrilateral required in the problem.
+
+\bigskip
+
+\textbf{What conclusions can we draw?}
+\begin{enumerate}
+  \item In \textit{combo geo} problems we, as a rule, do not use classical geometric theorems (such as \textit{the theorems of Menelaus, Ceva} and others). Instead, we rely on the most basic properties of geometric objects: lines, segments, triangles, etc.
+  \item \textit{Combo geo} is, in essence, combinatorics simply ``wrapped'' in a geometric context. In such problems we still count, enumerate cases, analyze the number of ways and figure out the logic of constructions, only now against a background of points, segments and figures.
+\end{enumerate}
+
+\problems
+
+\addtocounter{square}{-1}
+
+\begin{wrapfigure}[2]{r}{0.18\linewidth}
+  \centering
+  \vspace{-1em}
+  \begin{asy}
+    import geometry;
+    unitsize(1cm);
+    path p=(-1,-1)--(-1,1)--(0,1)--(0,0)--(1,0)--(1,-1)--cycle;
+
+    filldraw(p, gray+opacity(0.5), linewidth(2bp));
+
+    draw(point(p,1)--point(p,2), StickIntervalMarker(1,1,5,linewidth(1bp)));
+    draw(point(p,2)--point(p,3), StickIntervalMarker(1,1,5,linewidth(1bp)));
+    draw(point(p,3)--point(p,4), StickIntervalMarker(1,1,5,linewidth(1bp)));
+    draw(point(p,4)--point(p,5), StickIntervalMarker(1,1,5,linewidth(1bp)));
+
+    markrightangle(point(p,6), point(p,1), point(p,2), size=5);
+    markrightangle(point(p,1), point(p,2), point(p,3), size=5);
+    markrightangle(point(p,2), point(p,3), point(p,4), size=5);
+    markrightangle(point(p,5), point(p,4), point(p,3), size=5);
+    markrightangle(point(p,4), point(p,5), point(p,6), size=5);
+    markrightangle(point(p,5), point(p,6), point(p,1), size=5);
+  \end{asy}
+\end{wrapfigure}
+
+\begin{problem}[problems.ru 58228]
+  Cut the figure on the right into \(4\) equal parts.
+\end{problem}
+
+\begin{minipage}{0.8\linewidth}
+  \begin{problem}[Tournament of Towns 1989/fall/main/8-9/3]
+    The plane is divided into a grid of equal equilateral triangles. Can some \(4\) vertices of these triangles form a square?
+  \end{problem}
+\end{minipage}
+
+\begin{problem}[AMB\footnote{Almaty Math Battles} 3/4J/1]
+  Points \(P_{1}, \\ P_{2},\, P_{3},\, \ldots,\, P_{2023}\) are located in the plane. They are connected by segments \(P_{1}P_{2},\, P_{2}P_{3},\, \ldots, \\ P_{2023}P_{1}\). Is it possible to draw a line that intersects all the segments and passes through none of the drawn points?
+\end{problem}
+
+\begin{minipage}{\linewidth}
+  \begin{problem}[Lomonosov Tournament 1988/2]
+    An arbitrary point is marked in a disk. Cut the disk into \begin{itemize}
+      \addtocounter{square}{1} \item [a)] \(3\) parts
+      \item [b)] \(2\) parts
+    \end{itemize} so that they can be reassembled into a new disk whose center is the marked point.
+  \end{problem}
+\end{minipage}
+
+\vspace{1mm}
+
+\begin{problem}[problems.ru 58307]
+  Prove that if the plane is divided into parts by lines and circles, then the resulting map can be colored in two colors so that parts sharing an arc or a segment of boundary have different colors.
+\end{problem}
+
+\begin{problem}[Tournament of Towns 2003/spring/main/10-11/7]
+  Several points are marked in the plane so that some \(4\) of them form a square containing all the other points (at least one) in its interior. Then the sides of the square and segments between some of the points were drawn so that the square was divided into triangles, all the points are vertices of these triangles, and none of them lies on a side of a triangle (other than at its vertices). Then for each point the number of segments emanating from it was counted. Could it happen that every one of these numbers is even?
+\end{problem}
+
+\Square
+
+\begin{problem}[Moscow MO 1972/9/5]
+  In the plane, \(3000\) lines are drawn, no two of which are parallel and no \(3\) of which pass through one point; they cut the plane into regions. Prove that among these regions there are at least \(2000\) triangles.
+\end{problem}
+
+\begin{problem}[JBMO 2011/3]
+  An equilateral triangle is divided by lines parallel to its sides into \(n^{2}\) (\(n\geqslant3\) is a positive integer) equal equilateral triangles. Let \(m\) be the number of rhombi formed by two smaller triangles, and \(d\) the number of rhombi formed by eight smaller triangles. Express the difference \(m-d\) in terms of \(n\).
+\end{problem}
+
+\begin{problem}[JBMO 2017/4]
+  A regular \(2n\)-gon \\ \(P:A_{1}A_{2} \ldots A_{2n-1}A_{2n}\) is given in the plane, where \(n\) is a positive integer. We say that a point \(S\) on one of the sides of \(P\) can be seen from a point \(E\) outside \(P\) if the segment \(SE\) contains no points lying on \(P\) other than \(S\). We color all points on the sides of \(P\) except the vertices in three colors (the vertices of \(P\) remain uncolored) so that each side is colored in one color and each color is used at least once. Moreover, from every point outside \(P\) one can see points on the sides of \(P\) of at most two colors. Find the number of all such colorings of \(P\) (Two colorings of the polygon are considered different if at least one side is colored differently).
+\end{problem}
+
+\Square
+
+\solutions
+
+\vspace{1mm}
+
+\noindent\begin{minipage}[t]{0.8\linewidth}
+  \vspace{0pt}
+  \begin{solution}
+    One can notice that the figure is just an ordinary \textit{L-shape}, and such a figure consists of four smaller \textit{L-shapes}, as shown on the right.
+  \end{solution}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.18\linewidth}
+  \vspace{0pt}
+  \centering
+  \begin{asy}
+    unitsize(0.5cm);
+    path p=(-1,-1)--(-1,1)--(0,1)--(0,0)--(1,0)--(1,-1)--cycle;
+
+    filldraw(scale(2)*p, gray+opacity(0.5), linewidth(2bp));
+
+    draw(shift(-1,-1)*p, linewidth(1.25bp));
+    draw(p, linewidth(1.25bp));
+    draw(shift(-1,1)*rotate(-90)*p, linewidth(1.25bp));
+    draw(shift(1,-1)*rotate(90)*p, linewidth(1.25bp));
+  \end{asy}
+\end{minipage}
+
+\vspace{1mm}
+
+\begin{solution}
+  Take one of the vertices of the triangles as the origin, and let the axis \(Ox\) be a line parallel to one of the sides.
+
+  Then all vertices have rational \(x\)-coordinates, and their \(y\)-coordinates have the form \(k\cdot\frac{\sqrt{3}}{2}\) with integer \(k\). Hence, for a vector \((u,v)\) between two vertices, \(u\) is rational and \(v=k\cdot\frac{\sqrt{3}}{2}\). If \((u,v)\) is a side of the square, then the adjacent side is obtained by a rotation through \(90^{\circ}\): \((-v,u)\), that is, the \(x\) and \(y\) coordinates swap places. Then \(v\) is rational, so \(k=0\) and \(v=0\); similarly \(u=0\), so the vertices of the triangles cannot form a square.
+\end{solution}
+
+  \begin{solution}
+    Suppose such a line exists. Then we can split the vertices into two \textit{almost equal} groups (differing by \(\pm1\)) lying in different half-planes with respect to this line.
+
+    If the condition holds, then each segment connects two vertices from different half-planes. Note that in order to \textit{return} to the half-plane containing \(P_{1}\), we need to draw an even number of segments (and we are bound to \textit{return}, since the polygonal line is closed), but the total number of segments is \(2023\), which gives a contradiction.
+  \end{solution}
+
+  \begin{solution}
+    a) Cut out \(2\) equal small disks. \(1\) of them is centered at the marked point, and the other has the same center as the original disk. Take their radii so small that when cutting out the \textit{small disks} we do not go beyond the original disk. Swap them, and the problem is solved.
+
+    \noindent\begin{minipage}{0.72\linewidth}
+      b) Consider a disk of the same radius as the given one, but centered at the marked point; it cuts off a \textit{crescent} from the original disk. By symmetry, the crescent marked with a dashed line in the figure coincides with the ordinary crescent on the left, so if we cut it out and insert it on the other side, the resulting figure satisfies the requirements. 
+    \end{minipage}\hfill
+    \begin{minipage}{0.25\linewidth}
+      \centering
+      \begin{asy}
+        size(3cm);
+        pair O=(0,0), A=(2,0);
+        path w=circle(O,3), W=circle(A,3);
+        pair[] X=intersectionpoints(w,W);
+
+        draw(w);
+        draw(arc(A, X[0], X[1]));
+        draw(arc(A, X[1], X[0]), dashed);
+
+        dot(A);
+      \end{asy}
+    \end{minipage}
+  \end{solution}
+
+  \begin{solution}
+    First, forget about the circles and solve the problem for lines only, using \hyperlink{Induction}{induction} on their number. The \textbf{base case} is obvious, so let us go straight to the \textbf{inductive step}:
+
+    Suppose that any map defined by \(k\) lines can be colored as required, and let us show how to color a map defined by \(k+1\) lines. \textit{Remove} one of these lines and color the map. Then keep the colors of all parts lying on one side of the \textit{removed} line, and switch the colors of all parts lying on the other side to the opposite ones. Then the condition holds both for regions whose common boundaries belong to the \textit{removed} line and for the others.
+
+    For circles we do the same, only we invert the colors inside the circle.
+  \end{solution}
+
+\needspace{12\baselineskip}
+
+\begin{wrapfigure}{r}{0.25\linewidth}
+  \centering
+  \begin{asy}
+    size(3cm);
+    path p=scale(5)*unitsquare;
+    pair[] V={(3,3),(2,3),(1,2),(3,1)};
+
+    draw(p);
+
+    draw(V[0]--point(p,1));
+    draw(V[0]--point(p,2));
+    draw(V[0]--V[3]);
+    draw(V[0]--V[1]);
+    
+    draw(V[1]--point(p,2));
+    draw(V[1]--point(p,3));
+    draw(V[1]--V[3]);
+    
+    draw(V[2]--point(p,3));
+    draw(V[2]--point(p,4));
+    draw(V[2]--V[1]);
+    draw(V[2]--V[3]);
+
+    draw(V[3]--point(p,4));
+    draw(V[3]--point(p,1));
+
+    dot(p);
+    dot(V);
+  \end{asy}
+\end{wrapfigure}
+
+\begin{solution}
+  Suppose it is possible. Just as in \hyperlink{Combinatorial Geometry-8}{Example 8}, consider \(l\).
+
+  Take a point inside one of the triangles and draw a ray parallel to \(l\). Introduce the notion of the \textit{parity of a ray}, meaning the parity of the number of segments that the ray described above intersects (a ray has no parity if a marked point lies on it).
+
+  \textbf{Claim 1:} The \textit{parity of the ray} does not change within a triangle.
+
+  Indeed, as the point moves, the number of segments that the ray intersects changes only when the ray passes through a marked point; but since we assumed that an even number of segments emanate from it, the number of segments that now emanate ``on the other side'' has the same parity.
+
+  Now we can forget about rays and introduce the notion of the \textit{parity of a triangle}.
+
+  \textbf{Claim 2:} Two triangles sharing a side have different \textit{parities}.
+
+  When the ray crosses the common side, it changes its \textit{parity}, and by \textbf{claim 1} it stays changed.
+
+  \textbf{Claim 3:} The triangles adjacent to the sides of the square are \textit{odd}.
+
+  Just consider a point close to a vertex of the square: its ray intersects an odd number of segments.
+
+  Let there be \(a\) even triangles; then together they have \(3a\) sides.
+
+  \textbf{Claim 2} implies that all these sides are sides of \textit{odd triangles}, and \textbf{claim 3} implies that the odd triangles must have \(4\) more sides. Therefore together they have \(3a+4\) sides, which contradicts divisibility by \(3\).
+\end{solution}
+
+
+\begin{solution}
+  Let us prove the problem in the general case:
+
+  \textit{If \(n\geqslant4\) lines are drawn so that no two are parallel and no \(3\) pass through one point, then among the regions into which they cut the plane there are at least \(\ceil{\frac{2n-2}{3}}\) triangles.}
+
+  Consider the intersection points of the lines. Let us prove that there are at most two lines with respect to which all these points lie on one side.
+
+  \begin{wrapfigure}[8]{r}{0.25\linewidth}
+    \centering
+    \vspace{-1em}
+    \begin{asy}
+      import geometry;
+      size(3cm);
+      pair A=(0,0), B=(1,3), C=(3,0), I=incenter(A,B,C);
+      line l=line((2,1),(2,2));
+      pair M=intersectionpoint(l, line(A,B));
+
+      draw(line(A,B));
+      draw(line(B,C));
+      draw(line(A,C));
+      draw(l);
+
+      dot("\(A\)", A, 2*dir(I--A));
+      dot("\(B\)", B, 2*dir(I--B));
+      dot("\(C\)", C, 2*dir(I--C));
+      dot("\(M\)", M, W);
+    \end{asy}
+  \end{wrapfigure}
+
+  Suppose there are at least \(3\) of them; then they cut off a triangle \(ABC\) in the plane. Consider a fourth line. It intersects at least one side on its extension, WLOG side \(AB\) beyond the point \(B\) at \(M\), as in the figure on the right. But \(A\) and \(M\) lie in different half-planes with respect to the line \(BC\), a contradiction.
+
+  Clearly, the point closest to a line is a vertex of a triangle adjacent to it, so for each of the \(n-2\) lines there is at least one triangle on each side. There are also two triangles from the lines that have the property above; since each triangle is counted at most three times, the total number of triangles is at least: \[\ceil{\frac{2\cdot(n-2)+2}{3}}=\ceil{\frac{2n-2}{3}}=\ceil{\frac{2\cdot3000-2}{3}}=\ceil{1999\frac{1}{3}}=2000\]
+\end{solution}
+
+\begin{wrapfigure}[7]{r}{0.25\linewidth}
+  \centering
+  \vspace{-1em}
+  \begin{asy}
+    import geometry;
+    size(3cm);
+    currentcoordsys=cartesiansystem((0,0),(1,0),dir(60));
+
+    for (int i=0; i<5; ++i){
+      for (int j=0; j<5-i; ++j){
+        draw(locate((i,j))--locate((i,j+1))--locate((i+1,j))--cycle);}}
+  \end{asy}
+\end{wrapfigure}
+
+\begin{solution}
+  Note that there are \(3\) kinds of rhombi, and rotating the whole picture by \(120^{\circ}\) about the center of the triangle does not change it, while rhombi of one kind go to rhombi of the next kind; so it suffices to count rhombi of one kind and multiply by \(3\).
+  
+  If we number the rows from \(1\) to \(k\), then the \(i\)-th row contains \(2i-1\) triangles. By a well-known problem, their total number is \(k^{2}\), i.e.\ \(k=n\).
+
+  We count the horizontal rhombi row by row. \textbf{The number of rhombi made of 2 triangles in a row equals} the row number\(-1\), and for the \textbf{larger rhombi} it is the row number\(-3\). Let us compute the answer: \begin{multline*}
+    \left\{\begin{aligned}
+      m &=3\cdot(1+2+\ldots+(n-1))=\frac{3\cdot(n-1)n}{2} \\
+      d &=3\cdot(1+2+\ldots+(n-3))=\frac{3\cdot(n-3)(n-2)}{2}
+    \end{aligned}\right. \Rightarrow \\
+    \Rightarrow m-d=\frac{3\cdot((n^{2}-n)-(n^{2}-5n+6))}{2}=\boxed{6n-9}
+  \end{multline*}
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \[\begin{cases}
+    36, & n=2 \\
+    30, & n=3 \\
+    6n, & n\geqslant4
+  \end{cases}\]
+
+  First, let us try to understand the maximum number of sides that can be \textit{seen} from one point. This will immediately free us from the strange \textit{visibility} condition. Since the polygon is \textbf{regular}, if one can see some \(k\) sides, then one can see any \(k\) similarly placed sides -- one just needs to rotate the picture; so we no longer need to think about points and can look directly at sets of consecutive sides.
+
+  Denote the sides of \(P\) by \(s_{1},\, s_{2},\, \ldots,\, s_{n-1},\, s_{n},\, s_{n+1},\, \ldots,\, s_{2n-1},\, s_{2n}.\)
+
+  \begin{wrapfigure}[8]{r}{0.25\linewidth}
+    \centering
+    \vspace{-1em}
+    \begin{asy}
+      import geometry;
+      size(3cm);
+      path p=rotate(22.5)*polygon(8);
+      pair[] P;
+      for(int i=0; i<4; ++i){
+        P[i]=(point(p,i+1)+point(p,i+2))/2;}
+      pair X=(0,5);
+
+      draw((-1,-1)--(-1,1.5)--(1,1.5)--(1,-1)--cycle, invisible);
+      for(pair O:P){
+        clipdraw(X--O, arrow=ArcArrow(SimpleHead, position=0.9));}
+      draw(p);
+    \end{asy}
+  \end{wrapfigure}
+
+  The region from which the side \(s_{i}\) is \textit{visible} is the half-plane cut off by the line \(s_{i}\); therefore \(s_{1}\) and \(s_{n+1}\) cannot be visible from a point at the same time, because \(s_{1} \parallel s_{n+1}\), and hence there is no part of the plane belonging to both regions of \textit{visibility}, so to speak. Therefore at most \(n\) sides are visible from a point.
+
+  And the figure shows that the bound \(n\) is attained: one should take a point high enough (or, as described in the previous paragraph, in the part of the plane bounded by the lines \(s_{1}\) and \(s_{n}\)).
+
+  Now the \textit{visibility} condition can be read as:
+
+  \textit{Any \(n\) consecutive sides contain at most two colors.}
+
+  For \(n=2: P\) is a square, at most two sides are visible, and they can have at most \(2\) different colors; hence any coloring using all \(3\) colors works.
+
+  \textbf{Number of ways to choose two sides of the same color:} \[\binom{4}{2}=\frac{4!}{(4-2)!\cdot2!}=6\]
+
+  The remaining two sides have different colors, so there are only \(2\) options there, and we multiply the first quantity by \(3\), the number of colors: \[3\cdot\binom{4}{2}\cdot2=3\cdot6\cdot2=\boxed{36}\]
+
+
+  \(n=3:\) Since all \(3\) colors are known to be used, there is a vertex at which sides of different colors meet. WLOG these sides are \(s_{6}\) and \(s_{1}\); then only the sides \(s_{3}\) and \(s_{4}\) can have the third color. So \(2\) cases remain: \begin{enumerate}
+    \item \(s_{3}\) and \(s_{4}\) have the third color.
+    \item Exactly one of them has the third color.
+  \end{enumerate}
+
+  \begin{wrapfigure}{r}{0.25\linewidth}
+    \centering
+    \vspace{-1em}
+    \begin{asy}
+      size(3cm);
+      defaultpen(1bp);
+      pen[] col={blue, green, red};
+
+      for(int i=0; i<6; ++i){
+        draw(dir(180-60*i)--dir(180-60*(i+1)), col[floor(i/2)%3]);
+        
+        label("\(s_{"+string(i+1)+"}\)", dir(180-60*(i+1))--dir(180-60*i));}
+    \end{asy}
+  \end{wrapfigure}
+
+  \textbf{Case 1:} \(s_{2}\) must have the same color as \(s_{1}\) (if we consider the sides from \(s_{1}\) to \(s_{3}\)), and similarly \(s_{5}\) has the same color as \(s_{6}\). To count this, take one side as the \textit{start}:
+
+  \textbf{Number of different permutations of three colors:} \(3!\)
+
+  And the \textit{start} can be at an even-numbered or an odd-numbered vertex, so in total: \[2\cdot3!=2\cdot6=12\]
+
+  \begin{wrapfigure}{r}{0.25\linewidth}
+    \centering
+    \vspace{-1em}
+    \begin{asy}
+      size(3cm);
+      defaultpen(1bp);
+      pen[] col={blue, green, red};
+
+      for(int i=0; i<6; ++i){
+        int rem(int i){
+          if(i%3==2){
+            return ceil(i/3);}
+          else{
+            return 0;}}
+        draw(dir(180-60*i)--dir(180-60*(i+1)), col[rem(i)]);
+        
+        label("\(s_{"+string(i+1)+"}\)", dir(180-60*(i+1))--dir(180-60*i));}
+    \end{asy}
+  \end{wrapfigure}
+
+  \textbf{Case 2:} WLOG \(s_{3}\) has the third color; then, as in \textbf{case 1}, \(s_{2}\) must have the color of \(s_{1}\), and since \(s_{4}\) does not have the third color, it must too (if we consider the sides from \(s_{2}\) to \(s_{4}\)), and similarly \(s_{5}\). So there are two opposite sides of different colors (call them \textit{poles}), and all the others are painted in the remaining color.
+
+  \textbf{Number of ways to choose the \textit{poles}:} \(3\)
+
+  \textbf{Number of ways to color the \textit{poles}:} \(A_{3}^{2}\)
+
+  The rest is colored automatically: \[3 \cdot A_{3}^{2}=3\cdot\frac{3!}{(3-2)!}=3\cdot6=18\]
+
+  \textbf{Total:} \(12+18=\boxed{30}\)
+
+  \(n\geqslant4:\) Everything is the same as for \(n=3\), except that the first case is impossible: then \(s_{2},\ldots,s_{n-1}\) have the color of \(s_{1}\), and \(s_{n+2},\ldots,s_{2n-1}\) have the color of \(s_{2n}\), and among the \(n\) sides from \(s_{n-1}\) to \(s_{2n-2}\) all three colors occur. In the second case the \textit{poles} can be chosen in \(n\) ways and colored in \(A_{3}^{2}=6\) ways, so the answer is: \(\boxed{6n}\)
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Combinatorial Geometry},title={Sources}]
+
+\end{document}

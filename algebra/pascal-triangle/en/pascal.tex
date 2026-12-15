@@ -1,0 +1,339 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\definecolor{V}{RGB}{54, 60, 124}
+\definecolor{O}{RGB}{238, 123, 96}
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[RO,LE]{Easy to Learn}
+\fancyhead[C]{\thepage}
+\fancyfoot{}
+
+\parindent=0pt
+
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Pascal's Triangle}{Galberg Yaroslav, Kim Denis}
+
+\begin{quote}[Blaise Pascal]
+“If God does not exist and I believe in Him, I lose nothing. But if God exists and I do not believe in Him, I lose everything.”
+\end{quote}
+
+\EtoLcover{blez-pixel.png}
+
+\bigskip
+
+Surely at least once in your life you have come across a phrase like \textbf{“Pascal's Triangle”}, and even if you haven't, that's no big deal. So what is this wonder triangle? 
+That is exactly what we will try to tell you about today.
+
+\bigskip
+
+
+First, it is worth asking: who is this Pascal of yours anyway, and why is the triangle \textbf{his}? My dear friend, the person we are talking about is a great scientist whose discoveries left their mark on many areas of science,
+and especially on mathematics. There he proved himself one of the founders of probability theory and combinatorics. It was he, together with the no less great \textbf{Pierre de Fermat}, who first laid the foundations of computing probabilities~--- a science without which today it is impossible to imagine 
+statistics, economics, or artificial intelligence.
+
+\begin{fact}
+    Pascal's triangle appeared thousands of years before Pascal himself~--- in various cultures,
+    independently of one another. For example, in the Islamic world such a construction was described in his time by Omar Khayyam, which is why in Iran the triangle is named after him. In 1654 Blaise Pascal wrote the treatise
+    \textbf{“Traité du triangle arithmétique”}(“Treatise on the Arithmetical Triangle”). It was after the publication of this work that the triangle became widely known
+    in Europe and came to be associated with his name.
+\end{fact}
+
+\medskip
+
+\textbf{Definition.} Pascal's triangle is an infinite table of triangular shape. In this triangle there are ones at the apex  and along the sides, and every other number is equal to the sum of the two
+numbers located above it. 
+
+\begin{figure}
+    \centering 
+    \begin{asy}
+      unitsize(1mm);
+      int N=10; real dx=8.4, dy=5.4;
+      for(int n=0; n<=N; ++n){
+        int c=1;
+        for(int k=0; k<=n; ++k){
+          label("$"+string(c)+"$", ((k-n/2)*dx, -n*dy));
+          c=c*(n-k)#(k+1);
+        }
+      }
+    \end{asy} 
+    \captionof{figure}{Pascal's triangle}
+\end{figure}
+
+\begin{note}
+    For convenience, the elements in each row of Pascal's triangle are numbered starting from 0, just like the rows themselves.
+\end{note}
+
+Pascal's triangle is incredibly closely connected to the previous chapter, namely to binomial coefficients. We will now show you some of its countless properties.
+
+\medskip
+
+\textbf{Property 1.} Every number in Pascal's triangle is a binomial coefficient. The number in the \(n\)-th row at the \(k\)-th position is equal to \(\binom{n}{k}\).
+
+\medskip
+
+\textbf{Proof.} It is easy to see that this property holds for the first few rows. For each subsequent row the property holds, since every number is the sum of the two 
+numbers located above it, which is equivalent to one of the properties of binomial coefficients:
+
+\begin{center}
+    \(\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}\)
+\end{center}
+
+Let us look at this property graphically, so that everything falls into place:
+
+\[
+\setlength{\arraycolsep}{1pt}
+\begin{array}{ccccccccccc}
+    &&&&& \binom{0}{0} &&&& \\
+    &&&& \binom{1}{0} && \binom{1}{1} &&& \\
+    &&& \binom{2}{0} && \binom{2}{1} && \binom{2}{2} && \\
+    && \binom{3}{0} && \binom{3}{1} && \binom{3}{2} && \binom{3}{3} & \\
+    & \binom{4}{0} && \binom{4}{1} && \binom{4}{2} && \binom{4}{3} && \binom{4}{4} \\
+    \binom{5}{0} && \binom{5}{1} && \binom{5}{2} && \binom{5}{3} && \binom{5}{4} && \binom{5}{5}
+\end{array}
+\]
+
+\bigskip
+
+So we have proved this very important property. In the future it will help us solve more than one problem, but before that let us look at other properties.
+
+\medskip
+
+\textbf{Property 2.} The numbers in each row are \textbf{symmetric} about its center.
+
+\medskip
+
+\textbf{Proof.} It is easy to see that the elements of the \(n\)-th row are the binomial coefficients of the expansion of \((a+b)^n\). Therefore this property is equivalent to the property \(\binom{n}{k} = \binom{n}{n-k}\),
+which proves the symmetry we need.
+
+\medskip
+
+\textbf{Property 3.} The sum of the numbers in the \(n\)-th row equals \(2^n\).
+
+\medskip
+
+\textbf{Proof.} Recall that the elements of the \(n\)-th row are the binomial coefficients of the expansion of \((a+b)^n\). Therefore this property is equivalent to the following one:
+
+\begin{center}
+    \(\binom{n}{0} + \binom{n}{1} + ... + \binom{n}{n} = 2^n\)
+\end{center}
+
+\medskip
+
+\textbf{Property 4.} Each number equals the number of ways to get from the apex of the triangle to that element, moving through other elements of the triangle only diagonally downward.
+
+\medskip
+
+\textbf{Proof.} Note that the statement is true for the first two rows of Pascal's triangle: the apex of the triangle corresponds to a single path (the apex itself), and the numbers of the second row are equal to 1, that is, each of them can be reached in only one way.\\
+Since every number in the triangle equals the sum of the two numbers above it, the number of ways to reach this number equals the sum of the numbers of ways to reach each of the two numbers above it.
+Thus, if the statement is true for the previous row, it is true for the current one as well, and hence it is true for all numbers of Pascal's triangle.
+
+\problems
+
+\medskip
+
+\begin{problem}
+    Does the number 2022 appear in Pascal's triangle?
+\end{problem}
+
+\medskip
+
+\begin{problem}[Alfutova, Ustinov 02.075]
+    In how many ways can one read the word “KVADRAT” by moving through the letters of the given table?
+
+    \[
+    \setlength{\arraycolsep}{2pt}
+    \begin{array}{ccccccccccccccc}
+        &&&&&& \textbf{K} &&&&&&\\
+        &&&&& \textbf{V} && \textbf{V} &&&&&\\
+        &&&& \textbf{A} && \textbf{A} && \textbf{A} &&&&\\
+        &&& \textbf{D} && \textbf{D} && \textbf{D} && \textbf{D} &&&\\
+        && \textbf{R} && \textbf{R} && \textbf{R} && \textbf{R} && \textbf{R} &&\\
+        & \textbf{A} && \textbf{A} && \textbf{A} && \textbf{A} && \textbf{A} && \textbf{A} &\\
+        \textbf{T} && \textbf{T} && \textbf{T} && \textbf{T} && \textbf{T} && \textbf{T} && \textbf{T}
+    \end{array}
+    \]
+\end{problem}
+
+\medskip
+
+\begin{problem}[Alfutova, Ustinov 02.078b]
+    Compute the sum:
+
+    \begin{center}
+        \(\binom{n}{0} - \binom{n}{1} + \binom{n}{2} - \binom{n}{3} + \ldots\)
+    \end{center}
+\end{problem}
+
+\medskip
+
+\begin{problem}[Alfutova, Ustinov 02.077]
+    For which values of \(n\) are all the coefficients in the expansion of \((a+b)^n\) odd?
+\end{problem}
+
+\medskip
+
+\begin{problem}[Alfutova, Ustinov 03.129]
+    Prove that the sums of the numbers on the diagonals of Pascal's triangle (as shown in the figure below) are equal to the Fibonacci numbers:
+    \begin{center}
+        \begin{asy}
+          unitsize(1mm);
+          int N=10; real dx=8.6, dy=5.4;
+          pair P(int n, int k){ return ((k-n/2)*dx, -n*dy); }
+          int binom(int n, int k){ int c=1; for(int i=0; i<k; ++i) c=c*(n-i)#(i+1); return c; }
+          for(int n=0; n<=N; ++n)
+            for(int k=0; k<=n; ++k)
+              label("$"+string(binom(n,k))+"$", P(n,k));
+          int a=1, b=1;
+          for(int s=0; s<=N; ++s){
+            int km=s#2;
+            pair A=P(s,0), B=P(s-km,km);
+            pair u=unit((1.5*dx,dy));
+            draw((A-2.2*dx*u)--(B+1.2*dx*u), O+0.6bp);
+            label("$"+string(a)+"$", A-2.2*dx*u, W, O);
+            int t=a+b; a=b; b=t;
+          }
+        \end{asy} 
+    \end{center}
+\end{problem}
+
+\Square
+
+\solutions
+
+\medskip
+
+\begin{solution}
+    Note that \(2022 = \binom{2022}{1}\). And since Pascal's triangle contains all possible binomial coefficients, 2022 appears in it as well.
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Note that these letters form Pascal's triangle. Since our problem reduces to counting the number of all possible paths from the letter K to the letters T, by
+    \textbf{property 3} and \textbf{property 4} this number equals the sum of the numbers in row 6, that is, \(2^6 = 64\).
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Let us prove that the answer is 0. Recall \textbf{property 1} and the fact that every element of Pascal's triangle equals the sum of the two above it. Then:
+
+    \[
+    \begin{array}{c}
+        \binom{n-2}{0} \ \cdots \ \binom{n-2}{n-2} \\[6pt]
+        \binom{n-1}{0} \ \binom{n-1}{1} \ \cdots \ \binom{n-1}{n-2} \ \binom{n-1}{n-1} \\[6pt]
+        \binom{n}{0} \hspace{8pt} \binom{n}{1} \hspace{14pt} \binom{n}{2} \hspace{8pt} \cdots \ \binom{n}{n-2} \ \binom{n}{n-1} \ \binom{n}{n}
+    \end{array}
+    \]
+
+    Consider the \((n-1)\)-th and \(n\)-th rows of Pascal's triangle. Note that each element of the \((n-1)\)-th row contributes to exactly two elements of the next row (and these are adjacent). 
+    This means that it contributes equally to the sums \(\binom{n}{0} + \binom{n}{2} + \binom{n}{4} + ... \) and \(\binom{n}{1} + \binom{n}{3} + \binom{n}{5} + ...\),
+    hence they are equal, and their difference is 0.
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Our task is to find a row of Pascal's triangle that contains only odd numbers. Suppose such a row exists. Then in the next row all numbers are even, except for the ones at the edges.
+    Let us call such a row good. Then its expansion (for convenience of notation we write it this way)
+    
+    \begin{center}
+        \((x+1)^{n} = x^n + 1 + 2f(x)\), 
+    \end{center}
+    where
+    \begin{center}
+        \(2f(x) = 2a_{n-1}x^{n-1} + ... + 2a_1x^1\)
+    \end{center}
+
+    and each \(2a_i\) corresponds to its own even binomial coefficient.\\
+    Let us square \((x+1)^{n}\):
+    
+    \begin{center}
+        \((x+1)^{2n} = (x^n + 1 + 2f(x))^2 = x^{2n} + 1 + 4f(x)^2 + 2x^n + 4f(x) + 4x^nf(x) =\)\\[8pt]
+        \(x^{2n} + 1 + 2(2x^nf(x) + 2f(x)^2 + x^n +2f(x)) = x^{2n} + 1 + 2g(x)\),
+    \end{center}
+
+    which means that all coefficients of \(2g(x)\) are also even. Consequently, row \(2n\) is also good. Note that row number 2 of Pascal's triangle is also good. From the fact proved above it follows that all rows of the form \(2^k\) are good.
+    By the way Pascal's triangle is constructed, in row \(2^k-1\) all numbers are odd, which is exactly what we need.
+
+    \smallskip
+
+    Now let us prove that there are no other such rows:\\
+    Row \(n\) (\(n = 2^k\)) contains \(n-1\) consecutive even numbers. Therefore, in row \((n+1)\) below it there are \(n-2\) consecutive even numbers, in row \((n+2)\) there are \(n-3\) even numbers, ..., in row \((2n-2)\) there is 1 even number. 
+    Thus, every row with number from \(2^k\) to \(2^{k+1}-2\) contains even numbers. Hence the rows consisting only of odd numbers have the form \(2^k-1\).
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    \[
+    \setlength{\arraycolsep}{1pt}
+    \begin{array}{ccccccccccc}
+        &&&&& \textcolor{red}{\binom{0}{0}} &&&& \\
+        &&&& \textcolor{orange}{\binom{1}{0}} && \textcolor{Yd}{\binom{1}{1}} &&& \\
+        &&& \textcolor{Yd}{\binom{2}{0}} && \textcolor{green}{\binom{2}{1}} && \textcolor{blue}{\binom{2}{2}} && \\
+        && \textcolor{green}{\binom{3}{0}} && \textcolor{blue}{\binom{3}{1}} && \textcolor{violet}{\binom{3}{2}} && \binom{3}{3} & \\
+        & \textcolor{blue}{\binom{4}{0}} && \textcolor{violet}{\binom{4}{1}} && \binom{4}{2} && \binom{4}{3} && \binom{4}{4} \\
+        \textcolor{violet}{\binom{5}{0}} && \binom{5}{1} && \binom{5}{2} && \binom{5}{3} && \binom{5}{4} && \binom{5}{5}
+    \end{array}
+    \]
+
+    \medskip
+
+    Note that 
+
+    \begin{center}
+        \(F_0 = \binom{0}{0}\), \(F_1 = \binom{1}{0}\), \(F_2 = \binom{2}{0} + \binom{1}{1}\), ... , \(F_{2k-1} = \displaystyle \sum_{i=0}^{k-1} \textstyle \binom{(2k-1)-i}{i}\), 
+        \(F_{2k} = \displaystyle \sum_{i=0}^{k} \textstyle \binom{2k-i}{i}\)
+    \end{center}
+
+    We use mathematical induction to prove:
+
+    \begin{center}
+        \(F_n = F_{n-1} + F_{n-2}\)
+    \end{center}
+
+    \textbf{Base case:} For \(n \leq 2\) it holds.
+
+    \textbf{Inductive step:}
+    Suppose that for \(n \leq 2k\) the following holds:
+
+    \begin{center}
+        \(F_n = F_{n-1} + F_{n-2}\)
+    \end{center}
+    
+    Let us prove the statement for \(n = 2k+1\) and \(n = 2k+2\).
+
+    \medskip
+
+    Case 1: \(n = 2k+1\)
+
+    \begin{center}
+        \(F_{2k+1} = \displaystyle \sum_{i=0}^{k} \textstyle \binom{(2k+1)-i}{i} = \binom{2k+1}{0} + \binom{2k}{1} + ... + \binom{k+1}{k} =
+        \binom{2k}{0} + (\binom{2k-1}{0} + \binom{2k-1}{1}) + ... + (\binom{k}{k-1} + \binom{k}{k}) = 
+        (\binom{2k}{0} + \binom{2k-1}{1} + ... + \binom{k}{k}) + (\binom{2k-1}{0} +  ... + \binom{k}{k-1}) = F_{2k} + F_{2k-1}\)
+    \end{center}
+
+    \medskip
+
+    Case 2: \(n = 2k+2\)
+
+    \begin{center}
+        \(F_{2k+2} = \displaystyle \sum_{i=0}^{k+1} \textstyle \binom{(2k+2)-i}{i} = \binom{2k+2}{0} + \binom{2k+1}{1} + ... + \binom{k+2}{k} + \binom{k+1}{k+1} =
+        \binom{2k+1}{0} + (\binom{2k}{0} + \binom{2k}{1}) + ... + (\binom{k+1}{k-1} + \binom{k+1}{k}) + \binom{k}{k}=\) \\[8pt]
+        \((\binom{2k+1}{0} + \binom{2k}{1} + ... + \binom{k+1}{k}) + (\binom{2k}{0} +  ... + \binom{k+1}{k-1} + \binom{k}{k}) = F_{2k+1} + F_{2k}\)
+    \end{center}
+
+    Thus, if the statement holds for the \((n-1)\)-th and \((n-2)\)-th diagonals, then it holds for the \(n\)-th and \((n+1)\)-th diagonals. Consequently, the sums of the numbers on the diagonals of Pascal's triangle are equal to the Fibonacci numbers.
+\end{solution}
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Pascal},title={Sources}]
+
+\end{document}

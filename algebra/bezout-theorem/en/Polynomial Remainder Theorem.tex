@@ -1,0 +1,186 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Bézout's Theorem}{}
+
+\begin{quote}[R.~Descartes, “La Géométrie”, 1637]
+  \ldots the sum of an equation can be divided by the unknown minus the value of one of the true roots\ldots
+\end{quote}
+\begin{quote}[A.~Conan Doyle, “The Sign of the Four”]
+  How often have I said to you that when you have eliminated the impossible, whatever remains, however improbable, must be the truth?
+\end{quote}
+
+Olympiads often feature equations of the form: \[a_{n}x^{n}+a_{n-1}x^{n-1}+\ldots+a_{1}x+a_{0}=0\]
+Let us examine them more closely, so that readers can see them in all their beauty. 
+
+\begin{theorem}{Rational Root Theorem}{Rational Root Theorem}
+  Let all the coefficients \(a_{n},\,a_{n-1},\,\ldots,\,a_{0}\) be integers, and let the irreducible fraction \(\frac{p}{q}\) be a root of this equation. Then \(a_{0}\) is divisible by \(p\), and \(a_{n}\) is divisible by \(q\).
+\end{theorem}
+
+Substitute \(x=\frac{p}{q}\) into the equation. We get \[a_{n}p^{n}+a_{n-1}p^{n-1}q+\ldots+a_{1}pq^{n-1}+a_{0}q^{n}=0\]
+The factor \(p\) appears in every term except the last one. But then the last term is also divisible by \(p\), since it equals the sum of the other terms (with a \(-\) sign). Since \(\frac{p}{q}\) is irreducible, no factor of \(p\) can be a divisor of \(q\). Hence, for the last term \(a_{0}q^{n}\) to be divisible by \(p\), the constant term \(a_{0}\) must be divisible by \(p\). The first statement of the theorem is proved. The second is proved similarly.
+
+Using this theorem, we can find all rational roots of any equation with integer coefficients. We make a list of the divisors of \(a_{0}\) and of \(a_{n}\), and go through all fractions \(\frac{p}{q}\), where \(p\) is a number from the first list and \(q\) is a number from the second list.
+
+
+\example
+
+\hspace{2mm} Find all roots of the equation \(x^{3}-2x+1=0\).
+
+By the \hyperlink{Rational Root Theorem}{previous theorem}, if this equation has rational roots at all, they can only be \(1\) or \(-1\). Checking, we see that \(1\) is indeed a root:
+
+\begin{center}
+  \begin{tabular}{l|c}
+    \(x^{3}-2x+1\) & \(x-1\) \\ \cline{2-2}
+    \(x^{3}-x^{2}\) & \(x^{2}+x-1\) \\ \cline{1-1}
+    \(\hspace{5mm} x^{2}-2x+1\) & \\
+    \(\hspace{5mm} x^{2}-x\) & \\ \cline{1-1}
+    \(\hspace{10mm} -x+1\) & \\
+    \(\hspace{10mm}  -x+1\) & \\ \cline{1-1}
+    \(\hspace{16mm} 0\)
+  \end{tabular}
+\end{center}
+
+Therefore \[x^{3}-2x+1=(x-1)(x^{2}+x-1)\] and finding the roots of \(x^{2}+x-1\) will not be difficult. 
+
+\begin{fact}
+  When a polynomial is divided with remainder by an expression \(x-a\), where \(a\) is any real constant, the remainder must always be a number.
+\end{fact}
+
+Let us move on to the general case: the long-awaited \textbf{Bézout's Theorem} (in English sources usually called the Polynomial Remainder Theorem) describes the remainders.
+
+\begin{theorem}{Polynomial Remainder Theorem}{Bézout's Theorem}
+  The remainder when a polynomial \(P(x)\) is divided by \(x-c\) equals \(P(c)\).
+\end{theorem}
+
+Suppose that dividing \(P(x)\) by \(x-c\) gives the remainder \(r\): \[P(x)=(x-c)Q(x)+r\]
+Substituting \(x=c\) here, we arrive at the equality \(P(c)=r\).
+
+\begin{theorem}{Polynomial Remainder Theorem Corollary}{Integer Bézout's Theorem}
+  For any polynomial \(P(x)\) with integer coefficients and any distinct integers \(a\) and \(b\), the number \(P(a)-P(b)\) is divisible by \(a-b\).
+\end{theorem}
+
+The difference  \(P(a)-P(b)\) is a sum of expressions of the form \(a_{k}(a^{k}-b^{k})\): \[P(a)-P(b)=a_{n}(a^{n}-b^{n})+a_{n-1}(a^{n-1}-b^{n-1})+\ldots+a_{1}(a-b)\]
+Each of these expressions is divisible by \(a-b\), so \(P(a)-P(b)\) is divisible by \(a-b\) as well.
+
+\problems
+
+\begin{problem}[problems.ru 35562]
+  Prove that there is no polynomial \(P(x)\) with integer coefficients such that \(P(6)=5\) and \(P(14)=9\).
+\end{problem}
+
+\begin{problem}[Lomonosov Tournament 2001/10-11/5]
+  All coefficients of a polynomial \(P(x)\) are integers. It is known that \(P(1)=1\) and that \(P(n)=0\) for some positive integer \(n\). Find \(n\).
+\end{problem}
+
+\begin{problem}[Alfutova, Ustinov 06.045]
+  For which value of \(a\) is the polynomial \(P(x)=x^{1000}+ax^{2}+9\) divisible by \(x+1\)?
+\end{problem}
+
+\begin{problem}[Tournament of Towns Spring 2014/10-11/4]
+  A polynomial of degree twenty with integer coefficients is given. All points with integer coordinates whose ordinates are not less than \(0\) and not greater than \(10\) are marked on the plane. What is the largest number of marked points that can lie on the graph of this polynomial?
+\end{problem}
+
+\begin{problem}[Moscow Mathematical Regatta 2016-17/11/4/1]
+  A polynomial \(f(x)=x^{4}+ax^{3}+bx^{2}+cx\) is given. It is known that each of the equations \(f(x)=1\) and \(f(x)=2\) has four roots. Prove that if the roots of the first equation satisfy \(x_{1}+x_{2}=x_{3}+x_{4}\), then the roots of the second equation satisfy the analogous equality.
+\end{problem}
+
+\begin{problem}[MMO 1973/9/3]
+  A polynomial with integer coefficients is given. At three integer points it takes the value \(2\). Prove that it does not take the value \(3\) at any integer point.
+\end{problem}
+
+\begin{problem}[MMO 1973/10/3]
+  A polynomial \(P(x)\) with integer coefficients takes the values \(1,\,2\) and \(3\) at some integers \(x\). Prove that there is at most one integer \(x\) at which the value of this polynomial equals \(5\).
+\end{problem}
+
+\begin{problem}[All-Russian Olympiad 2001/10/5]
+  The polynomial \(P(x)=x^{3}+ax^{2}+bx+c\) has three distinct real roots, and the polynomial \(P(Q(x))\), where \(Q(x)=x^{2}+x+2001\), has no real roots. Prove that \(P(2001)>\frac{1}{64}\).
+\end{problem}
+
+\begin{problem}[All-Russian Olympiad 2001/9/2]
+  Two polynomials \(P(x)=x^{4}+ax^{3}+bx^{2}+cx+d\) and \(Q(x)=x^{2}+px+q\) take negative values on some interval \(I\) of length greater than \(2\), and are nonnegative outside \(I\). Prove that there exists a point \(x_{0}\) such that \(P(x_{0})<Q(x_{0})\).
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  If there existed a polynomial \(P(x)\) as in the statement of the problem, then by the \hyperlink{Polynomial Remainder Theorem Corollary}{integer Bézout's Theorem} the difference \(P(14)-P(6)=9-5=4\) would be divisible by \(14-6=8\), which is false.
+\end{solution}
+
+\begin{solution}
+  By \hyperlink{Polynomial Remainder Theorem Corollary}{Bézout's Theorem for integer polynomials}: \[n-1 \mid P(n)-P(1)=-1 \Rightarrow n-1=\pm1 \Rightarrow \boxed{n=2}\]
+\end{solution}
+
+\begin{solution}
+  By \hyperlink{Polynomial Remainder Theorem}{Bézout's Theorem}: \[0=P(-1)=1+a+9=a+10 \Rightarrow \boxed{a=-10}\]
+\end{solution}
+
+\begin{solution}
+  \textbf{Bound:} Suppose there exist such a polynomial \(P(x)\) and twenty-one points with abscissas \(x_{1}<\ldots<x_{21}\). By \hyperlink{Polynomial Remainder Theorem Corollary}{Bézout's Theorem for integer polynomials}: \[11 \leqslant x_{21}-x_{i} \mid |P(x_{21})-P(x_{i})| \leqslant 10\] for all \(i\) from \(1\) to \(10\). Hence \(P(x_{21})-P(x_{i})=0\).
+  
+  Considering \(x_{k}\) and \(x_{1}\) similarly, where  \(12 \leqslant k \leqslant 21\),  we finally obtain \[P(x_{i})=P(x_{21})=P(x_{1})=P(x_{k})=C\]
+  Therefore we know \(20\) roots of the polynomial \(P(x)-C\) of degree \(20\), so by \hyperlink{Polynomial Remainder Theorem}{Bézout's Theorem}: \[P(x)-C=a(x-x_{1})\ldots(x-x_{10})(x-x_{12})\ldots(x-x_{21})\] where \(a\) is the leading coefficient of \(P(x)\), hence \[|P(x_{11})-C|\geqslant10\cdot9\cdot\ldots\cdot1\cdot1\cdot\ldots\cdot9\cdot10>10 \Contradiction\]
+  \textbf{Example:}  \(P(x)=x(x-1)(x-2)\ldots(x-19)\)
+\end{solution}
+
+
+\begin{solution}
+  Let \(x_{1}+x_{2}=x_{3}+x_{4}=m\); then by \hyperlink{Polynomial Remainder Theorem}{Bézout's Theorem}: \[f(x)-1=(x-x_{1})(x-x_{2})(x-x_{3})(x-x_{4})=(x^{2}-mx+x_{1}x_{2})(x^{2}-mx+x_{3}x_{4})\]
+  The equation \(f(x)=2\) can be written as \begin{align*}
+    (x^{2}-mx+x_{1}x_{2})(x^{2}-mx+x_{3}x_{4}) &=1 \\
+    y=x^{2}-mx\Rightarrow(y+x_{1}x_{2})(y+x_{3}x_{4}) &=1
+  \end{align*}
+  Since the equation \(f(x)=2\) has \(4\) roots in \(x\), the equation above must have \(2\) roots  in \(y\) (say \(y_{1}\) and \(y_{2}\)), so the \(x\)'s are solutions of the equations: \[\left[\begin{aligned}
+    & x^{2}-mx=y_{1} \\
+    & x^{2}-mx=y_{2}
+  \end{aligned}\right.\]
+  But in each of these equations the sum of the roots equals \(m\), so the required equality holds.
+\end{solution}
+
+\begin{solution}
+  Let \(P(x)\) be our polynomial. Suppose that \(P(a_{1})=P(a_{2})=P(a_{3})=2\) and \(P(b)=3\), where \(a_{1},\,a_{2},\,a_{3}\) and \(b\) are distinct integers; then by the \hyperlink{Polynomial Remainder Theorem Corollary}{integer Bézout's Theorem}: \[b-a_{i} \mid P(b)-P(a_{i})=3-2=1 \Rightarrow |b-a_{i}|=1\] since the number one has only \(2\) distinct divisors, some of the \(a_i\) must be equal \(\Contradiction\).
+\end{solution}
+
+\begin{solution}
+  Let \(P(x_{1})=1,\,P(x_{2})=2,\,P(x_{3})=3\), where \(x_{1},\,x_{2}\) and \(x_{3}\) are integers; then by the \hyperlink{Polynomial Remainder Theorem Corollary}{integer Bézout's Theorem}: \[x_{i+1}-x_{i} \mid P(x_{i+1})-P(x_{i})=i+1-i=1 \Rightarrow |x_{i+1}-x_{i}|=1\] hence \(x_{1},\,x_{2},\,x_{3}\) or \(x_{3},\,x_{2},\,x_{1}\) are consecutive integers. Suppose there exists an integer \(x\) such that \(P(x)=5\); then the following system holds: \[\left\{\begin{aligned}
+    & x-x_{3} \mid P(x)-P(x_{3})=5-3=2 \\
+    & x-x_{2} \mid P(x)-P(x_{2})=5-2=3
+  \end{aligned}\right.\Rightarrow\left[\begin{aligned}
+    & x_{3}=x_{2}+1=x_{1}+2: x=x_{3}+2 \\
+    & x_{3}=x_{2}-1=x_{1}-2: x=x_{3}-2
+  \end{aligned}\right.\] (the second candidate \(x=x_{3}\mp2\) in each case coincides with \(x_{1}\), where \(P=1\)), and this point is unique.
+\end{solution}
+
+\begin{solution}
+  By \hyperlink{Polynomial Remainder Theorem}{Bézout's Theorem}: \(P(x)=(x-x_{1})(x-x_{2})(x-x_{3})\), therefore: \begin{gather*}
+    P(Q(x))=(Q(x)-x_{1})(Q(x)-x_{2})(Q(x)-x_{3}) \\
+    Q(x)-x_{i}\neq0 \Leftrightarrow D_{i}=1-4(2001-x_{i})<0\Leftrightarrow2001-x_{i}>\frac{1}{4} \Rightarrow \\
+    \Rightarrow P(2001)=(2001-x_{1})(2001-x_{2})(2001-x_{3})>\left(\frac{1}{4}\right)^{3}=\frac{1}{64}
+  \end{gather*}
+\end{solution}
+
+
+\begin{solution}
+  Note that at the endpoints of the interval \(I\) both polynomials pass from the “negative” part to the “nonnegative” one, i.e. they vanish there, i.e. they have roots there, so \(Q(x) \mid P(x)\); by \hyperlink{Polynomial Remainder Theorem}{Bézout's Theorem}: \begin{align*}
+    P(x) &=(x-x_{1})(x-x_{2})(x^{2}+Ax+B) \\
+    Q(x) &=(x-x_{1})(x-x_{2})
+  \end{align*} where \(x_{2}-x_{1}>2\), and the trinomial \(x^{2}+Ax+B\) has no roots or has a double root coinciding with \(x_{1}\) or \(x_{2}\).
+  
+  Suppose the statement of the problem is false; then \[\forall x: P(x)-Q(x)=(x-x_{1})(x-x_{2})(x^{2}+Ax+B-1)\geqslant0\]
+  This holds only when \(x^{2}+Ax+(B-1)=(x-x_{1})(x-x_{2})\), since the polynomial does not change sign at the points \(x_{1}\) and \(x_{2}\) only if the roots \(x_{1}\) and \(x_{2}\) have even multiplicity. Therefore: \[\left\{\begin{aligned}
+    & A=-(x_{1}+x_{2}) \\
+    & B-1=x_{1}x_{2}
+  \end{aligned}\right. \Rightarrow\] \[D=A^{2}-4B=(x_{1}+x_{2})^{2}-4(x_{1}x_{2}+1)=(x_{1}-x_{2})^{2}-4>0\] that is, the quadratic trinomial has two roots different from \(x_{1}\) and \(x_{2}\), which contradicts the definition.
+\end{solution}
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Polynomial Remainder Theorem},title={Sources}]
+
+\end{document}
