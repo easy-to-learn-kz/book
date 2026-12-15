@@ -10,7 +10,7 @@ There are some easy instructions anyone could follow to fail any olympiad:
 
 ✅ Stare at your phone all night, especially before the olympiad, as it can mess with your sleep.
 
-✅ Play physically risky games like catch-up and dangerous sports like climbing or swimming. I witnessed how people hit their heads riding a bike and broke an arm the day before an olympiad.
+✅ Play physically risky games like tag and dangerous sports like climbing or swimming. I witnessed how people hit their heads riding a bike and broke an arm the day before an olympiad.
 
 ### 2. Make your mind anxious and distracted
 
@@ -46,7 +46,7 @@ There are some easy instructions anyone could follow to fail any olympiad:
 
 ---
 
-ChatGPT (in a polite way) said this chapter is toxic. I guess that's because this topic touches me too much. I didn't just come up with these points from my head. Every point of this chapter is a mistake that my students made. Every point is written because of a lost medal. The idea was to write the chapter in a fun, memorable manner. I didn't intend to be mad at anyone, I was not mad, I said I was not... khm... Anyway, I feel lazy to rewrite all of that, so let's just add a positive paragraph to end the chapter.
+ChatGPT (in a polite way) said this chapter is toxic. I guess that's because this topic touches me too much. I didn't just come up with these points from my head. Every point of this chapter is a mistake that my students made. Every point is written because of a lost medal. The idea was to write the chapter in a fun, memorable manner. I didn't intend to be mad at anyone, I was not mad, I said I was not... khm... Anyway, I'm too lazy to rewrite all of that, so let's just add a positive paragraph to end the chapter.
 
 If you reverse all the tips from this chapter, you will get instructions on developing the first two terms. All of that doesn't guarantee a medal, it is just a hint to reach the goal more effectively.
 

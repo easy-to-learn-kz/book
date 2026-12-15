@@ -24,7 +24,7 @@
   An ant is a wise creature for itself, but it is a shrewd thing in a garden.
 \end{quote}
 
-Let us begin by reading this problem from the Kazakhstan MO, grade \(9\). It is an intro, a warm-up problem that opens the set.
+Let us begin by reading this problem from the final round of the Kazakhstan MO, grade \(9\). It is an intro, a warm-up problem that opens the set.
 
 At first glance it seems hard, but it turns out to consist of two simple problems.
 
@@ -51,7 +51,7 @@ The bound is attained: from two adjacent vertices draw all diagonals, from one i
 \end{center}
 
 \begin{fact}
-  \(P1\) and \(P4\) at the Kazakhstan MO are often fairly easy, and there is no need to be afraid of them.
+  \(P1\) and \(P4\) at the final round of the Kazakhstan MO are often fairly easy, and there is no need to be afraid of them.
 \end{fact}
 
 This is where the main topic begins. It is connected with two different problems that eventually turn out to be one and the same. Just like in movies where two storylines unexpectedly merge into one.
@@ -447,7 +447,7 @@ Knowing all this, try to solve:
 \textbf{No.~2.} In how many ways can a \(9\)-gon be cut into triangles?
 
 \begin{center}
-  \textbf{\textit{Congratulations! The first part is successfully completed}} % removed draft note (TG 8689): :stars:
+  \textbf{\textit{Congratulations! You have completed the first part}} % removed draft note (TG 8689): :stars:
 \end{center}
 
 
@@ -485,7 +485,7 @@ In other words, to compute, for example, \(C_{9}\), it suffices to write out one
 \end{tabularx}\]}
 
 \begin{center}
-  \textbf{\textit{Congratulations! The second part is successfully completed}} % removed draft note (TG 8689): :stars:
+  \textbf{\textit{Congratulations! You have completed the second part}} % removed draft note (TG 8689): :stars:
 \end{center}
 
 \problems
@@ -515,7 +515,7 @@ In other words, to compute, for example, \(C_{9}\), it suffices to write out one
 \hypertarget{Catalan Numbers-9}{}\begin{problem}[Spivak, ex. 8]
   Consider the product \(((((ab)(cd))(ef))(gh))\). Erase all the closing parentheses, then replace all the letters with closing parentheses and erase the last of them: \[(((())())())()\]
 
-  As you can see, we have obtained a correct arrangement of parentheses. Prove that in this way we get a bijection between arrangements of parentheses and ways of computing products.
+  As you can see, we have obtained a balanced arrangement of parentheses. Prove that in this way we get a bijection between arrangements of parentheses and ways of computing products.
 \end{problem}
 
 \begin{problem}[Spivak, ex. 9]
@@ -576,7 +576,7 @@ In other words, to compute, for example, \(C_{9}\), it suffices to write out one
 \end{solution}
 
 \begin{solution}
-  The corresponding product is uniquely recovered from each correct bracket sequence. Hence there is a \hyperlink{Bijective}{bijection}.
+  The corresponding product is uniquely recovered from each balanced bracket sequence. Hence there is a \hyperlink{Bijective}{bijection}.
 \end{solution}
 
 \begin{solution}
@@ -586,7 +586,7 @@ In other words, to compute, for example, \(C_{9}\), it suffices to write out one
 
   We immediately see that \(C_{0}=b_{1}=1=b_{2}=C_{1}\).
 
-  Imagine that each step to the right corresponds to an opening parenthesis, and each step up to a closing one. Since at any stage the number of steps up does not exceed the number of steps to the right, and in total there are as many steps to the right as steps up, the resulting sequence of moves, converted into bracket notation, satisfies the conditions of \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{No.~9.}}} It is also clear that any correct bracket sequence can be converted back into an admissible sequence of moves.
+  Imagine that each step to the right corresponds to an opening parenthesis, and each step up to a closing one. Since at any stage the number of steps up does not exceed the number of steps to the right, and in total there are as many steps to the right as steps up, the resulting sequence of moves, converted into bracket notation, satisfies the conditions of \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{No.~9.}}} It is also clear that any balanced bracket sequence can be converted back into an admissible sequence of moves.
 
   Using the fact from \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{No.~9.}}} we get \(b_{n}=C_{n-1}\), or in our case: \[b_{8}=C_{7}=\frac{1}{8}\cdot\binom{14}{7}=429\]
 \end{solution}
@@ -598,7 +598,7 @@ In other words, to compute, for example, \(C_{9}\), it suffices to write out one
 
   We will write the numbers in order from left to right, switching from one row to the other when necessary (exactly in this order, otherwise the first condition will not hold).
 
-  Then we place parentheses in the same order in which we wrote the numbers. To a number in the top row we assign a closing parenthesis, and to a number in the bottom row an opening one. Since at any stage the number of closing parentheses cannot exceed the number of opening ones, the resulting sequence satisfies the condition of problem \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{No.~9.}}} Conversely, from any such correct bracket sequence one can recover a table satisfying all the requirements.
+  Then we place parentheses in the same order in which we wrote the numbers. To a number in the top row we assign a closing parenthesis, and to a number in the bottom row an opening one. Since at any stage the number of closing parentheses cannot exceed the number of opening ones, the resulting sequence satisfies the condition of problem \hyperlink{Catalan Numbers-9}{\textcolor{black}{\textbf{No.~9.}}} Conversely, from any such balanced bracket sequence one can recover a table satisfying all the requirements.
 
   So we have established a correspondence with the \hyperlink{Catalan Numbers}{Catalan numbers}, whence the answer: \[t_{n}=C_{n}=\frac{1}{n+1}\cdot\binom{2n}{n}\]
 \end{solution}

@@ -9,7 +9,7 @@
 A fair \textbf{inequality} exists only in mathematics
 \end{quote}
 
-To begin with, it is worth mentioning that these inequalities may appear under different names, such as the Cauchy inequality, AM-GM or, as we say, the inequalities of means. They involve 4 expressions, each of which is some kind of mean: quadratic, arithmetic, geometric or harmonic. It is important to always remember that all these inequalities hold only for positive numbers.
+To begin with, it is worth mentioning that these inequalities may appear under different names, such as the Cauchy inequality (as it is called in Russian sources), AM-GM or, as we say, the inequalities of means. They involve 4 expressions, each of which is some kind of mean: quadratic, arithmetic, geometric or harmonic. It is important to always remember that all these inequalities hold only for positive numbers.
 
 Now let us dive into the theory and understand how they work. 
 
@@ -20,7 +20,7 @@ Now let us dive into the theory and understand how they work.
 For positive numbers \(a_1, a_2, \ldots, a_n\) the following inequalities hold:
 \[\begin{aligned} \sqrt{\frac{a_1^2 + a_2^2 + \ldots + a_n^2}{n}} &\geq \frac{a_1 + a_2 + \ldots + a_n}{n}\\ &\geq \sqrt[n]{a_1 a_2 \ldots a_n} \geq \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \ldots + \frac{1}{a_n}}\end{aligned}\]
 Here they are, from left to right: QM, AM, GM and HM respectively.
-The main inequality, as can be understood from the names shown earlier, is AM-GM.
+As the names above suggest, the main one is AM-GM.
 
 Let us move on to the proof:
 \[ \frac{a_1 + a_2 + \ldots + a_n}{n} \geq \sqrt[n]{a_1 a_2 \ldots a_n} \]
@@ -52,7 +52,7 @@ By mathematical induction, the statement is true for \(n=k+1\), since it was tru
 
 \textbf{Proof of QM-AM:} 
 
-Base of induction \((n=2)\): \[\sqrt{\frac{x^2 + y^2}{2}} \geq \frac{x+y}{2} \Rightarrow 2(x^2 +y^2) \geq (x+y)^2\]
+Base case \((n=2)\): \[\sqrt{\frac{x^2 + y^2}{2}} \geq \frac{x+y}{2} \Rightarrow 2(x^2 +y^2) \geq (x+y)^2\]
 Which is true.
 
 Suppose it is true for \(n = k\); let us prove it for \(n=k+1\):
@@ -111,7 +111,7 @@ For any positive real numbers \(x, y\) prove the inequality \[ \frac{x}{x^4 + y^
 \end{problem}
 
 \begin{note}
-Before solving the following problems, it is useful to know that sometimes it is better to make a substitution and simplify the inequality. For example, \textbf{(Careful, hint!)}, in the next problem one should replace \(ab + bc + ac\) with something, using the condition of the problem. The further problems will also require creativity.
+Before solving the following problems, it is useful to know that sometimes it is better to make a substitution and simplify the inequality. For example \textbf{(warning: hint!)}, in the next problem one should replace \(ab + bc + ac\) with something, using the given condition. The later problems will also require creativity.
 \end{note}
 
 \begin{problem}[All-Russian Olympiad, 2001-2002, 10.5]
@@ -187,7 +187,7 @@ The last one is true by AM-GM
       \[ c=\frac{4}{9}y+\frac{1}{9}z-\frac{2}{9}x\]
 Now the original inequality can be rewritten as:
       \[\frac{4}{9}(\frac{y}{x}+\frac{z}{y}+\frac{x}{z})+\frac{1}{9}(\frac{z}{x}+\frac{x}{y}+\frac{y}{z})-3\cdot\frac{2}{9}\geq1\]
-The last inequality is true by the Cauchy inequality.
+The last inequality is true by AM-GM.
 \end{solution}
 
 \begin{solution}

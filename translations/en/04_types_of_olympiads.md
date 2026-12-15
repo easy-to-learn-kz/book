@@ -2,7 +2,7 @@
 
 ## Olympiads for experience and fun
 
-Sometimes people create olympiads just for fun. They don't affect selection, some of them could have little prizes, but the main purpose of them is to contribute to the community with fun problems and create an extra 1-2 days with lots of math for students who love math. By participating in them you will get practice, compare yourself and get to know who your best competitors are. But the best part of every olympiad is the free review of your solutions, that is a great way to acknowledge your weaknesses and work on them till the next olympiad.
+Sometimes people create olympiads just for fun. They don't affect selection, some of them could have little prizes, but the main purpose of them is to contribute to the community with fun problems and create an extra 1-2 days with lots of math for students who love math. By participating in them you will get practice, compare yourself and get to know who your best competitors are. But the best part of every olympiad is the free review of your solutions; it is a great way to acknowledge your weaknesses and work on them till the next olympiad.
 
 Examples: RZhO (Republican Zhautykov Olympiad, formerly GZhO, the city Zhautykov Olympiad), the Smagulov Olympiad. International ones: Sharygin Geometry Olympiad, Iranian Geometry Olympiad, Tournament of Towns.
 

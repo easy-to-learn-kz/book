@@ -240,7 +240,7 @@ Since each participant plays each other participant exactly once, the total numb
 
 \textbf{Important! Vowels and consonants do not depend on each other, i.e. even though the letter Б comes before the letter И in the alphabet, in our word it may stand after it!}
 
-\textbf{Key observation:} If we ignore the \textit{consonants} (or the \textit{vowels}, it makes no difference), the order of the \textit{vowels} is uniquely determined, so it is enough to choose the positions for all the \textit{vowels} at once. By the same reasoning, the \textit{consonants} then fill the remaining positions in a unique way. Also, all letters are distinct, so the problem reduces to the number of \hyperlink{Binomial Coefficient}{combinations} of three letters' positions out of seven: \[\binom{7}{3}=\frac{7!}{(7-3)!\cdot3!}=\frac{7\cdot6\cdot5}{3!}=35\]
+\textbf{Key observation:} If we ignore the \textit{consonants} (or the \textit{vowels}, it makes no difference), the order of the \textit{vowels} is uniquely determined, so it is enough to choose the positions for all the \textit{vowels} at once. By the same reasoning, the \textit{consonants} then fill the remaining positions in a unique way. Also, all letters are distinct, so the problem reduces to the number of \hyperlink{Binomial Coefficient}{combinations} of three positions out of seven: \[\binom{7}{3}=\frac{7!}{(7-3)!\cdot3!}=\frac{7\cdot6\cdot5}{3!}=35\]
 
 \problems
 
@@ -666,7 +666,7 @@ Now let us count \textbf{the number of permutations} of the word ``паупер�
 \sect{Combinations with Repetition}
 
 \begin{quote}
-  How many words can be formed from the letters a, a,a, b?
+  How many words can be formed from the letters a, a, a, b?
   
   You might answer 4!, but that is the wrong answer. \textbf{Answer:} 4
 \end{quote}
@@ -763,7 +763,7 @@ Let us restate the problem in terms of \textit{balls} and \textit{boxes}: as in 
 \begin{solution}
   \textbf{Answer:} \(8855\)
 
-  For the formula \(n=5\) (the \(5\) kinds of votes) and \(k=19\) (the \(19\) voters); we compute the answer: \[\binom{(5-1)+19}{5-1}=\frac{(5+19-1)!}{(5-1)!\cdot19!}=8855\]
+  In the formula, \(n=5\) (the \(5\) kinds of votes) and \(k=19\) (the \(19\) voters), so the answer is: \[\binom{(5-1)+19}{5-1}=\frac{(5+19-1)!}{(5-1)!\cdot19!}=8855\]
 \end{solution}
 
 \begin{solution}

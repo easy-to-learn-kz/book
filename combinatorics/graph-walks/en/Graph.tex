@@ -249,7 +249,7 @@ Let us build the \hyperlink{Graph}{graph} of subscribers. From \hyperlink{Graph-
   \end{asy}
 \end{wrapfigure}
 
-Since the number of edges is a natural number, \(X\) must be divisible by \(2\). Let us prove that every even \(X\) from \(0\) to \(2000\) works. Let \(X=2x\); place the subscribers on a circle and connect each of them to the \(x\) following and the \(x\) preceding ones; the picture on the right shows that this works.
+Since the number of edges is an integer, \(X\) must be divisible by \(2\). Let us prove that every even \(X\) from \(0\) to \(2000\) works. Let \(X=2x\); place the subscribers on a circle and connect each of them to the \(x\) following and the \(x\) preceding ones; the picture on the right shows that this works.
 
 \problems
 
@@ -419,7 +419,7 @@ Since the number of edges is a natural number, \(X\) must be divisible by \(2\).
     \end{asy}
   \end{center}
 
-  The picture above shows a graph for which the bound is attained: it has \(10\) vertices, each of degree \(3\), and from any vertex to any other one can get along at most two edges. This graph is called the \textbf{\textit{Petersen} graph} (and the name \textit{Petersen} here has nothing to do with geography!).
+  The picture above shows a graph for which the bound is attained: it has \(10\) vertices, each of degree \(3\), and from any vertex to any other one can get along at most two edges. This graph is called the \textbf{\textit{Petersen} graph} (and the name \textit{Petersen} here has nothing to do with St.~Petersburg!).
 
   The \textbf{\textit{Petersen} graph} is interesting because, despite its apparent simplicity, it has many unusual properties. It is often used as an example or counterexample in graph theory problems, and also as a convenient model for discussing a wide variety of topics in this area of mathematics.
 \end{fact}
@@ -484,7 +484,7 @@ Since the number of edges is a natural number, \(X\) must be divisible by \(2\).
 
   Consider the \textcolor{blue}{blue} graph. If it is connected, the statement is obvious. If not, it splits into several smaller connected subgraphs (\textit{connected components}).
 
-  Take a vertex \(A\) in one of these components. If no blue \textcolor{blue}{edge} leaves it toward a vertex, then a \textcolor{red}{red} one does. Then all vertices lying in other components of the \textcolor{blue}{blue} graph are joined to \(A\) by \textcolor{red}{red} edges. The same argument works for all vertices of this component. Consequently, the \textcolor{red}{red} graph is connected.
+  Take a vertex \(A\) in one of these components. If \(A\) is not joined to some vertex by a blue \textcolor{blue}{edge}, then it is joined to it by a \textcolor{red}{red} one. Then all vertices lying in other components of the \textcolor{blue}{blue} graph are joined to \(A\) by \textcolor{red}{red} edges. The same argument works for all vertices of this component. Consequently, the \textcolor{red}{red} graph is connected.
 \end{solution}
 
 \begin{solution}

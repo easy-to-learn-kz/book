@@ -16,7 +16,7 @@ They were curious: how many carrots can I plant in my garden if it is shaped lik
 
 <img src="../ru/img/10_fig3.png" style="width:80%">
 
-> *I know why the area of a rectangle is width times height, and you are going to tell about the area of a right-angled triangle, then how it helps with the area of any triangle, blah blah blah.*
+> *I know why the area of a rectangle is width times height, and you are going to tell me about the area of a right-angled triangle, then how it helps with the area of any triangle, blah blah blah.*
 
 <img src="../ru/img/10_fig4.png" style="width:80%">
 
@@ -56,13 +56,13 @@ No, I am going to talk about how rectangles explain the basic rules of algebra.
 
 We will talk about how triangles were the reason for discovering irrational numbers, which caused the creation of algebra as we know it today.
 
-You can read about this in the chapter "Pythagoras killed his student for discovering new numbers".
+You can read about this in the chapter "Pythagoras Killed His Student for Discovering New Numbers".
 
 Also, triangles influenced proving inequalities and even creating new methods of solving them.
 
 ### 3. Circles
 
-Circles created the whole area of math called Calculus. It all started with the curiosity to calculate the area of a circle, which brings us to the number Pi, which brings us to study the nature of infinity. You can read about this in the chapter "The Pi".
+Circles created the whole area of math called Calculus. It all started with the curiosity to calculate the area of a circle, which brings us to the number Pi, which brings us to study the nature of infinity. You can read about this in the chapter "The Number Pi".
 
 ### 4. Curves
 

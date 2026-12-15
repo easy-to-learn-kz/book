@@ -166,7 +166,7 @@ Thus we have proved the formula for the number of edges of a \textbf{complete gr
 \begin{problem}[Shen, No.~6]
   One hundred digits -- zeros and ones (in any combination) -- are written on a board. Two operations are allowed: \begin{itemize}
     \item [\((a)\)] change the first digit (zero to one and vice versa);
-    \item [\hypertarget{Induction-b}{\((b)\)}] change the digit immediately after the first one.
+    \item [\hypertarget{Induction-b}{\((b)\)}] change the digit immediately after the first \(1\) (the leftmost one).
   \end{itemize} (Example: in the sequence \(\underline{0}01\underline{1}001\ldots\) one may change the first digit or the fourth -- they are underlined.) Show that by several such changes one can obtain any combination of one hundred zeros and ones.
 \end{problem}
 
@@ -369,7 +369,7 @@ Thus we have proved the formula for the number of edges of a \textbf{complete gr
   \textbf{Inductive step:} Suppose that on the \(k\)th day the number of \textbf{rubles} in Koschei's account is \[k+\frac{d}{2}+\frac{d}{4}+\ldots+\frac{d}{2^{k}}\]
 
   On the \((k+1)\)th day \(k+2+d\) rubles are added, and Koschei's account will hold \[\frac{(k+2+d)+(k+\frac{d}{2}+\frac{d}{4}+\ldots+\frac{d}{2^{k}})}{2}=(k+1)+\frac{d}{2}+\frac{d}{4}+\ldots+\frac{d}{2^{k}}+\frac{d}{2^{k+1}}\]
-  But for \(n=\alpha+1\), where \(\alpha\) is the largest power of \(2\) dividing \(d\) (clearly \(k\) is an integer, hence so is \(d\)), the sum in the right bracket will not be an integer.
+  But for \(n=\alpha+1\), where \(2^{\alpha}\) is the largest power of \(2\) dividing \(d\) (clearly \(k\) is an integer, hence so is \(d\)), the sum in the right bracket will not be an integer.
 \end{solution}
 
 \begin{solution}

@@ -52,10 +52,10 @@ Therefore \[x^{3}-2x+1=(x-1)(x^{2}+x-1)\] and finding the roots of \(x^{2}+x-1\)
   When a polynomial is divided with remainder by an expression \(x-a\), where \(a\) is any real constant, the remainder must always be a number.
 \end{fact}
 
-Let us move on to the general case: the long-awaited \textbf{Bézout's Theorem} describes the remainders.
+Let us move on to the general case: the long-awaited \textbf{Bézout's Theorem} (in English sources usually called the Polynomial Remainder Theorem) describes the remainders.
 
 \begin{theorem}{Polynomial Remainder Theorem}{Bézout's Theorem}
-  The remainder of the division of a polynomial \(P(x)\) by \(x-c\) equals \(P(c)\).
+  The remainder when a polynomial \(P(x)\) is divided by \(x-c\) equals \(P(c)\).
 \end{theorem}
 
 Suppose that dividing \(P(x)\) by \(x-c\) gives the remainder \(r\): \[P(x)=(x-c)Q(x)+r\]
@@ -145,7 +145,7 @@ Each of these expressions is divisible by \(a-b\), so \(P(a)-P(b)\) is divisible
 \end{solution}
 
 \begin{solution}
-  Let \(P(x)\) be our polynomial. Suppose that \(P(a_{1})=P(a_{2})=P(a_{3})=2\) and \(P(b)=3\), where \(a_{1},\,a_{2},\,a_{3}\) and \(b\) are distinct integers; then by the \hyperlink{Polynomial Remainder Theorem Corollary}{integer Bézout's Theorem}: \[b-a_{i} \mid P(b)-P(a_{i})=3-2=1 \Rightarrow |b-a_{i}|=1\] since one has \(2\) distinct divisors, some of the \(a_i\) must be equal \(\Contradiction\).
+  Let \(P(x)\) be our polynomial. Suppose that \(P(a_{1})=P(a_{2})=P(a_{3})=2\) and \(P(b)=3\), where \(a_{1},\,a_{2},\,a_{3}\) and \(b\) are distinct integers; then by the \hyperlink{Polynomial Remainder Theorem Corollary}{integer Bézout's Theorem}: \[b-a_{i} \mid P(b)-P(a_{i})=3-2=1 \Rightarrow |b-a_{i}|=1\] since the number one has only \(2\) distinct divisors, some of the \(a_i\) must be equal \(\Contradiction\).
 \end{solution}
 
 \begin{solution}
@@ -171,7 +171,7 @@ Each of these expressions is divisible by \(a-b\), so \(P(a)-P(b)\) is divisible
   Note that at the endpoints of the interval \(I\) both polynomials pass from the “negative” part to the “nonnegative” one, i.e. they vanish there, i.e. they have roots there, so \(Q(x) \mid P(x)\); by \hyperlink{Polynomial Remainder Theorem}{Bézout's Theorem}: \begin{align*}
     P(x) &=(x-x_{1})(x-x_{2})(x^{2}+Ax+B) \\
     Q(x) &=(x-x_{1})(x-x_{2})
-  \end{align*} where \(x_{2}-x_{1}>2\), and the trinomial \(x^{2}+Ax+B\) has no roots or has a multiple root coinciding with \(x_{1}\) or \(x_{2}\).
+  \end{align*} where \(x_{2}-x_{1}>2\), and the trinomial \(x^{2}+Ax+B\) has no roots or has a double root coinciding with \(x_{1}\) or \(x_{2}\).
   
   Suppose the statement of the problem is false; then \[\forall x: P(x)-Q(x)=(x-x_{1})(x-x_{2})(x^{2}+Ax+B-1)\geqslant0\]
   This holds only when \(x^{2}+Ax+(B-1)=(x-x_{1})(x-x_{2})\), since the polynomial does not change sign at the points \(x_{1}\) and \(x_{2}\) only if the roots \(x_{1}\) and \(x_{2}\) have even multiplicity. Therefore: \[\left\{\begin{aligned}

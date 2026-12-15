@@ -1,64 +1,64 @@
 # Look for the Edge
 
-Problem-solving always has two sides: what we feel (draft) and what we write (clean). In easy problems, the two sides match. In hard problems, our intuition turns off, we don't feel anything and don't write anything, so technically, two sides match again. However, there exists a third category of problems when what we feel and write are different things: we feel that it has to be obvious and easy, but we don't know how to describe it. In this chapter, we will look at 2 problems with that attitude, and we will use the method to help us describe everything.
+Problem-solving always has two sides: what we feel (draft) and what we write (clean). In easy problems, the two sides match. In hard problems, our intuition turns off: we don't feel anything and don't write anything, so technically, the two sides match again. However, there is a third category of problems, where what we feel and what we write are different things: we feel that it has to be obvious and easy, but we don't know how to describe it. In this chapter, we will look at 2 problems of this kind and use a method that helps us describe everything.
 
-> Several carpets are laid in a long narrow room (all carpets are parallel to the room, and we can assume that the width of each carpet is equal to the width of the room). Prove that it is possible to nail all these carpets to the floor with one nail if it is known that any two carpets intersect.
+> Several carpets are laid in a long narrow room (all carpets are parallel to the room, and we can assume that the width of each carpet is equal to the width of the room). Prove that it is possible to nail all these carpets to the floor with one nail if it is known that any two carpets overlap.
 >
 > <img src="../ru/img/19_corridor.svg" style="width:100%">
 
 ### Draft part, feel the solution
 
-I don't want just to give you the solution; instead, let's create the solution together. So you can see not just the clean part, but you will go through the whole process.
+I don't want to just give you the solution; instead, let's create it together. That way you will see not just the clean part, but go through the whole process.
 
-To get why I said that the problem feels obvious, spend some time and try to draw the opposite of what the problem asks.
+To understand why I said that the problem feels obvious, spend some time and try to draw the opposite of what the problem asks.
 
 <img src="../ru/img/19_fig1.png" style="width:90%">
 
-Now, when we fail to draw the opposite, it feels like the problem must be easy to solve. But how to start the solution? The method is to start with the word **"most"**.
+Now that we have failed to draw the opposite, it feels like the problem must be easy to solve. But how do we start the solution? The method is to start with the word **"most"**.
 
-Most of what? We have 2 types of numbers here: lengths and coordinates of the ends of the carpets. There is nothing to do with lengths in this problem, they can be very different. Besides if one of them is very short, we can just zoom in and make it feel normal. So we will go with the concept of coordinates of ends. That was helped by the word "most", now we know where to start, but choosing the idea is just the beginning.
+Most of what? We have 2 types of numbers here: the lengths of the carpets and the coordinates of their ends. There is nothing to do with lengths in this problem; they can be very different. Besides, if one of them is very short, we can just zoom in and make it feel normal. So we will go with the coordinates of the ends. The word "most" helped: now we know where to start, but choosing the idea is just the beginning.
 
-The nail goes through the most left carpet and the most right carpet, then let's look at the common area of these two. The nail must be there.
+The nail goes through the leftmost carpet and the rightmost carpet, so let's look at the common area of these two. The nail must be there.
 
 <img src="../ru/img/19_fig2.png" style="width:90%">
 
-What are those two orange lines? We need strict definitions. At that moment, we don't know exactly which definitions to give, but those definitions will decide our next moves. So we start with the most comfortable ones for us. Usually, the most comfortable ways work.
+What are those two orange lines? We need strict definitions. At this moment, we don't know exactly which definitions to give, but those definitions will decide our next moves. So we start with the most comfortable ones for us. Usually, the most comfortable ways work.
 
-Let's pick these 2 orange lines in a way that the area between the 2 orange lines is contained by every other carpet. And it turns out that this is the solution.
+Let's pick these 2 orange lines so that the area between them is contained in every other carpet. And it turns out that this is the solution.
 
 ### Clean part, write the solution
 
-Let's create the coordinate line. We will look at all the right ends of lines and choose the one with the smallest coordinate, we call it the "smallest right point". Now, let's look at all the left ends of lines and choose the one with the biggest coordinate, we call it the "biggest left point".
+Let's introduce a coordinate line. We look at all the right ends of the carpets and choose the one with the smallest coordinate; we call it the "smallest right point". Now, let's look at all the left ends of the carpets and choose the one with the biggest coordinate; we call it the "biggest left point".
 
 <img src="../ru/img/19_fig3.png" style="width:90%">
 
-The owner lines of these two points must intersect by the problem. So the coordinate of "biggest left point" < the coordinate of "smallest right point". Every other line contains this common area by definition of the points. So we can nail in any point of this common area.
+By the condition, the carpets that these two points belong to must overlap. So the coordinate of the "biggest left point" is less than the coordinate of the "smallest right point". Every other carpet contains this common area by the definition of these points. So we can drive the nail into any point of this common area.
 
-Problem from Regional olympiad 2023, 9 grade, Problem 2/6
+Problem from the Regional olympiad 2023, grade 9, Problem 2/6.
 
 ---
 
-> Is it possible to arrange 1000 segments on a plane so that each segment with its ends abuts strictly inside the other segments?
+> Is it possible to arrange 1000 segments on a plane so that both ends of each segment rest on interior points of other segments?
 
 ### Draft part, feel the solution
 
-We will go through the same process as in the previous chapter. First, in order to feel the world of this problem, start with 5 segments and try to place them as the problem asks.
+We will go through the same process as in the previous problem. First, in order to feel the world of this problem, start with 5 segments and try to place them as the problem asks.
 
-You need to try actually, without that there is no point in reading the solution further. Take your time, don't be lazy.
+You really need to try; without that, there is no point in reading the solution further. Take your time, don't be lazy.
 
-Now, when you fail several times, you will start to build the feeling of why it doesn't work. But any of the first explanations we got in our head won't work.
+Now, when you have failed several times, you will start to feel why it doesn't work. But none of the first explanations that come to mind will work.
 
-> "Every new segment doesn't lower the size of the problem, it just gets worse"
+> "Every new segment doesn't make the problem smaller, it just makes it worse"
 
-can not be considered a solution. There is no proof of that statement. It only seems obvious, but it is impossible to prove. So let's use the method of this chapter and create a coordinate system and look for the Most.
+cannot be considered a solution. There is no proof of that statement. It only seems obvious, but it is impossible to prove. So let's use the method of this chapter and introduce a coordinate system and look for the "most".
 
 ### Clean part, write the solution
 
-We introduce a coordinate system in such a way that the $Oy$ axis is not parallel to any of the segments. Let's find the most left point. Consider the end of a segment with the smallest abscissa among all ends of the segments. It is clear that this end cannot abut inside any of the segments.
+We introduce a coordinate system in such a way that the $Oy$ axis is not parallel to any of the segments. Let's find the leftmost point. Consider the end of a segment with the smallest abscissa among all ends of the segments. It is clear that this end cannot rest on an interior point of any of the segments.
 
 ---
 
-> Natural numbers are written on the margins of an infinite chessboard so that each number is equal to the arithmetic mean of four adjacent numbers: top, right, bottom, and left. Prove that all numbers are equal.
+> Natural numbers are written in the cells of an infinite chessboard so that each number is equal to the arithmetic mean of four adjacent numbers: top, right, bottom, and left. Prove that all numbers are equal.
 >
 
 ### Solution

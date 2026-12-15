@@ -25,7 +25,7 @@ The number of combinations of \(n\) elements taken \(k\) at a time (i.e. the num
 
 First, let us figure out what the \textbf{binomial theorem} (Newton's binomial) is and what these \textit{\enquote{coefficients}} of it are.
 A \textbf{binomial} is an algebraic expression with two terms. But why is it named after Newton?
-Since ancient times many great mathematicians tried to find a formula for the expansion of \((a+b)^{n}\), but this problem gave way only to \textbf{\textit{Newton}} in the 17th century.
+Since ancient times many great mathematicians tried to find a formula for the expansion of \((a+b)^{n}\), but only \textbf{\textit{Newton}} managed to crack this problem, in the 17th century.
 After many long hours of work and computation he did manage to find and prove the formula.
 We will deal with this formula a little later; for now, let us prepare for it with the following examples.
 
@@ -61,7 +61,7 @@ But this is the same as the number of ways to choose the \(n-k\) remaining peopl
 \medskip
 
 \textbf{Proof.} Suppose we need to choose \(k\) people out of \(n\). We know that the number of ways to do this is \(\binom{n}{k}\). Let us try to count the number of ways differently.
-Suppose we have a \guillemotleft{}special\guillemotright{} person. For convenience, let us call him Yarik. Now split all the ways into two types:
+Suppose we have a \enquote{special} person. For convenience, let us call him Yarik. Now split all the ways into two types:
 \begin{enumerate}
   \item Those in which Yarik is chosen
   \item Those in which Yarik is not chosen
@@ -122,7 +122,7 @@ there are \(2^{n-1}\) such selections in total. And since there are \(n\) people
 \textbf{Solution.} Suppose we have a group of \(n\) people from which we need to choose two subgroups so that the total number of people in them is \(m\). Now consider two ways of counting:
 \begin{enumerate}
   \item Choose \(k\) people for the first subgroup, and then from the remaining \(n-k\) people choose \(m-k\) for the second subgroup. This can be done in \(\binom{n}{k} \cdot \binom{n-k}{m-k}\) ways.
-  \item First choose the \(m\) people who will form both subgroups. Then from them choose the \(k\) people who will go into the first subgroup(clearly, the remaining \(m-k\) go into the second subgroup).
+  \item First choose the \(m\) people who will form both subgroups. Then from them choose the \(k\) people who will go into the first subgroup (clearly, the remaining \(m-k\) go into the second subgroup).
   This can be done in \(\binom{n}{m} \cdot \binom{m}{k}\) ways. The identity is proved.
 \end{enumerate}
 
@@ -426,7 +426,7 @@ That is, \(x^2\) three times and \(x^{-1}\) six times. Then, by the binomial the
     \end{center}
 
     Note that \(\binom{n}{2}x^2 + ... + \binom{n}{n}x^n \geq 0\), since \(x \geq 0\) and all the binomial coefficients are
-    natural numbers. Then \((1+x)^n \geq 1 + nx + 0 = 1 + nx\).
+    positive integers. Then \((1+x)^n \geq 1 + nx + 0 = 1 + nx\).
 \end{solution}
 
 \medskip
@@ -439,7 +439,7 @@ That is, \(x^2\) three times and \(x^{-1}\) six times. Then, by the binomial the
         \((4+\sqrt{15})^{2022} + (4-\sqrt{15})^{2022} = 2a\),
     \end{center}
 
-    which is an integer. It remains to note that \((4-\sqrt{15})^{2022}\) is extremely small. For example, \((4-\sqrt{15})^{2022} < (0.1)^{1000}\)(easy to check; left to the reader).
+    which is an integer. It remains to note that \((4-\sqrt{15})^{2022}\) is extremely small. For example, \((4-\sqrt{15})^{2022} < (0.1)^{1000}\) (easy to check; left to the reader).
     This means that this number has more than 1000 zeros after the decimal point:
 
     \begin{center}

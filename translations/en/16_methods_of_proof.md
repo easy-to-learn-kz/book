@@ -60,7 +60,7 @@ There are different ways to prove things. It's like football: you can score with
 
 ### Proof by construction
 
-> To prove that something exists, the easiest way is to show it. Like in the argument "bet you that doesn't exist?": you just take it out and put it on the table.
+> To prove that something exists, the easiest way is to show it. Like in an argument of the "bet you that doesn't exist?" kind: you just take it out and put it on the table.
 >
 > **Example:** there are five consecutive composite numbers. Here they are: $6!+2, 6!+3, 6!+4, 6!+5, 6!+6$, that is, $722, 723, 724, 725, 726$. The number $6! = 720$ is divisible by $2, 3, 4, 5, 6$, so $6!+2$ is divisible by $2$, $6!+3$ by $3$, and so on.
 >

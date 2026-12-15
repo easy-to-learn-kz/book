@@ -4,20 +4,20 @@ You are starting a long journey, and it will include not just problem-solving an
 
 ## 1) Everyone wants to win and they won't
 
-At our school, when we announced the course of math olympiads, 400 pupils of 7th grade wanted to participate. Only 10 of them left till 10th grade. Which is 2.5%, and every one of them won some valuable olympiads. No matter their talent, hard or lazy they were, every one of them won something.
+At our school, when we announced the course of math olympiads, 400 pupils of 7th grade wanted to participate. Only 10 of them left till 10th grade. Which is 2.5%, and every one of them won some valuable olympiads. No matter how talented, hard-working or lazy they were, every one of them won something.
 
 This means if you want to win, but you are not sure how talented you are and how much discipline you have, just don't give up and stay in this till the end. Be in the 2.5% who still are trying, despite the next difficulties.
 
 
 ## 2) Everything for the 2-day performance
 
-Usually, training season starts at the end of the summer holidays, the last 10 days of August. Main olympiads start right after the New Year holidays. Olympians dedicate months of hard work to prepare for an 8-hour event, and their success depends solely on their performance on that day. It seems unfair, like what if I worked very hard, and just got sick at that day?
+Usually, training season starts at the end of the summer holidays, the last 10 days of August. Main olympiads start right after the New Year holidays. Olympians dedicate months of hard work to prepare for an 8-hour event, and their success depends solely on their performance on that day. It seems unfair, like what if I worked very hard, and just got sick on that day?
 
 ## 3) Physical and emotional condition matters
 
-In the 9th grade during the national olympiad, my stomach made noises so loud, that the whole classroom thundered. After the olympiad, my friend said that he thought it was noise from heating pipes. But I felt so ashamed and my stomach hurt, so I couldn't concentrate on the problems. And I lost the olympiad, for which I trained the whole year and went through a lot.
+In the 9th grade during the National Olympiad, my stomach made noises so loud that the whole classroom thundered. After the olympiad, my friend said that he thought it was noise from heating pipes. But I felt so ashamed and my stomach hurt, so I couldn't concentrate on the problems. And I lost the olympiad, for which I trained the whole year and went through a lot.
 
-Sometimes, despite years of dedicated training, a moment of stress, nervousness, or poor nutrition can cause stomach discomfort, headache, or lack of energy during the olympiad, leading to a disappointing performance and feelings of regret. This hard truth of life is something that myself and my students have experienced firsthand. And that is not the only thing that can go wrong.
+Sometimes, despite years of dedicated training, a moment of stress, nervousness, or poor nutrition can cause stomach discomfort, headache, or lack of energy during the olympiad, leading to a disappointing performance and feelings of regret. This hard truth of life is something that my students and I have experienced firsthand. And that is not the only thing that can go wrong.
 
 ## 4) Big dependence on luck
 
@@ -40,7 +40,7 @@ If it is a sport, we must take it as seriously as world-class sports people take
 > - What would be your global planning for three years?
 > - How should this person spend the day?
 > - Is it possible that this person caught a cold right before the world championship because of not wearing a jacket during the rain?
-> - Sleep orders, what to eat, how to rest, when to rest, how many hours a day to train?
+> - Sleep schedule, what to eat, how to rest, when to rest, how many hours a day to train?
 > - Create a day regime, including school hours, homework, hobbies, dinner with family, etc. Is there any time left for training sessions?
 
 Now answer the same questions, but this time you are the sportsperson you will train. Do not rush. Take your time. Write your answers down on paper.

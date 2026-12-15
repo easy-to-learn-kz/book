@@ -26,7 +26,7 @@ Isaac Newton was interested in binomial coefficients and Pascal's triangle. You 
 
 $$1 + (-1)x + \frac{(-1)(-2)}{2!}x^2 + \frac{(-1)(-2)(-3)}{3!}x^3 + \ldots = 1 - x + x^2 - x^3 + \ldots$$
 
-The only inaccuracy of this function is that it goes on forever! No term will contain a factor of 0, which means none of them will become zero. But this series is correct! If you multiply both sides of the equality by $(1+x)$, all the terms cancel each other out!
+The only catch with this function is that it goes on forever! No term will contain a factor of 0, which means none of them will become zero. But this series is correct! If you multiply both sides of the equality by $(1+x)$, all the terms cancel each other out!
 
 $$\frac{1}{1+x}\cdot(1+x) = (1 - x + x^2 - x^3 + \ldots)\cdot(1+x)$$
 
