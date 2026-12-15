@@ -1,0 +1,143 @@
+% Easy to Learn, the whole English book. Built by build.py (python3 book/build.py --lang en),
+% which writes book-preamble.tex, book-chapters.tex and book-authors.tex into _build-en/
+% from order.yaml, the chapters <chapter>/en/ and the interludes translations/en/*.md.
+% Same layout as main-ru.tex; only the language and the front matter text differ.
+\documentclass[10pt,openany]{book}
+\usepackage[russian, english]{babel}% Russian only for the Cyrillic words some chapters discuss
+\usepackage[english]{EtoL}
+\usepackage[fit]{truncate}
+% unified: running head of odd pages = chapter title, cut with "..." if it does not fit
+\newcommand{\EtoLheadtitle}[1]{\truncate{0.8\textwidth}{#1}}
+\input{book-preamble.tex}
+
+\makeatletter
+% Chapter title exactly as EtoL.sty draws it, plus an entry in the table of contents and a
+% PDF bookmark. (In EtoL's \chap, \titlespacing takes \chapter as its 4th argument, so no
+% real \chapter is made and the title is a plain centred block; the book keeps that look.)
+\renewcommand{\chap}[2]{
+  \stepcounter{chap}
+  \thispagestyle{EtoLopener}% no running head on the chapter's first page
+  \fancyhead[LO]{\EtoLheadtitle{#1}}
+  \phantomsection\addcontentsline{toc}{chapter}{#1}
+  \begin{center}
+    \titlespacing{0}{10pt}{20pt}
+    \chapter{\textbf{\LARGE #1}}
+    \if\relax\detokenize{#2}\relax\else
+
+    \vspace{0.5em}
+
+    {\large #2}\fi
+  \end{center}}
+% Intro and interlude pages (translations/en/*.md via md2tex.py) are chapters of the book like
+% the others (TG 8877): the same centred \chap title and the same entry in the contents. They do
+% not step the chap counter, so problem numbering inside the math chapters stays as it was.
+\newcommand{\interlude}[2]{
+  \clearpage
+  \thispagestyle{EtoLopener}%
+  \fancyhead[LO]{\EtoLheadtitle{#1}}
+  \phantomsection\addcontentsline{toc}{chapter}{#1}
+  \begin{center}
+    \titlespacing{0}{10pt}{20pt}
+    \chapter{\textbf{\LARGE #1}}
+    \if\relax\detokenize{#2}\relax\else
+
+    \vspace{0.5em}
+
+    {\large #2}\fi
+  \end{center}}
+\newcommand{\etolcheck}{{\color{V}\(\checkmark\)}~}
+\newcommand{\etolplaceholder}[1]{\par\begin{center}\fcolorbox{srcgray}{white}{\parbox{0.8\linewidth}{\centering\footnotesize\color{srcgray}\textit{[#1]}}}\end{center}\par}
+\newcommand{\etolhead}[1]{\sect{#1}}
+\newcommand{\etolrule}{\par\medskip\noindent{\color{V}\rule{\linewidth}{0.4pt}}\par\medskip}
+\newtcolorbox{etolquote}{blanker, breakable, borderline west={2pt}{0pt}{V}, left=8pt,
+  before skip=6pt, after skip=6pt}
+% Each chapter is read from its own folder: images, \input and the committed Asymptote
+% figures <tex>-N.pdf of the standalone build.
+\newcommand{\EtoLbookchapter}[2]{%
+  \clearpage\onecolumn
+  \graphicspath{{#1}}%
+  \def\input@path{{#1}}%
+  \setcounter{asy}{0}%
+  \def\Jobname{#1#2}%
+  \setcounter{figure}{0}\setcounter{table}{0}\setcounter{footnote}{0}%
+  \fancyfoot[RE,LO]{}}% a chapter's own footer note must not run into the next chapters
+\newcommand{\EtoLbookendchapter}{\clearpage\onecolumn\let\input@path\@undefined\graphicspath{}}
+\makeatother
+
+\begin{document}
+
+\frontmatter
+\includepdf[pages=1]{covers/front.pdf}
+
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{40mm}
+  {\color{V}\fontsize{30}{36}\selectfont\textbf{Easy to Learn}}
+
+  \vspace{6mm}
+  {\Large Math Olympiads}
+
+  \vfill
+  {\small The text of the book is distributed under the CC BY-SA 4.0 licence}
+
+  \vspace{2mm}
+  {\small 2026}
+\end{center}
+\clearpage
+
+% Copyright page (TG 8718)
+\thispagestyle{empty}
+\null\vfill
+{\small\urlstyle{same}
+\noindent{\color{V}\large\bfseries Easy to Learn}\par
+\noindent Math Olympiads\par
+\vspace{6mm}
+\noindent \copyright\ 2026 Oteu Kuanysh and the chapter authors\par
+\vspace{4mm}
+\noindent The text is distributed under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC~BY-SA~4.0):\\
+\url{https://creativecommons.org/licenses/by-sa/4.0/deed.en}\par
+\vspace{4mm}
+\noindent Website: \url{easytolearn.kz/en/}\par
+\vspace{4mm}
+\noindent Version of 15.12.2026\par
+}
+\clearpage
+
+% Authors (TG 8718, 8727, 8729). build.py writes the chapter rows into book-authors.tex
+% from the \chap{title}{authors} fields in order.yaml order.
+\thispagestyle{empty}
+{\raggedright\Large\bfseries\color{V} Authors\par}
+\vspace{2pt}
+{\color{V}\rule{3em}{1.2pt}}\par
+\vspace{6pt}
+{\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}X@{}}
+\input{book-authors.tex}
+\end{tabularx}\par
+\vspace{8pt}
+{\raggedright\large\bfseries\color{V} Editors\par}
+\vspace{2pt}
+{\color{V}\rule{3em}{1.2pt}}\par
+\vspace{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}X@{}}
+Lead editor and layout & Lim Erik\\
+Section editors: & \\
+\quad combinatorics & Lim Erik, Abdirov Omar\\
+\quad algebra & Kim Denis\\
+\quad number theory & Kurmankulov Sultan, Ualikhan Alnur\\
+\end{tabularx}\par
+}
+\clearpage
+
+\fancyhead[LO]{\contentsname}
+{\hypersetup{linkcolor=black}\tableofcontents}
+
+% the blank left page before page 1 has no running head
+\clearpage{\pagestyle{empty}\cleardoublepage}
+\mainmatter
+\input{book-chapters.tex}% all 40 chapters, interludes included, in order.yaml order (TG 8902)
+
+\clearpage
+\includepdf[pages=1]{covers/back.pdf}
+\end{document}

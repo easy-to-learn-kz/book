@@ -1,7 +1,7 @@
 # Builds the book PDF and the site easytolearn.kz.
 # pull_request: build only, so a contributor sees at once whether the change breaks the book or the site.
 # push to main: build, then deploy the site to easy-to-learn-kz/easytolearn.kz (GitHub Pages, domain easytolearn.kz)
-# and put the PDF into the release "latest".
+# and put the PDFs (Russian and English book) into the release "latest".
 name: build
 
 on:
@@ -50,7 +50,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/Tectonic
-          key: tectonic-${{ env.TECTONIC_VERSION }}-${{ hashFiles('tex/EtoL.sty', 'book/main-ru.tex') }}
+          key: tectonic-${{ env.TECTONIC_VERSION }}-${{ hashFiles('tex/EtoL.sty', 'book/main-ru.tex', 'book/main-en.tex') }}
           restore-keys: tectonic-${{ env.TECTONIC_VERSION }}-
 
       - name: Cache converted figures
@@ -68,6 +68,9 @@ jobs:
       - name: Build the PDF
         run: python book/build.py
 
+      - name: Build the English PDF
+        run: python book/build.py --lang en
+
       - name: Build the site
         run: python site/build.py --no-prerender
 
@@ -78,9 +81,10 @@ jobs:
         run: |
           test "$(cat site/_site/CNAME)" = "easytolearn.kz"
           test -s site/_site/files/EasyToLearn-ru.pdf
+          test -s site/_site/files/EasyToLearn-en.pdf
           test -f site/_site/.nojekyll
           if grep -rl --include=*.html 'cdn.jsdelivr.net/npm/mathjax' site/_site; then echo "pages above kept runtime MathJax"; exit 1; fi
-          ls -la book/EasyToLearn-ru.pdf
+          ls -la book/EasyToLearn-ru.pdf book/EasyToLearn-en.pdf
           du -sh site/_site
 
       - name: Upload site
@@ -96,6 +100,13 @@ jobs:
         with:
           name: EasyToLearn-ru
           path: book/EasyToLearn-ru.pdf
+          retention-days: 30
+
+      - name: Upload English PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: EasyToLearn-en
+          path: book/EasyToLearn-en.pdf
           retention-days: 30
 
   deploy:
@@ -133,7 +144,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp site/_site/files/EasyToLearn-ru.pdf EasyToLearn-ru.pdf
+          cp site/_site/files/EasyToLearn-en.pdf EasyToLearn-en.pdf
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create latest EasyToLearn-ru.pdf --target "$GITHUB_SHA" --latest \
+          gh release create latest EasyToLearn-ru.pdf EasyToLearn-en.pdf --target "$GITHUB_SHA" --latest \
             --title "Easy to Learn, последняя сборка" \
-            --notes "PDF собран автоматически из ${GITHUB_SHA::7} ($(date -u +%Y-%m-%d)). Тот же файл: https://easytolearn.kz/files/EasyToLearn-ru.pdf"
+            --notes "PDF собран автоматически из ${GITHUB_SHA::7} ($(date -u +%Y-%m-%d)). Те же файлы: https://easytolearn.kz/files/EasyToLearn-ru.pdf и https://easytolearn.kz/files/EasyToLearn-en.pdf"

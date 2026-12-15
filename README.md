@@ -35,12 +35,13 @@ python3 site/build.py --serve    # собрать и открыть на http://
 
 ```sh
 python3 book/build.py            # книга: book/EasyToLearn-ru.pdf
+python3 book/build.py --lang en  # английская книга: book/EasyToLearn-en.pdf (главы <глава>/en/, интерлюдии translations/en)
 python3 book/build.py --asy      # сначала перерисовать рисунки из .asy
 python3 book/build.py --no-md    # не пересобирать главы из translations/ru/*.md
 TECTONIC=/path/to/tectonic python3 book/build.py   # если tectonic не в PATH
 ```
 
-Промежуточные файлы складываются в `book/_build/` (в git не попадают).
+Промежуточные файлы складываются в `book/_build/` и `book/_build-en/` (в git не попадают). PDF отдельных глав лежат рядом с исходниками (`<глава>/ru/*.pdf`, `<глава>/en/*.pdf`), их пересобирают вручную.
 
 ## Лицензия
 

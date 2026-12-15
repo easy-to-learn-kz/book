@@ -8,7 +8,8 @@ Sources (nothing is changed in them):
   <section>/<chapter>/{kk,en}/*.tex   translated chapters, picked up automatically when the folder has a .tex
   translations/ru/NN_*.md         intro and interlude pages (md2html.py), their pictures in translations/ru/img/
   translations/{kk,en}/NN_*.md    translated interludes, matched to the Russian page by the number NN
-  book/EasyToLearn-ru.pdf         the whole book (download button), chapter PDFs next to sources
+  book/EasyToLearn-<lang>.pdf     the whole book (download button; a language without its own PDF links the
+                                  Russian one), chapter PDFs next to sources
   book/covers/front.png, back.png covers
 
 Languages (TG 9788 "Сайт должен быть на 3 языках"): Russian at the site root (the URLs as before), Kazakh under /kk/,
@@ -165,7 +166,7 @@ T = {
         'auth_h1': 'Authors', 'auth_sub': 'The author of the book, chapter authors and section editors. Cover and illustrations: Адина Цой.',
         'auth_book': 'author of the book', 'auth_ed': 'editing: %s', 'auth_join': 'Want to be on this list? <a href="../#together">Write it together →</a>',
         'chg_h1': 'What\'s new', 'chg_sub': 'Latest changes to the book. Current PDF version: v{ver}.',
-        'chg_dl': 'Download the book (PDF, in Russian)', 'chg_all': 'Every edit line by line: <a href="{repo}/commits/main">repository history</a>.',
+        'chg_dl': 'Download the book (PDF, in Russian)', 'chg_dl_own': 'Download the book (PDF)', 'chg_all': 'Every edit line by line: <a href="{repo}/commits/main">repository history</a>.',
         'chg_desc': 'What is new in the book Easy to Learn: latest changes by date.',
         'tr_h1': 'Translate a chapter',
         'tr_sub': 'The book is written in Russian. Ready in Kazakh: {nkk} of {n} chapters, in English: {nen} of {n}. Pick a chapter and press the button: a request opens on GitHub, so that two people do not translate the same chapter.',
@@ -272,7 +273,7 @@ def page(path, title, body, active='', desc='', extra_head='', math=False, body_
     nav = []
     for href, key in NAV:
         if href == '#download':
-            nav.append('<a class="nav-dl" href="%sfiles/EasyToLearn-ru.pdf" download>%s</a>' % (R, t(key)))
+            nav.append('<a class="nav-dl" href="%sfiles/%s" download>%s</a>' % (R, book_pdf(), t(key)))
             continue
         cls = ' class="active"' if active == href else ''
         nav.append('<a href="%s"%s>%s</a>' % ((LR + href) or './', cls, t(key)))
@@ -334,7 +335,7 @@ def page(path, title, body, active='', desc='', extra_head='', math=False, body_
   <div class="wrap foot-in">
     <div class="foot-brand">{logo}<b>Easy to Learn</b></div>
     <div class="foot-cols">
-      <div><b>{f_book}</b><a href="{lr}chapters/">{f_toc}</a><a href="{lr}authors/">{f_authors}</a><a href="{r}files/EasyToLearn-ru.pdf" download>{f_pdf}</a></div>
+      <div><b>{f_book}</b><a href="{lr}chapters/">{f_toc}</a><a href="{lr}authors/">{f_authors}</a><a href="{r}files/{bookpdf}" download>{f_pdf}</a></div>
       <div><b>{f_together}</b><a href="{repo}">{f_repo}</a><a href="{repo}/issues">{f_issues}</a><a href="{repo}/blob/main/CONTRIBUTING.md">{f_help}</a></div>
     </div>
     <p class="lic"><a href="{cc}" rel="license">CC BY-SA 4.0</a> · © 2026 {author} {f_lic}</p>
@@ -347,7 +348,7 @@ def page(path, title, body, active='', desc='', extra_head='', math=False, body_
 '''.format(t=ESC(full_title), d=ESC(desc or t('desc')), lang=LANG, loc=OG_LOCALE[LANG], head=head,
            dom=DOMAIN, r=R, lr=LR, v=VERSION, fu=fu, mj=mathjs, eh=extra_head, bc=body_class, logo=LOGO % R, nav=''.join(nav),
            switch=switch, langlabel=t('lang_label'), skip=t('skip'), menu=t('menu'), close=t('close'),
-           f_book=t('f_book'), f_toc=t('f_toc'), f_authors=t('nav_authors'), f_pdf=t('f_pdf'), f_together=t('f_together'),
+           f_book=t('f_book'), f_toc=t('f_toc'), f_authors=t('nav_authors'), f_pdf=t('f_pdf'), bookpdf=book_pdf(), f_together=t('f_together'),
            f_repo=t('f_repo'), f_issues=t('f_issues'), f_help=t('f_help'), f_lic=t('f_lic'), cc=t('cc'),
            repo=REPO, author=AUTHOR, body=body, build=BUILD)
 
@@ -384,6 +385,12 @@ MATHJAX = ('<script>\nwindow.MathJax = %s;\n</script>\n<script defer src="%s"></
 
 VERSION = '2'
 BUILD = ''
+
+
+def book_pdf():
+    """File name of the whole-book PDF the current language links: its own EasyToLearn-<lang>.pdf, else the Russian one."""
+    own = 'EasyToLearn-%s.pdf' % LANG
+    return own if os.path.exists(os.path.join(ROOT, 'book', own)) else 'EasyToLearn-ru.pdf'
 
 
 def write(path, text):
@@ -565,7 +572,9 @@ def build_assets():
     bw, bh = Image.open(os.path.join(SITE, 'brand', 'book_cutout.png')).size
     BOOK_SIZE = (bw // 2, bh // 2)   # PNG body; browsers accept it
     os.makedirs(os.path.join(OUT, 'files', 'chapters'), exist_ok=True)
-    shutil.copy(os.path.join(ROOT, 'book', 'EasyToLearn-ru.pdf'), os.path.join(OUT, 'files', 'EasyToLearn-ru.pdf'))
+    for f in sorted(os.listdir(os.path.join(ROOT, 'book'))):   # EasyToLearn-ru.pdf and the translated books
+        if re.fullmatch(r'EasyToLearn-[a-z]{2}\.pdf', f):
+            shutil.copy(os.path.join(ROOT, 'book', f), os.path.join(OUT, 'files', f))
     article_imgs(os.path.join(MD, 'img'), os.path.join(OUT, 'img', 'articles'))
     for lg in TR_LANGS:              # pictures of translated interludes: img/articles/<lg>/, missing ones from the Russian folder
         d = os.path.join(ROOT, 'translations', lg, 'img')
@@ -625,10 +634,10 @@ def all_authors(chapters):
 
 
 def build_home(chapters, arts):
-    pdf = os.path.join(OUT, 'files', 'EasyToLearn-ru.pdf')
+    pdf = os.path.join(OUT, 'files', book_pdf())
     nprob = sum(c['problems'] for c in chapters)
     authors = all_authors(chapters)
-    note = size_mb(pdf) + ((', ' + t('pdf_lang')) if t('pdf_lang') else '')
+    note = size_mb(pdf) + ((', ' + t('pdf_lang')) if t('pdf_lang') and book_pdf() == 'EasyToLearn-ru.pdf' else '')
     body = '''
 <section class="hero2">
   <div class="wrap hero2-in">
@@ -636,7 +645,7 @@ def build_home(chapters, arts):
       <h1>{h1}</h1>
       <p class="hero2-sub">{sub}</p>
       <div class="cta">
-        <a class="btn btn-primary big" href="\x07files/EasyToLearn-ru.pdf" download>{dl}{dlt}</a>
+        <a class="btn btn-primary big" href="\x07files/{bookpdf}" download>{dl}{dlt}</a>
         <a class="btn btn-ghost big" href="chapters/">{ro}</a>
       </div>
       <p class="hero2-note">v{ver} · {note} · <a href="changes/">{wn}</a></p>
@@ -662,14 +671,14 @@ def build_home(chapters, arts):
 <section class="free-end">
   <div class="wrap narrow center">
     <p class="free-line">{free} · <a href="{cc}" rel="license">CC BY-SA 4.0</a></p>
-    <p class="cta center"><a class="btn btn-primary big" href="\x07files/EasyToLearn-ru.pdf" download>{dl}{dlt}</a></p>
+    <p class="cta center"><a class="btn btn-primary big" href="\x07files/{bookpdf}" download>{dl}{dlt}</a></p>
   </div>
 </section>
 
 '''.format(h1=t('h1'), sub=(n_chapters(len(chapters)) + ', ' + n_problems(nprob) + ' с решениями') if LANG == 'ru' else
            (n_chapters(len(chapters)) + ', шешімдері бар ' + n_problems(nprob)) if LANG == 'kk' else
            (n_chapters(len(chapters)) + ', ' + n_problems(nprob) + ' with solutions'),
-           dlt=t('f_pdf'), ro=t('read_online'), note=note, wn=t('whats_new'), trust=t('trust').format(n=len(authors)),
+           dlt=t('f_pdf'), bookpdf=book_pdf(), ro=t('read_online'), note=note, wn=t('whats_new'), trust=t('trust').format(n=len(authors)),
            tog=t('together'), ce=t('c_err'), cp=t('c_prob'), ct=t('c_tr'), hh=t('how_help'), free=t('free'), cc=t('cc'),
            dl=DL_ICON, gh=GH_ICON, repo=REPO,
            ver=book_version(), bw=BOOK_SIZE[0], bh=BOOK_SIZE[1], issue_err=form_url('oshibka.yml'), issue_prob=form_url('zadacha.yml'))
@@ -687,9 +696,9 @@ def build_changes():
     body = '''<section class="pagehead"><div class="wrap narrow"><h1>{h1}</h1>
 <p class="sub">{sub}</p></div></section>
 <section class="wrap narrow chg">{days}
-<p class="cta"><a class="btn btn-primary" href="\x07files/EasyToLearn-ru.pdf" download>{dl}{dlt}</a></p>
+<p class="cta"><a class="btn btn-primary" href="\x07files/{bookpdf}" download>{dl}{dlt}</a></p>
 <p class="sub">{all}</p></section>'''.format(
-        h1=t('chg_h1'), sub=t('chg_sub').format(ver=book_version()), days=days, dl=DL_ICON, dlt=t('chg_dl'),
+        h1=t('chg_h1'), sub=t('chg_sub').format(ver=book_version()), days=days, dl=DL_ICON, dlt=t('chg_dl') if book_pdf() == 'EasyToLearn-ru.pdf' else t('chg_dl_own'), bookpdf=book_pdf(),
         all=t('chg_all').format(repo=REPO))
     write('changes/index.html', page('changes/', t('chg_h1'), body, fonts='ui', desc=t('chg_desc')))
 

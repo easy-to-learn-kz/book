@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Build the whole Russian book: structured/book/EasyToLearn-ru.pdf.
+"""Build the whole book: structured/book/EasyToLearn-ru.pdf (default) or, with --lang en,
+the English book structured/book/EasyToLearn-en.pdf (chapters from <chapter>/en/, interludes
+from translations/en, main file main-en.tex, working folder _build-en/).
 
 Chapters stay standalone documents (each still builds on its own). This script copies every
 chapter listed in order.yaml into _build/ch/<id>/, splits its .tex into preamble and body
@@ -14,7 +16,7 @@ committed <tex>-N.asy.
 Interludes: interludes/ru/*.tex are generated from translations/ru/*.md by md2tex.py when
 that folder exists (--no-md keeps the committed .tex).
 
-usage: python3 book/build.py [--asy] [--no-md]
+usage: python3 book/build.py [--lang ru|en] [--asy] [--no-md]
 TeX: tectonic (path in $TECTONIC, default: tectonic from PATH).
 """
 import os
@@ -26,10 +28,19 @@ import sys
 BOOK = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BOOK)                      # structured/
 PROJ = os.path.dirname(ROOT)                      # easy_to_learn/
+LANG = 'ru'
 B = os.path.join(BOOK, '_build')
 TECTONIC = os.environ.get('TECTONIC', shutil.which('tectonic') or 'tectonic')
 COVERS = os.path.join(BOOK, 'covers')
 MD = os.path.join(ROOT, 'translations', 'ru')
+
+
+def set_lang(lang):
+    """Point the build at one language: chapter folders <path>/<lang>/, translations/<lang>, main-<lang>.tex."""
+    global LANG, B, MD
+    LANG = lang
+    B = os.path.join(BOOK, '_build' if lang == 'ru' else '_build-' + lang)
+    MD = os.path.join(ROOT, 'translations', lang)
 
 # preamble lines of chapters that repeat what EtoL.sty already does at \begin{document}
 DROP = re.compile(r'^\s*(\\definecolor\{[VO]\}|\\pagestyle\{fancy\}|\\fancyhead|\\fancyfoot|'
@@ -157,6 +168,8 @@ def fix_bib_names(path):
 
 def main():
     args = sys.argv[1:]
+    if '--lang' in args:
+        set_lang(args[args.index('--lang') + 1])
     chapters, seq = read_order()
     if os.path.isdir(MD) and '--no-md' not in args:
         sys.path.insert(0, BOOK)
@@ -164,8 +177,9 @@ def main():
         for f in sorted(os.listdir(MD)):
             m = re.match(r'^(\d\d)_.*\.md$', f)
             if m:
-                tex = md2tex.convert(open(os.path.join(MD, f), encoding='utf-8').read(), '')   # no author line on intro/interlude pages (TG 8883)
-                open(os.path.join(BOOK, 'interludes', 'ru', m.group(1) + '.tex'), 'w', encoding='utf-8').write(tex)
+                tex = md2tex.convert(open(os.path.join(MD, f), encoding='utf-8').read(), '', LANG)   # no author line on intro/interlude pages (TG 8883)
+                os.makedirs(os.path.join(BOOK, 'interludes', LANG), exist_ok=True)
+                open(os.path.join(BOOK, 'interludes', LANG, m.group(1) + '.tex'), 'w', encoding='utf-8').write(tex)
     shutil.rmtree(B, ignore_errors=True)
     os.makedirs(os.path.join(B, 'ch'))
     shutil.copy(os.path.join(ROOT, 'tex', 'EtoL.sty'), B)
@@ -176,13 +190,16 @@ def main():
         shutil.copy(asy_sty, B)
     shutil.copytree(os.path.join(BOOK, 'interludes'), os.path.join(B, 'interludes'))
     os.makedirs(os.path.join(B, 'covers'))
-    shutil.copy(os.path.join(COVERS, 'front.pdf'), os.path.join(B, 'covers', 'front.pdf'))
-    shutil.copy(os.path.join(COVERS, 'back.pdf'), os.path.join(B, 'covers', 'back.pdf'))
-    shutil.copy(os.path.join(BOOK, 'main-ru.tex'), B)
+    for side in ('front', 'back'):   # covers/<side>-<lang>.pdf when the language has its own cover
+        own = os.path.join(COVERS, '%s-%s.pdf' % (side, LANG))
+        shutil.copy(own if os.path.exists(own) else os.path.join(COVERS, side + '.pdf'),
+                    os.path.join(B, 'covers', side + '.pdf'))
+    main_tex = 'main-%s.tex' % LANG
+    shutil.copy(os.path.join(BOOK, main_tex), B)
     allbibs, allpk, pre_lines, chap_lines = [], [], [], []
     for ch in chapters:
         dst = os.path.join(B, 'ch', ch['id'])
-        shutil.copytree(os.path.join(ROOT, ch['path'], 'ru'), dst,
+        shutil.copytree(os.path.join(ROOT, ch['path'], LANG), dst,
                         ignore=shutil.ignore_patterns('_replaced', '_versions', '*.orig.*'))
         if '--asy' in args:
             for a in sorted(os.listdir(dst)):
@@ -196,14 +213,14 @@ def main():
         allbibs += bibs
         allpk += [p for p in pk if p not in allpk]
         if keep:
-            pre_lines.append('%% from %s/ru/%s.tex' % (ch['path'], ch['tex']))
+            pre_lines.append('%% from %s/%s/%s.tex' % (ch['path'], LANG, ch['tex']))
             pre_lines.append('\\graphicspath{{ch/%s/}}' % ch['id'])
             pre_lines += keep
         ch['lines'] = ['\\EtoLbookchapter{ch/%s/}{%s}' % (ch['id'], ch['tex']),
                        '\\input{ch/%s/book-body.tex}' % ch['id'], '\\EtoLbookendchapter']
     # the whole book in order.yaml order: math chapters and interludes mixed (TG 8902)
     for kind, it in seq:
-        chap_lines += it['lines'] if kind == 'ch' else ['\\input{interludes/ru/%s.tex}' % it]
+        chap_lines += it['lines'] if kind == 'ch' else ['\\input{interludes/%s/%s.tex}' % (LANG, it)]
     with open(os.path.join(B, 'book-preamble.tex'), 'w', encoding='utf-8') as f:
         f.write('% generated by build.py\n' + '\n'.join(allpk) + '\n')
         f.write('\n'.join('\\addbibresource{%s}' % b for b in allbibs) + '\n')
@@ -219,14 +236,15 @@ def main():
             if ch['authors'].strip():
                 f.write('%s & %s\\\\\n' % (ch['title'], ch['authors']))
     env = dict(os.environ, LANG='C')
-    r = subprocess.run([TECTONIC, '--keep-intermediates', '--keep-logs', 'main-ru.tex'],
+    r = subprocess.run([TECTONIC, '--keep-intermediates', '--keep-logs', main_tex],
                        cwd=B, env=env, capture_output=True, text=True, timeout=3600)
     open(os.path.join(B, 'build.out'), 'w').write(r.stdout + r.stderr)
     print('tectonic exit', r.returncode)
-    pdf = os.path.join(B, 'main-ru.pdf')
+    pdf = os.path.join(B, main_tex[:-4] + '.pdf')
+    out = os.path.join(BOOK, 'EasyToLearn-%s.pdf' % LANG)
     if r.returncode == 0 and os.path.exists(pdf):
-        shutil.copy(pdf, os.path.join(BOOK, 'EasyToLearn-ru.pdf'))
-        print('ok', os.path.join(BOOK, 'EasyToLearn-ru.pdf'))
+        shutil.copy(pdf, out)
+        print('ok', out)
     else:
         print((r.stdout + r.stderr)[-3000:])
         sys.exit(1)

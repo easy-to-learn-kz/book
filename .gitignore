@@ -24,6 +24,7 @@ _minted*/
 
 # book/build.py working folder
 book/_build/
+book/_build-*/
 
 # Python
 __pycache__/
