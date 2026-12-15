@@ -2,7 +2,7 @@
 
 You are starting a long journey, and it will include not just problem-solving and becoming smart, but lots of emotions, wins and losses, and constant questions like "Am I worth it?", you will find friends, a large community of people who love math, you will defend yourself from mad teachers, you will create value yourself, and so much more. To win in the olympiads, first, you have to feel the vibe and understand its nature.
 
-## 1) Everyone wants to win and they won't
+## 1) Everyone wants to win, but not everyone will
 
 At our school, when we announced the course of math olympiads, 400 pupils of 7th grade wanted to participate. Only 10 of them left till 10th grade. Which is 2.5%, and every one of them won some valuable olympiads. No matter how talented, hard-working or lazy they were, every one of them won something.
 

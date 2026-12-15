@@ -10,7 +10,7 @@ This rich guy cared. This is Euclid, the "father of geometry". And he needs some
 
 His idea was that you could ask why for any statement, and there exists an answer (except for axioms), and if you are smart enough, you will find it. Let's try to ask why for every statement in this simple theorem:
 
-> **The first sign of equality of triangles.** Given two triangles $ABC$ and $A_1B_1C_1$, with $AB = A_1B_1$, $BC = B_1C_1$, $\angle ABC = \angle A_1B_1C_1$. Then the two triangles are equal.
+> **Side-angle-side (SAS) congruence.** Given two triangles $ABC$ and $A_1B_1C_1$, with $AB = A_1B_1$, $BC = B_1C_1$, $\angle ABC = \angle A_1B_1C_1$. Then the two triangles are congruent.
 >
 > Why? If you move the second triangle on top of the first one so that point $B_1$ is matched with point $B$, segment $B_1A_1$ lies on ray $BA$, and points $C$ and $C_1$ are on the same side of line $AB$, then point $A_1$ will be matched with point $A$. It is pretty obvious, but we still can ask why:
 >
