@@ -14,7 +14,7 @@
 Теперь же нырнем в теорию и поймём как они устроены. 
 
 \begin{center}
-    \textbf{Неравенства о средних}    
+    \hypertarget{Cauchy Inequality}{\textbf{Неравенства о средних}}    
 \end{center}
 
 Для положительных чисел \(a_1, a_2, \ldots, a_n\) выполняются данные неравенства:
@@ -33,7 +33,6 @@
 Для случая когда \(n=1\), \(\text{GM}=a_1=\text{AM}\), поэтому неравенство верно. Для \(n=2\), так как \(\left(\sqrt{a}-\sqrt{b}\right)^2\geq 0\), то \[a-2\sqrt{ab}+b\geq 0\,,\]\[\frac{a+b}{2}\geq \sqrt{ab}\,.\]
 Следовательно неравенство GM-AM верно и для \(n=2\).
 
-\newpage
 
 Допустим, что для \(n=k\) неравенство верно, докажем для \(n=k+1\):
 \[\text{AM}=\frac{a_1+a_2+\cdots+a_{k+1}}{k+1}\,,\]\[\left(k+1\right)\text{AM}=a_1+a_2+\cdots+a_{k+1}\,,\]\[k\text{AM}=a_1+a_2+\cdots+a_{k+1}-\text{AM}=a_2+a_3+\cdots+a_k+\left(a_1+a_{k+1}-\text{AM}\right)\,,\]\[\text{AM}=\frac{a_2+a_3+\cdots+a_k+\left(a_1+a_{k+1}-\text{AM}\right)}{k}\,.\]
@@ -50,7 +49,6 @@
 
 С помощью математической индукции, утверждение верно для \(n=k+1\), так как было верно для \(n=k\), и было верно начиная с \(n=1\) и \(n=2\), тогда мы можем заключить, что это утверждение верно для всех \(n\in\mathbb{Z}^+\).
 
-\newpage
 
 \textbf{Доказательство QM-AM:} 
 
@@ -76,7 +74,6 @@
 
 Что и требовалось.
 
-\newpage
 
 \example
 
@@ -135,7 +132,6 @@
 
 \Square
 
-\newpage
 
 \begin{problem}[BMO, 2006]
 Пусть \(a,b,c > 0\) являются действительными положительными числами. Докажите, что \[ \frac{1}{a(b+1)} + \frac{1}{b(c+1)} + \frac{1}{c(a+1)} \geq \frac{3}{1 + abc}\]
@@ -183,7 +179,6 @@
 Последнее верно по AM-GM
 \end{solution}
 
-\newpage
 
 \begin{solution}
  Обозначим \(a + 2b = x, b+ 2c = y, c+ 2a = z\). Тогда нетрудно решить эту систему линейных уравнений относительно «неизвестных» \(a, b, c\).
@@ -214,7 +209,6 @@
 \(\Longleftrightarrow \frac{1+a}{a(1+b)}+\frac{b(1+c)}{(1+b)}+\frac{1+b}{b(1+c)}+\frac{c(1+a)}{(1+c)}+\frac{1+c}{c(1+a)}+\frac{a(1+b)}{(1+a)}\geq 6\Longleftrightarrow\)\allowbreak\(\frac{1+a}{a(1+b)}+\frac{b(1+c)}{(1+b)}+\frac{1+b}{b(1+c)}+\frac{c(1+a)}{(1+c)}+\frac{1+c}{c(1+a)}+\frac{a(1+b)}{(1+a)}\geq\)\allowbreak\(6\sqrt[6]{ \frac{1+a}{a(1+b)}\cdot\frac{b(1+c)}{(1+b)}\cdot\frac{1+b}{b(1+c)}\cdot\frac{c(1+a)}{(1+c)}\cdot\frac{1+c}{c(1+a)}\cdot\frac{a(1+b)}{(1+a)}}=6\)
 \end{solution}
 
-\newpage
 
 \begin{solution}
  Заменим \(a+b+c\) на \(\sqrt{(a+b+c)^2}\):

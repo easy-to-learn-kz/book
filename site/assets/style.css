@@ -513,6 +513,13 @@ section { scroll-margin-top: 70px; }
 html, body { overflow-x: clip; }   /* clip, not hidden: hidden on html+body makes body a scroll box and breaks the sticky header */
 .prose :is(p, li, td, th, .pbody, figcaption, blockquote, dd):has(mjx-container:not([display="true"])) { overflow-x: auto; overflow-y: hidden; }
 .prose pre { overflow-x: auto; max-width: 100%; }
+/* scroll hint (app.js adds sx-r / sx-l while part of a wide formula or table is hidden on that side):
+   the hidden side fades out, on any background (15.12.2026) */
+.sx-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+.sx-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
+.sx-l.sx-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+/* phones: display formulas a little smaller (MathJax writes about 113% inline), so fewer of them need a scroll */
+@media (max-width: 480px) { mjx-container[display="true"] { font-size: 100% !important; } }
 img, svg, video, canvas, iframe { max-width: 100%; }
 mjx-container[display="true"] { padding: 2px 0; }
 .tblwrap { overflow-x: auto; margin: 1em 0; }
@@ -605,7 +612,7 @@ details.hint > .sol-c { border-left: 3px solid var(--coral); padding-left: 14px;
 .tex .bib li { margin: .4em 0; }
 .tex .fn { font-size: .85em; color: var(--muted); }
 .tex .boxed-text { border: 1px solid currentColor; padding: 2px 6px; }
-.tex .c-V { color: var(--navy); } .tex .c-O { color: var(--coral-2); } .tex .c-red { color: #d33; } .tex .c-gray, .tex .c-srcgray { color: var(--muted); }
+.tex .c-V { color: var(--navy); } .tex .c-O { color: var(--coral-2); } .tex .c-red { color: #d33; } .tex .c-gray, .tex .c-srcgray { color: var(--muted); } .tex .c-yd { color: #b38600; }
 .tex .ul { text-decoration: underline; }
 .tex .sc { font-variant: small-caps; }
 .tex .tt { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }

@@ -28,7 +28,7 @@ Even if a problem doesn’t directly call for these ideas, it may still rely on 
 
 So, let’s move on to some theory and examples!
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{section}{Colorings}
 \sect{Colorings: theory (that’s all?)}
@@ -152,7 +152,6 @@ Let’s take a look at the types of colorings that are traditionally used (consi
   In its four-color form, it’s one of the most well-known and frequently used in problems.
 \end{minipage}
 
-\newpage
 
 \begin{center}
   \begin{asy}
@@ -240,7 +239,6 @@ Let’s take a look at the types of colorings that are traditionally used (consi
 
 Of course, there also exist \(3\)-color, \(5\)-color, and even \(n\)-color colorings that follow the same principle. The number of colors you use depends on the problem you’re solving -- and, returning to the quote from the beginning, your sense of when and which coloring to use comes with experience in olympiad mathematics. So, let’s not waste any time and move on to the problems! As usual, we’ll start with a few examples.
 
-\newpage
 
 \example
 
@@ -423,7 +421,7 @@ With this newly gained knowledge -- it’s problem-solving time!
 
 \end{solution}
 
-\newpage
+\needspace{12\baselineskip}
 
 \begin{wrapfigure}[1]{r}{0.25\linewidth}
   \centering
@@ -483,13 +481,12 @@ With this newly gained knowledge -- it’s problem-solving time!
 
 \begin{minipage}{\linewidth}
   \begin{solution}
-    Let us color the triangles as shown in the figure on the right. Then the number of \textbf{black} triangles will be \(\frac{n(n+1)}{2}\), and the number of \textcolor{white}{white} ones -- \(\frac{n(n-1)}{2}\).
+    Let us color the triangles as shown in the figure on the right. Then the number of \textbf{black} triangles will be \(\frac{n(n+1)}{2}\), and the number of \textbf{\textcolor{srcgray}{white}} ones -- \(\frac{n(n-1)}{2}\).
 
-    Two triangles with consecutive numbers are of different colors, therefore among the numbered triangles there are at most \(1\) more \textbf{black} than \textcolor{white}{white}. Therefore \[m \leqslant n^{2}-n+1=\frac{n(n-1)}{2}+\left(\frac{n(n-1)}{2}+1\right)\]
+    Two triangles with consecutive numbers are of different colors, therefore among the numbered triangles there are at most \(1\) more \textbf{black} than \textbf{\textcolor{srcgray}{white}}. Therefore \[m \leqslant n^{2}-n+1=\frac{n(n-1)}{2}+\left(\frac{n(n-1)}{2}+1\right)\]
   \end{solution}
 \end{minipage}
 
-\newpage
 
 \begin{minipage}{\linewidth}
   \begin{solution}
@@ -577,7 +574,7 @@ With this newly gained knowledge -- it’s problem-solving time!
   \end{solution}
 \end{minipage}
 
-\newpage \clearpage
+\needspace{8\baselineskip}
 
 \sect{History of coloring books}
 
@@ -588,7 +585,7 @@ Below are some of its illustrations:
 \vspace{1em}
 
 \includegraphics[width=0.4\textwidth]{Grid Coloring-2.png} \hfill
-\includegraphics[height=\ht\imgbox]{Grid Coloring-3.png}
+\includegraphics[height=\ht\imgbox]{Grid Coloring-3.jpg}
 
 \vspace{1em}
 
@@ -604,7 +601,7 @@ Due to the popularity of this book among American readers, artist \textit{Richar
     From that moment on, coloring books became firmly embedded in culture -- first American, and soon after global -- establishing themselves as one of the defining symbols of childhood.
 \end{minipage}
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{section}{Grid counting}
 \sect{Grid counting}
@@ -627,7 +624,6 @@ Now let's get to the point!
   \item Ideas from colorings, \hyperlink{Counting}{counting}, and related topics are often used.
 \end{enumerate}
 
-\newpage
 
 \example
 
@@ -833,7 +829,6 @@ Summing over all valid  \(n\) we get: \[2\cdot2019\cdot(2020\cdot3-4-5-6)=244097
   Summing over all \(k\), we get: \[\sum_{k=0}^{9}2^{k+1}\cdot3^{9-k}+2^{10}=2\cdot(3^{10}-2^{10})+2^{10}=2\cdot(3^{10}-2^{9})=117074\]
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Answer:} \(2^{2020}-2\) \vspace{0.5em}
@@ -911,7 +906,6 @@ Summing over all valid  \(n\) we get: \[2\cdot2019\cdot(2020\cdot3-4-5-6)=244097
   By combining both values we are getting the answer.
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Answer:} \(\binom{m+n}{m}=\frac{(m+n)!}{m! \cdot n!}\)
@@ -1034,7 +1028,6 @@ Summing over all valid  \(n\) we get: \[2\cdot2019\cdot(2020\cdot3-4-5-6)=244097
     \end{asy}
   \end{center}
 
-  \newpage
   
   Alternatively, any path from the lower-left corner to the upper-right corner, where each step consists of two units, can serve as the boundary of squares \(UL\) and squares \(LR\). And this is already a well-known task (if we consider this as a sequence of moves, then we need to choose where \(m\) moves up or \(n\) moves to the right will stand).
 \end{solution}

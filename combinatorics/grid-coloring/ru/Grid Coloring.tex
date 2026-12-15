@@ -28,7 +28,7 @@
 \addbibresource{sources.bib}
 
 \newsavebox{\GridColoring}
-\sbox{\GridColoring}{\includegraphics[width=0.4\textwidth]{Grid Coloring-4.png}}
+\sbox{\GridColoring}{\includegraphics[width=0.4\textwidth]{Grid Coloring-4.jpg}}
 
 \begin{document}
 
@@ -48,7 +48,7 @@
 
 Так что предлагаю наконец-то перейти к теории и примерам!
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{section}{Раскраски}
 \sect{Раскраски: теория (а почему так мало?)}
@@ -172,7 +172,6 @@
   В четырёхцветном варианте -- одна из самых известных и часто используемых в задачах.
 \end{minipage}
 
-\newpage
 
 \begin{center}
   \begin{asy}
@@ -266,7 +265,6 @@
   \includegraphics[width=0.75\textwidth]{Grid Coloring-2-pixel.png}
 \end{center}
 
-\newpage
 
 \example
 
@@ -299,7 +297,7 @@
 \example
 
 \begin{wrapfigure}{l}{0.35\textwidth}
-  \includegraphics[width=0.35\textwidth]{Grid Coloring-3.png}
+  \includegraphics[width=0.35\textwidth]{Grid Coloring-3.jpg}
 \end{wrapfigure}
 
 В квадратном мире было два королевства. В одном королевстве размера \(8km\times8km\) жили квадратные короли и его квадратные подданные, а в соседнем жили квадратные вредители, которые однажды уничтожили противоположные уголки царства размером \(1km\times1km\). Город устарел, а король захотел его обновить, и поэтому он нанял бригаду, которая работает исключительно с прямоугольными площадями размером \(1km\times2km\), а с другими размерами бригада работать отказывается. Сможет ли бригада обновить весь город полностью?
@@ -494,11 +492,10 @@
 
 \begin{minipage}{\linewidth}
   \begin{solution}
-    Раскрасим треугольники, как на рисунке справа, тогда \textbf{чёрных} треугольников будет \(\frac{n(n+1)}{2}\), а \textcolor{white}{белых} -- \(\frac{n(n-1)}{2}\). Два треугольника с последовательными номерами разного цвета, поэтому среди пронумерованных треугольников \textbf{чёрных} максимум на \(1\) больше, чем \textcolor{white}{белых}. Поэтому \[m \leqslant n^{2}-n+1=\frac{n(n-1)}{2}+\left(\frac{n(n-1)}{2}+1\right)\]
+    Раскрасим треугольники, как на рисунке справа, тогда \textbf{чёрных} треугольников будет \(\frac{n(n+1)}{2}\), а \textbf{\textcolor{srcgray}{белых}} -- \(\frac{n(n-1)}{2}\). Два треугольника с последовательными номерами разного цвета, поэтому среди пронумерованных треугольников \textbf{чёрных} максимум на \(1\) больше, чем \textbf{\textcolor{srcgray}{белых}}. Поэтому \[m \leqslant n^{2}-n+1=\frac{n(n-1)}{2}+\left(\frac{n(n-1)}{2}+1\right)\]
   \end{solution}
 \end{minipage}
 
-\newpage
 
 \begin{minipage}{\linewidth}
   \begin{solution}
@@ -589,7 +586,7 @@
   \end{solution}
 \end{minipage}
 
-\newpage \clearpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{section}{История раскрасок}
 \sect{История раскрасок}
@@ -600,8 +597,8 @@
 
 \vspace{1em}
 
-\includegraphics[width=0.4\textwidth]{Grid Coloring-4.png} \hfill
-\includegraphics[height=\ht\GridColoring]{Grid Coloring-5.png}
+\includegraphics[width=0.4\textwidth]{Grid Coloring-4.jpg} \hfill
+\includegraphics[height=\ht\GridColoring]{Grid Coloring-3.jpg}
 
 \vspace{1em}
 
@@ -619,7 +616,7 @@
     % \textbf{Тут должна быть инфа про конкурс, но я не уверен на счёт этой идеи}
 \end{minipage}
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{section}{Счёт в таблицах}
 \sect{Счёт в таблицах}
@@ -647,7 +644,6 @@
   \end{enumerate}
 \end{idea}
 
-\newpage
 
 \example
 
@@ -847,7 +843,6 @@
   Просуммировав по всем \(k\) получим: \[\sum_{k=0}^{9}2^{k+1}\cdot3^{9-k}+2^{10}=2\cdot(3^{10}-2^{10})+2^{10}=2\cdot(3^{10}-2^{9})=117074\]
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(2^{2020}-2\) \vspace{0.5em}
@@ -925,7 +920,6 @@
   Сложив оба значения получим ответ.
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(\binom{m+n}{m}=\frac{(m+n)!}{m! \cdot n!}\)
@@ -1048,7 +1042,6 @@
     \end{asy}
   \end{center}
 
-  \newpage
   
   И наоборот, любой путь из левого нижнего угла в правый верхний угол, где каждый шаг состоит из двух единиц, может служить границей квадратов \(UL\) и квадратов \(LR\). А это уже известная задача (если рассматривать это, как последовательность ходов, то надо выбрать где будут стоять \(m\) ходов вверх или \(n\) ходов вправо).
 \end{solution}

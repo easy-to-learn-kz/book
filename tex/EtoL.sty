@@ -102,6 +102,7 @@
 \definecolor{O}{RGB}{238, 123, 96}
 \definecolor{Od}{RGB}{196, 84, 58}   % darker O for links/terms (v2)
 \definecolor{srcgray}{gray}{0.45}    % problem source label (v2)
+\definecolor{Yd}{RGB}{179, 134, 0}   % dark yellow: text in a "rainbow" (yellow on white is unreadable, 15.12.2026)
 
 \newdimen\defh
 
@@ -130,6 +131,7 @@
 
 \newcommand{\chap}[2]{
   \stepcounter{chap}
+  \thispagestyle{EtoLopener}
   \fancyhead[RE,LO]{#1}
   \begin{center}
     \titlespacing{0}{10pt}{20pt}
@@ -146,7 +148,10 @@
   \textbf{\large #1}
 
   \vspace{0.5em}}
+% an example or problems heading never stays alone at the bottom of a page (the chapters have no
+% hard page breaks any more, 15.12.2026)
 \newcommand{\example}{
+  \ifvmode\needspace{6\baselineskip}\fi
   \stepcounter{example}
   \begin{tikzpicture}
     \draw[draw=V, line width=2pt]
@@ -154,6 +159,7 @@
     \node[text=V, font=\bfseries\Large] at (0,0) {\e\theexample};
   \end{tikzpicture}}
 \newcommand{\problems}{
+  \ifvmode\needspace{8\baselineskip}\fi
   \stepcounter{problems}
   \addcontentsline{toc}{subsection}{\p}
   \begin{tikzpicture}
@@ -246,17 +252,23 @@
 % v2: 5pt between problems/hints/solutions (skipped while a wrapfigure wraps: vspace breaks its line count)
 \newcommand{\EtoL@itemskip}{\par\ifdefined\WF@fudgeparshape\ifx\parshape\WF@fudgeparshape\else\vspace{5pt}\fi\else\vspace{5pt}\fi}
 \newcommand{\EtoL@src}{}
+\newcommand{\EtoL@srcfn}{}
 % source label at the end of the statement, right-aligned, small grey
 \newcommand{\EtoL@printsrc}{%
   \ifx\EtoL@src\@empty\else
     {\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil
-     \mbox{\footnotesize\color{srcgray}(\EtoL@src)}\parfillskip=0pt\finalhyphendemerits=0\par}%
+     % a \footnote in the label: mark inside the box, text after it (a box drops footnote text)
+     \def\footnote##1{\footnotemark\gdef\EtoL@srcfn{\footnotetext{##1}}}%
+     \mbox{\footnotesize\color{srcgray}(\EtoL@src)}\EtoL@srcfn\global\let\EtoL@srcfn\@empty
+     \parfillskip=0pt\finalhyphendemerits=0\par}%
   \fi}
 \newenvironment{problem}
   {\EtoL@itemskip
   \stepcounter{problem}
   \stepcounter{square}
-  \protected@write\@auxout{}{\string\EtoL@prob{\thepage}}%
+  % \leavevmode: the .aux write sits in the problem's first line, so a page break between
+  % problems cannot leave its square on the previous page (15.12.2026)
+  \leavevmode\protected@write\@auxout{}{\string\EtoL@prob{\thepage}}%
   \hyperlink{\number\numexpr\value{problems}+1\relax-\theproblem}{\textcolor{black}{\textbf{№\theproblem.}}%
   }%
   \@ifnextchar[{\@witholympiad}{\@withoutolympiad}
@@ -332,6 +344,8 @@
   \fancyhead[RE]{Easy to Learn}
   \fancyfoot{}
   \fancyfoot[RO,LE]{\EtoLsqfoot}
+  % chapter opener pages: no running head, the problem squares stay (15.12.2026)
+  \fancypagestyle{EtoLopener}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[RO,LE]{\EtoLsqfoot}}
   \parindent=0pt
   
   \begingroup
