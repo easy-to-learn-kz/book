@@ -15,6 +15,7 @@
 % real \chapter is made and the title is a plain centred block; the book keeps that look.)
 \renewcommand{\chap}[2]{
   \stepcounter{chap}
+  \thispagestyle{EtoLopener}% no running head on the chapter's first page
   \fancyhead[LO]{\EtoLheadtitle{#1}}
   \phantomsection\addcontentsline{toc}{chapter}{#1}
   \begin{center}
@@ -31,6 +32,7 @@
 % not step the chap counter, so problem numbering inside the math chapters stays as it was.
 \newcommand{\interlude}[2]{
   \clearpage
+  \thispagestyle{EtoLopener}%
   \fancyhead[LO]{\EtoLheadtitle{#1}}
   \phantomsection\addcontentsline{toc}{chapter}{#1}
   \begin{center}
@@ -56,7 +58,7 @@
   \def\input@path{{#1}}%
   \setcounter{asy}{0}%
   \def\Jobname{#1#2}%
-  \setcounter{figure}{0}\setcounter{table}{0}%
+  \setcounter{figure}{0}\setcounter{table}{0}\setcounter{footnote}{0}%
   \fancyfoot[RE,LO]{}}% a chapter's own footer note must not run into the next chapters
 \newcommand{\EtoLbookendchapter}{\clearpage\onecolumn\let\input@path\@undefined\graphicspath{}}
 \makeatother
@@ -130,6 +132,8 @@
 \fancyhead[LO]{\contentsname}
 {\hypersetup{linkcolor=black}\tableofcontents}
 
+% the blank left page before page 1 has no running head
+\clearpage{\pagestyle{empty}\cleardoublepage}
 \mainmatter
 \input{book-chapters.tex}% all 40 chapters, interludes included, in order.yaml order (TG 8902)
 

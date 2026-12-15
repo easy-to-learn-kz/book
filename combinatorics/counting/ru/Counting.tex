@@ -41,7 +41,7 @@
   Уверяем вас: вы сможете назвать ответ меньше чем за минуту.
 \end{quote}
 
-Для подсчёта вариантов разместить что-то используются \textit{разные} методы. Расскажу про несколько из них:
+\hypertarget{Counting}{}Для подсчёта вариантов разместить что-то используются \textit{разные} методы. Расскажу про несколько из них:
 
 \addcontentsline{toc}{section}{Классические формулы подсчёта}
 \addcontentsline{toc}{subsection}{Правило произведения}
@@ -51,7 +51,6 @@
 
 Действительно, вариантов выбрать первый элемент из своей группы будет равно \textbf{количеству элементов этой группы}, для второго элемента аналогично перемножив эти два значения получим \textbf{общее количество вариантов} выбрать два элемента из двух групп, т.к. каждому элементу из первой группы в пару есть любой элемент из второй. Очевидно, что таким подсчётом все возможные выборки будут посчитаны и никакая не будет посчитана дважды, для большего числа групп доказывается аналогично.
 
-\newpage
 
 \example
 
@@ -102,7 +101,6 @@
 
 Всего получилось \(3\cdot5=15\) маршрутов. Как видим, их количество равно произведению числа дорог из \(A\) в \(B\) на число дорог из \(B\) в \(C\).
 
-\newpage
 
 \example
 
@@ -116,11 +114,13 @@
 
 \textbf{Случаи выигрыша Тимура:} \(216-27=189\)
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{subsection}{Перестановки}
 
-\begin{wrapfigure}[9]{r}{0.15\linewidth}
+\hypertarget{Permutation}{\sect{Перестановки}}
+
+\begin{wrapfigure}{r}{0.15\linewidth}
   \setlength{\tabcolsep}{1pt}
   \begin{tabularx}{\linewidth}{CCC}
     \includegraphics{square.pdf} & \includegraphics{rhombus.pdf} & \includegraphics{star.pdf} \\
@@ -131,8 +131,6 @@
     \includegraphics{star.pdf} & \includegraphics{rhombus.pdf} & \includegraphics{square.pdf}
   \end{tabularx}
 \end{wrapfigure}
-
-\hypertarget{Permutation}{\sect{Перестановки}}
 
 Пусть имеется \(n\) различных элементов. Переставим их всеми возможными способами. Полученные комбинации называются \textbf{перестановками}, а их количество равно: \[P_{n}=n!=1\cdot2\cdot3\cdot\ldots\cdot n\]
 На первом месте может стоять любой из \(n\) элементов, на втором уже не может стоять этот же элемент, поэтому на второе место годится любой из \(n-1\) оставшихся и т.д. по \hyperlink{Product Rule}{правилу произведения} и выводится формула выше, также логично, что каждая перестановка будет посчитана и никакая не будет посчитана дважды.
@@ -153,11 +151,13 @@
 
 \textit{«Зафиксируем»} девушек. Тогда количество способов разбить участников на пары определяется выбором соответствующего мальчика для каждой девушки, то есть \hyperlink{Permutation}{перестановкой} десяти мальчиков или же \(10!\)
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{subsection}{Размещения}
 
-\begin{wrapfigure}[8]{r}{0.15\linewidth}
+\hypertarget{Arrangement}{\sect{Размещения}}
+
+\begin{wrapfigure}{r}{0.15\linewidth}
   \setlength{\tabcolsep}{1pt}
   \begin{tabularx}{0.7\linewidth}{CC}
     \includegraphics{square.pdf} & \includegraphics{rhombus.pdf} \\
@@ -168,8 +168,6 @@
     \includegraphics{star.pdf} & \includegraphics{rhombus.pdf}
   \end{tabularx}
 \end{wrapfigure}
-
-\hypertarget{Arrangement}{\sect{Размещения}}
 
 Пусть имеется \(n\) различных элементов. Выберем из них \(k\) и \textit{переставим} всеми возможными способами между собой. Полученные комбинации называются \textbf{размещениями} из \(n\) объектов по \(k\), а их количество равно: \[_{n}P_{k}=P(n,k)=P_{n}^{k}=A_{n}^{k}=n\cdot(n-1)\cdot\ldots\cdot(n-k+1)=\frac{n!}{(n-k)!}\]
 Вообще обозначений много, но мы будем использовать последнее. Доказывается аналогично формуле \hyperlink{Permutation}{перестановок}.
@@ -192,7 +190,7 @@
 
 Поскольку порядок важен, задача сводится к числу \hyperlink{Arrangement}{размещений} из \(25\) по \(3\) т.к. всего у Тимура \(3\) приёма пищи в день и \(25\) различных птичек на выбор: \[A_{25}^{3}=25\cdot24\cdot23=\frac{25!}{(25-3)!}=13800\]
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{subsection}{Сочетания}
 \hypertarget{Binomial Coefficient}{\sect{Сочетания}}
@@ -227,7 +225,6 @@
   Обозначение кол-ва сочетаний из \(n\) по \(k\), также называют \textit{биномиальным коэффициентом}.
 \end{note}
 
-\newpage
 
 \example
 
@@ -340,7 +337,7 @@
 \begin{solution}
   \textbf{Ответ:} \(125\)
   
-  По \hyperlink{Divisibility Rule for 5}{признаку делимости на 5}: последняя цифра числа должна делиться на \(5\). При этом она должна быть нечётной -- единственная такая цифра среди нечётных -- это \(5\). На остальных позициях могут стоять любые нечётные цифры. Следовательно, ответ: \[1\cdot5\cdot5\cdot5=125\]
+  По \hyperlink{Divisibility}{признаку делимости на 5}: последняя цифра числа должна делиться на \(5\). При этом она должна быть нечётной -- единственная такая цифра среди нечётных -- это \(5\). На остальных позициях могут стоять любые нечётные цифры. Следовательно, ответ: \[1\cdot5\cdot5\cdot5=125\]
 \end{solution}
 
 \begin{solution}
@@ -366,7 +363,6 @@
   Решение аналогично пункту а), за исключением того, что одно место уже занято Арланом. Значит, из оставшихся \(18\) учеников нужно выбрать ещё троих, поэтому общее число способов равно: \[\binom{18}{3}=\frac{18!}{(18-3)!\cdot3!}=816\]
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(2300\)
@@ -400,7 +396,6 @@
   По \hyperlink{Product Rule}{правилу произведения} получаем: \[4\cdot2^{3}=4\cdot8=32\]
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(672\)
@@ -472,7 +467,6 @@
   Применив несколько раз \hyperlink{Product Rule}{правило произведения} получаем ответ: \[4\cdot12+24\cdot11+36\cdot10=48+264+360=672\]
 \end{solution}
 
-\newpage
 
 \begin{solution}
   а) \textbf{Ответ:} \(17160\)
@@ -495,30 +489,29 @@
 \end{solution}
 
 \begin{solution}
-  Пусть на белых клетках шахматной доски можно разместить максимум \(k\) слонов, и это можно сделать \(n\) способами. Это никак не мешает размещению слонов на \textbf{чёрных} клетках. Так как множество \textbf{чёрных} клеток получается из множества \textcolor{white}{белых} поворотом доски на \(90^{\circ}\), на них также можно разместить \(k\) слонов, тем же числом способов. Следовательно всего таких расстановок: \(n^{2}\).
+  Пусть на белых клетках шахматной доски можно разместить максимум \(k\) слонов, и это можно сделать \(n\) способами. Это никак не мешает размещению слонов на \textbf{чёрных} клетках. Так как множество \textbf{чёрных} клеток получается из множества \textbf{\textcolor{srcgray}{белых}} поворотом доски на \(90^{\circ}\), на них также можно разместить \(k\) слонов, тем же числом способов. Следовательно всего таких расстановок: \(n^{2}\).
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(1990\)
 
-  Обозначим каждого депутата \textit{точкой}. Соединим две точки \textcolor{red}{красным} отрезком, если соответствующие депутаты дружат, и \textcolor{blue}{синим} в противном случае. Теперь задача перетекает в \textit{нахождение количества «одноцветных» треугольников} найдём их вычтя из общего числа треугольников \textcolor{red}{р}\textcolor{orange}{а}\textcolor{yellow}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{yellow}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{е} варианты.
+  Обозначим каждого депутата \textit{точкой}. Соединим две точки \textcolor{red}{красным} отрезком, если соответствующие депутаты дружат, и \textcolor{blue}{синим} в противном случае. Теперь задача перетекает в \textit{нахождение количества «одноцветных» треугольников} найдём их вычтя из общего числа треугольников \textcolor{red}{р}\textcolor{orange}{а}\textcolor{Yd}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{Yd}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{е} варианты.
 
   Введём понятие \textit{угол}, как треугольник без одной стороны (всё ещё \(3\) точки) и \textit{вершина угла}, как точка в угле из которой выходит два отрезка.
 
-  Заметим, что в одноцветных треугольниках все углы тоже одноцветные, а \textcolor{red}{р}\textcolor{orange}{а}\textcolor{yellow}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{yellow}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{е} состоят из двух \textcolor{red}{р}\textcolor{orange}{а}\textcolor{yellow}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{yellow}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{х} углов и одного одноцветного, т.е. все \textcolor{red}{р}\textcolor{orange}{а}\textcolor{yellow}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{yellow}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{е} углы бьются на пары образующие \textcolor{red}{р}\textcolor{orange}{а}\textcolor{yellow}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{yellow}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{е} треугольники, поэтому достаточно посчитать количество таких пар.
+  Заметим, что в одноцветных треугольниках все углы тоже одноцветные, а \textcolor{red}{р}\textcolor{orange}{а}\textcolor{Yd}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{Yd}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{е} состоят из двух \textcolor{red}{р}\textcolor{orange}{а}\textcolor{Yd}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{Yd}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{х} углов и одного одноцветного, т.е. все \textcolor{red}{р}\textcolor{orange}{а}\textcolor{Yd}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{Yd}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{е} углы бьются на пары образующие \textcolor{red}{р}\textcolor{orange}{а}\textcolor{Yd}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{Yd}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{е} треугольники, поэтому достаточно посчитать количество таких пар.
 
-  Рассмотрим любую точку из неё выходит \(6\) \textcolor{red}{красных} и \(30-1-6=23\) \textcolor{blue}{синих} отрезка, \textcolor{red}{р}\textcolor{orange}{а}\textcolor{yellow}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{yellow}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{й} угол состоит из вершины и двух отрезков разного цвета, поэтому количество \textcolor{red}{р}\textcolor{orange}{а}\textcolor{yellow}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{yellow}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{х} углов вершинами которых является именно эта точка равно количеству выборов \textcolor{blue}{синего} и \textcolor{red}{красного} отрезка выходящего из неё по \hyperlink{Product Rule}{правилу произведения} это: \[6\cdot23\]
+  Рассмотрим любую точку из неё выходит \(6\) \textcolor{red}{красных} и \(30-1-6=23\) \textcolor{blue}{синих} отрезка, \textcolor{red}{р}\textcolor{orange}{а}\textcolor{Yd}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{Yd}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{й} угол состоит из вершины и двух отрезков разного цвета, поэтому количество \textcolor{red}{р}\textcolor{orange}{а}\textcolor{Yd}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{Yd}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{х} углов вершинами которых является именно эта точка равно количеству выборов \textcolor{blue}{синего} и \textcolor{red}{красного} отрезка выходящего из неё по \hyperlink{Product Rule}{правилу произведения} это: \[6\cdot23\]
 
-  Чтобы посчитать все углы умножим на количество точек, отсюда \textbf{количество \textcolor{red}{р}\textcolor{orange}{а}\textcolor{yellow}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{yellow}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{х} треугольников:} \[\frac{6\cdot23\cdot30}{2}=2070\]
+  Чтобы посчитать все углы умножим на количество точек, отсюда \textbf{количество \textcolor{red}{р}\textcolor{orange}{а}\textcolor{Yd}{з}\textcolor{green}{н}\textcolor{blue}{о}\-\textcolor{purple}{ц}\textcolor{red}{в}\textcolor{orange}{е}\textcolor{Yd}{т}\textcolor{green}{н}\textcolor{blue}{ы}\textcolor{purple}{х} треугольников:} \[\frac{6\cdot23\cdot30}{2}=2070\]
 
   \textbf{Общее количество треугольников} равно количеству выборок \(3\) депутатов из \(30\) или же: \[\binom{30}{3}=\frac{30!}{(30-3)!\cdot3!}=4060\]
 
   \textbf{Количество одноцветных треугольников:} \[4060-2070=1990\]
 \end{solution}
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{section}{Анаграмма Ньютона}
 \sect{Анаграмма Ньютона}
@@ -588,7 +581,7 @@
 
 Иронично (особенно в контексте разговора про использование \textit{анаграмм} в качестве доказательства своего научного приоритета), что когда это письмо было написано и доставлено, ни \textbf{\textit{Ньютон}}, ни \textbf{\textit{Лейбниц}} не опубликовали ни единой работы связанной с исчислением, хотя по предположению историков, оба учёных уже владели этим методом. Если бы \textbf{\textit{Ньютон}} в своём письме прямо и полностью изложил основы своего открытия, он бесспорно бы закрепил за собой приоритет по этому вопросу (ведь переписка велась через \textbf{\textit{Ольденбурга}}). Однако из-за чрезмерной скрытности и осторожности он упустил такую возможность, что в дальнейшем привело к ожесточённым спорам о первенстве между ним и \textbf{\textit{Лейбницем}}, которые отравляли жизнь обоим великим математикам.
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{section}{Формулы подсчёта с повторениями}
 \addcontentsline{toc}{subsection}{Перестановки с повторениями}
@@ -635,7 +628,6 @@
   А зачем мы её решали?
 \end{quote}
 
-\newpage
 
 Чтобы ответить на этот вполне справедливый вопрос, давайте изменим условие задачи: заменим в слове «репа» буквы \texttt{р} и \texttt{е} на \texttt{п} и \texttt{а}, соответственно, -- так, чтобы получилось слово «папа».
 
@@ -648,7 +640,6 @@
 \end{quote}
 Самые внимательные читатели, вероятно, уже догадались, что всё это рассуждение ведётся не просто так в разделе под названием \textit{«Перестановки с повторениями»} и будут совершенно правы. Именно они позволяют решать подобные задачи быстро, эффективно и без необходимости искусственного перебора всех возможных вариантов.
 
-\newpage
 
 \textbf{Сформулируем общий случай задачи:}
 
@@ -668,7 +659,7 @@
   Аналогично определения \hyperlink{Binomial Coefficient}{сочетаний} эти значения называют \textit{мультиномиальным коэффициентом}.
 \end{note}
 
-\newpage
+\needspace{8\baselineskip}
 
 \addcontentsline{toc}{subsection}{Сочетания с повторениями}
 \sect{Сочетания с повторениями}
@@ -780,7 +771,6 @@
   Произведём такие же действия как и в \hyperlink{Counting-2}{\textcolor{black}{\textbf{№2.}}} т.е. отнимем от каждого числа \(1\), теперь у нас будто \(66\) школьников надо распределить по \(4\) аудиториям подставим в формулу: \[\binom{(4-1)+66}{4-1}=\frac{(4+66-1)!}{(4-1)!\cdot66!}=52394\]
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(4356\)
@@ -806,16 +796,15 @@
   \textbf{Общее количество раздач, соответствующих условию:} \[588-126+3=465\]
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(\displaystyle \sum_{p=1}^{15}\binom{24}{p}\cdot\binom{14}{p-1}\cdot\binom{38-p}{23-p}\)
 
-  Пусть \(p\) -- число полей, занятых \textcolor{white}{белыми} шашками, где \(1\leqslant p \leqslant15\). Тогда полей, занятых \textbf{чёрными} шашками или оставшихся пустыми: \(24-p\). Решим задачу для конкретного \(p\), а потом просуммируем по всем значениям, чтобы покрыть все случаи.
+  Пусть \(p\) -- число полей, занятых \textbf{\textcolor{srcgray}{белыми}} шашками, где \(1\leqslant p \leqslant15\). Тогда полей, занятых \textbf{чёрными} шашками или оставшихся пустыми: \(24-p\). Решим задачу для конкретного \(p\), а потом просуммируем по всем значениям, чтобы покрыть все случаи.
 
   \textbf{Способов выбрать поля для белых шашек:} \(\binom{24}{p}\)
 
-  \textbf{Способов разложить \textcolor{white}{белые} шашки на эти поля, чтобы в каждом была хотя бы одна шашка} то же самое, что и в \hyperlink{Counting-2}{\textcolor{black}{\textbf{№2.}}} отнимем от каждого \(1\) и это будто разложить \(15-p\) \textit{шаров} по \(p\) \textit{коробкам}: \[\binom{14}{p-1}=\binom{(p-1)+(15-p)}{p-1}\]
+  \textbf{Способов разложить \textbf{\textcolor{srcgray}{белые}} шашки на эти поля, чтобы в каждом была хотя бы одна шашка} то же самое, что и в \hyperlink{Counting-2}{\textcolor{black}{\textbf{№2.}}} отнимем от каждого \(1\) и это будто разложить \(15-p\) \textit{шаров} по \(p\) \textit{коробкам}: \[\binom{14}{p-1}=\binom{(p-1)+(15-p)}{p-1}\]
   \textbf{Способов разложить чёрные шашки на оставшиеся поля:} \[\binom{38-p}{23-p}=\binom{((24-p)-1)+15}{(24-p)-1}\]
   Перемножив всё получим \textbf{общее число способов для заданного \(p\):} \[\binom{24}{p}\cdot\binom{14}{p-1}\cdot\binom{38-p}{23-p}\]
   \textbf{Количество расположений:} \[\sum_{p=1}^{15}\binom{24}{p}\cdot\binom{14}{p-1}\cdot\binom{38-p}{23-p}\]
@@ -831,7 +820,6 @@
   \textbf{Количество перестановок без трёх \texttt{Е} подряд:} \(302400-20160=282240\)
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(24\)
@@ -855,7 +843,6 @@
   \textbf{По \hyperlink{Inclusion-Exclusion Formula Case 3}{формуле включений--исключений} кол-во таких перестановок:} \[2520-4\cdot630+6\cdot180-4\cdot60+24=864\]
 \end{solution}
 
-\newpage
 
 \begin{solution}
   \textbf{Ответ:} \(4020\)

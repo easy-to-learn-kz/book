@@ -21,7 +21,7 @@ import subprocess
 ESC = html.escape
 PARA, BO, BC = '\x01', '\x02', '\x03'          # paragraph break, block open/close markers
 COLORS = {'V': '54,60,124', 'O': '238,123,96', 'srcgray': '128,128,128', 'red': '204,0,0',
-          'blue': '0,0,204', 'gray': '128,128,128', 'green': '0,140,0', 'cyan': '163,168,204'}
+          'blue': '0,0,204', 'gray': '128,128,128', 'green': '0,140,0', 'cyan': '163,168,204', 'Yd': '179,134,0'}
 SECTION_WORDS = {'problems': 'Задачи', 'hints': 'Подсказки', 'solutions': 'Решения'}
 
 IGNORE0 = set('''newpage clearpage medskip bigskip smallskip noindent centering hfill vfill hfil allowbreak leavevmode
@@ -257,7 +257,7 @@ class Converter:
         m = re.sub(r'\\begin\{tabular\}\{([^{}]*)\}', lambda x: '\\begin{array}{%s}' % x.group(1).lower(), m)
         m = re.sub(r'\\end\{tabularx?\}', r'\\end{array}', m)
         m = m.replace('\\theproblem', str(self.pcount))
-        m = re.sub(r'\\(textcolor|color)\{(V|O|srcgray|red|blue|gray|green|cyan)\}',
+        m = re.sub(r'\\(textcolor|color)\{(V|O|srcgray|red|blue|gray|green|cyan|Yd)\}',
                    lambda x: '\\%s[RGB]{%s}' % (x.group(1), COLORS[x.group(2)]), m)
         m = re.sub(r'\\hyperlink\{[^{}]*\}', '', m)
         m = re.sub(r'\\hypertarget\{[^{}]*\}', '', m)

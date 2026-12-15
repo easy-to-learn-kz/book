@@ -36,6 +36,32 @@
   window.addEventListener('hashchange', openTarget);
   openTarget();
 
+  // a formula or table wider than the screen scrolls sideways; fade the edge where more is hidden, so
+  // the cut is visibly a scroll and not the end of the formula (15.12.2026)
+  var SX = '.mathblock, mjx-container[display="true"], .tblwrap, .tex .box-c, .prose pre, ' +
+           '.prose :is(p, li, td, th, .pbody, figcaption, blockquote, dd):has(mjx-container:not([display="true"]))';
+  function edge(el) {
+    var max = el.scrollWidth - el.clientWidth;
+    el.classList.toggle('sx-r', max > 2 && el.scrollLeft < max - 2);
+    el.classList.toggle('sx-l', max > 2 && el.scrollLeft > 2);
+  }
+  function markScroll() {
+    var els;
+    try { els = d.querySelectorAll(SX); } catch (e) { els = d.querySelectorAll('.mathblock, mjx-container[display="true"], .tblwrap'); }
+    els.forEach(function (el) {
+      if (el.scrollWidth - el.clientWidth > 2) {
+        if (!el.dataset.sx) { el.dataset.sx = '1'; el.addEventListener('scroll', function () { edge(el); }, {passive: true}); }
+        edge(el);
+      } else if (el.dataset.sx) { el.classList.remove('sx-r', 'sx-l'); }
+    });
+  }
+  var sxT;
+  function markSoon() { clearTimeout(sxT); sxT = setTimeout(markScroll, 120); }
+  window.addEventListener('resize', markSoon);
+  window.addEventListener('load', markScroll);
+  d.addEventListener('toggle', markSoon, true);   // solutions open inside <details>
+  markScroll();
+
   // TOC highlight
   var links = d.querySelectorAll('.toc-in a[href^="#"]');
   if (links.length && 'IntersectionObserver' in window) {
