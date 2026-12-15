@@ -1,6 +1,6 @@
 # Look for the Edge
 
-Problem-solving always has two sides: what we feel (draft) and what we write (clean). In easy problems, the two sides match. In hard problems, our intuition turns off: we don't feel anything and don't write anything, so technically, the two sides match again. However, there is a third category of problems, where what we feel and what we write are different things: we feel that it has to be obvious and easy, but we don't know how to describe it. In this chapter, we will look at 2 problems of this kind and use a method that helps us describe everything.
+Problem-solving always has two sides: what we feel (draft) and what we write (clean). In easy problems, the two sides match. In hard problems, our intuition turns off: we don't feel anything and don't write anything, so technically, the two sides match again. However, there is a third category of problems, where what we feel and what we write are different things: we feel that it has to be obvious and easy, but we don't know how to describe it. In this chapter, we will look at 3 problems of this kind and use a method that helps us describe everything.
 
 > Several carpets are laid in a long narrow room (all carpets are parallel to the room, and we can assume that the width of each carpet is equal to the width of the room). Prove that it is possible to nail all these carpets to the floor with one nail if it is known that any two carpets overlap.
 >
@@ -54,7 +54,7 @@ cannot be considered a solution. There is no proof of that statement. It only se
 
 ### Clean part, write the solution
 
-We introduce a coordinate system in such a way that the $Oy$ axis is not parallel to any of the segments. Let's find the leftmost point. Consider the end of a segment with the smallest abscissa among all ends of the segments. It is clear that this end cannot rest on an interior point of any of the segments.
+We introduce a coordinate system in such a way that the $Oy$ axis is not parallel to any of the segments. Let's find the leftmost point. Consider the end of a segment with the smallest abscissa among all ends of the segments. It is clear that this end cannot rest on an interior point of any of the segments. But by the condition, every end rests on an interior point of another segment. This is a contradiction, so 1000 segments cannot be arranged this way.
 
 ---
 

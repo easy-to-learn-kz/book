@@ -106,7 +106,7 @@ It is rare to meet an olympiad problem that is already stated in another numeral
 
 
 \begin{theorem}{Fundamental theorem of numeral systems}{Fundamental Theorem of Numeral Systems}
-  Let \(b\) be a positive integer greater than \(1\). For every positive integer \(n\geqslant1\) there is a unique tuple of positive integers \((k, a_{0}, a_{1}, \ldots, a_{k})\) such that for every \(i\) from \(1\) to \(k\) the following conditions hold:
+  Let \(b\) be a positive integer greater than \(1\). For every positive integer \(n\geqslant1\) there is a unique tuple of nonnegative integers \((k, a_{0}, a_{1}, \ldots, a_{k})\) such that for every \(i\) from \(0\) to \(k\) the following conditions hold:
   \begin{enumerate}
     \item \(n=a_{k}b^{k}+a_{k-1}b^{k-1}+\ldots+a_{1}b+a_{0}\)
     \item \(b>a_{i}\geqslant0\)
@@ -116,7 +116,7 @@ It is rare to meet an olympiad problem that is already stated in another numeral
 
 \textbf{Existence:} Simply from remainders. \(a_{0}\) is the remainder of \(n\) upon division by \(b\) (it is less than \(b\) and nonnegative); then we divide \(n-a_{0}\) by \(b\) and continue. After each step the number decreases, so at some point we will collect the required tuple.
 
-\textbf{Uniqueness:} Suppose there are 2 different tuples satisfying the conditions above, \((k, a_{0}, a_{1}, \ldots, a_{k})\) and \((K, A_{0}, A_{1}, \ldots, A_{k})\); then \[a_{k}b^{k}+a_{k-1}b^{k-1}+\ldots+a_{1}b+a_{0}=n=A_{K}b^{K}+A_{K-1}b^{K-1}+\ldots+A_{1}b+A_{0}\]
+\textbf{Uniqueness:} Suppose there are 2 different tuples satisfying the conditions above, \((k, a_{0}, a_{1}, \ldots, a_{k})\) and \((K, A_{0}, A_{1}, \ldots, A_{K})\); then \[a_{k}b^{k}+a_{k-1}b^{k-1}+\ldots+a_{1}b+a_{0}=n=A_{K}b^{K}+A_{K-1}b^{K-1}+\ldots+A_{1}b+A_{0}\]
 
 but, just as in the proof of existence: \[a_{0} \equiv n \equiv A_{0} \pmod{b}\]
 
