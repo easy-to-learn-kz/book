@@ -4,7 +4,7 @@ Problem-solving always has two sides: what we feel (draft) and what we write (cl
 
 > Several carpets are laid in a long narrow room (all carpets are parallel to the room, and we can assume that the width of each carpet is equal to the width of the room). Prove that it is possible to nail all these carpets to the floor with one nail if it is known that any two carpets overlap.
 >
-> <img src="../ru/img/19_corridor.svg" style="width:100%">
+> <img src="img/19_corridor.svg" style="width:100%">
 
 ### Draft part, feel the solution
 

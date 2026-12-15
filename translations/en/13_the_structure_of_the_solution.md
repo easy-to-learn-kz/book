@@ -56,7 +56,7 @@ Some mathematical statements have the form of necessary and sufficient condition
 
 If you understand the difference between necessity and sufficiency, then it is time to get to know the structure of a thought process. If you strictly follow this structure, it will help you find invisible mistakes.
 
-<img src="../ru/img/13_structure.svg" style="width:100%" alt="Diagram: the condition, statements and the answer, connected by arrows">
+<img src="img/13_structure.svg" style="width:100%" alt="Diagram: the condition, statements and the answer, connected by arrows">
 
 The solution has to be built from statements, the main points (the circles in the diagram). Every statement must be proven, as we talked about in the chapter "Why do we prove?". And the bricks should be connected to each other with sufficiency and necessity.
 

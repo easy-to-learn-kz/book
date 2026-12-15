@@ -77,5 +77,5 @@ fill(shift((7.5,2))*circ, blue);
 
 label(graphic("Graph-3.png", "width=1cm"), (-1.5, 5));
 label(graphic("Graph-3.png", "width=1cm"), (5.5, 0.5));
-add(pack(Label("Хулиган", fontsize(8)), Label("Арнур", fontsize(8))), (-1.5,3.25));
-add(pack(Label("Хулиган Арнур", fontsize(8)), Label("из будущего", fontsize(8))), (8,0.75));
+add(pack(Label("Bully", fontsize(8)), Label("Arnur", fontsize(8))), (-1.5,3.25));
+add(pack(Label("Bully Arnur", fontsize(8)), Label("from the future", fontsize(8))), (8,0.75));
