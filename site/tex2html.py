@@ -23,6 +23,21 @@ PARA, BO, BC = '\x01', '\x02', '\x03'          # paragraph break, block open/clo
 COLORS = {'V': '54,60,124', 'O': '238,123,96', 'srcgray': '128,128,128', 'red': '204,0,0',
           'blue': '0,0,204', 'gray': '128,128,128', 'green': '0,140,0', 'cyan': '163,168,204', 'Yd': '179,134,0'}
 SECTION_WORDS = {'problems': 'Задачи', 'hints': 'Подсказки', 'solutions': 'Решения'}
+# Words the converter writes into a chapter page, per language of the chapter (site/build.py sets Converter.lang).
+LABELS = {
+    'ru': {'problems': 'Задачи', 'solutions': 'Решения', 'hint': 'Подсказка', 'hint_close': 'Скрыть подсказку',
+           'sol_open': 'Показать решение', 'sol_close': 'Скрыть решение', 'solution_n': 'Решение %d.', 'example_n': 'Пример %d',
+           'fact': 'Интересный факт', 'note': 'Примечание', 'idea': 'Идея', 'reminder': 'Напоминание',
+           'ph': 'иллюстрация обновляется', 'sources': 'Источники'},
+    'kk': {'problems': 'Есептер', 'solutions': 'Шешімдер', 'hint': 'Кеңес', 'hint_close': 'Кеңесті жасыру',
+           'sol_open': 'Шешімді көрсету', 'sol_close': 'Шешімді жасыру', 'solution_n': '%d-шешім.', 'example_n': '%d-мысал',
+           'fact': 'Қызықты дерек', 'note': 'Ескерту', 'idea': 'Идея', 'reminder': 'Еске салу',
+           'ph': 'сурет жаңартылуда', 'sources': 'Дереккөздер'},
+    'en': {'problems': 'Problems', 'solutions': 'Solutions', 'hint': 'Hint', 'hint_close': 'Hide hint',
+           'sol_open': 'Show solution', 'sol_close': 'Hide solution', 'solution_n': 'Solution %d.', 'example_n': 'Example %d',
+           'fact': 'Fun fact', 'note': 'Note', 'idea': 'Idea', 'reminder': 'Reminder',
+           'ph': 'illustration is being updated', 'sources': 'Sources'},
+}
 
 IGNORE0 = set('''newpage clearpage medskip bigskip smallskip noindent centering hfill vfill hfil allowbreak leavevmode
 Square relax protect sloppy raggedright raggedleft selectfont normalsize begingroup endgroup WFclear onecolumn
@@ -91,11 +106,14 @@ class Converter:
         self.aliases = {}            # chapter-level link names (tex file names) -> chapter id
         self.missing = {}            # chapter id -> hyperlink names without a target
         self.redact = {}             # chapter id -> source file names never to publish (placeholder instead)
+        self.lang = 'ru'             # language of the chapter being converted (LABELS)
+        self.fallback_dir = None     # translated chapter: files missing next to it are taken from the Russian folder
 
     # ------------------------------------------------------------ chapter driver
     def convert_chapter(self, ch, outdir):
         self.ch = ch
         self.dir = ch['srcdir']
+        self.L = LABELS.get(self.lang, LABELS['ru'])
         self.outdir = outdir
         self.job = ch['tex']
         src = open(ch['src'], encoding='utf-8').read()
@@ -131,19 +149,19 @@ class Converter:
             key = (int(m.group(1)), int(m.group(2)))
             out = ''
             if key in self.hints:
-                out += ('<details class="hint"><summary><span class="t-open">Подсказка</span><span class="t-close">'
-                        'Скрыть подсказку</span></summary><div class="sol-c">%s</div></details>' % self.hints.pop(key))
+                out += ('<details class="hint"><summary><span class="t-open">%s</span><span class="t-close">'
+                        '%s</span></summary><div class="sol-c">%s</div></details>' % (self.L['hint'], self.L['hint_close'], self.hints.pop(key)))
             if key in self.sols:
                 nsol += 1
-                out += ('<details class="sol" id="s%d-%d"><summary><span class="t-open">Показать решение</span><span class="t-close">'
-                        'Скрыть решение</span></summary><div class="sol-c">%s</div></details>' % (key[0], key[1], self.sols.pop(key)))
+                out += ('<details class="sol" id="s%d-%d"><summary><span class="t-open">%s</span><span class="t-close">'
+                        '%s</span></summary><div class="sol-c">%s</div></details>' % (key[0], key[1], self.L['sol_open'], self.L['sol_close'], self.sols.pop(key)))
             return out
         h = re.sub('\x04SOL:(\\d+)-(\\d+)\x04', put, h)
         for key in list(self.sols):
             self.warnings.append('solution %d (block %d) has no matching problem; shown at the end' % (key[1], key[0]))
         if self.sols:
-            h += '<h2 class="block-h">Решения</h2>' + ''.join(
-                '<div class="problem"><span class="pno">Решение %d.</span><div class="pbody">%s</div></div>' % (k[1], v)
+            h += '<h2 class="block-h">%s</h2>' % self.L['solutions'] + ''.join(
+                '<div class="problem"><span class="pno">%s</span><div class="pbody">%s</div></div>' % (self.L['solution_n'] % k[1], v)
                 for k, v in sorted(self.sols.items()))
         if self.footnotes:
             h += '<ol class="fn-list fn">' + ''.join('<li id="fn%d">%s</li>' % (i + 1, f) for i, f in enumerate(self.footnotes)) + '</ol>'
@@ -582,16 +600,16 @@ class Converter:
             return BO + '<h3 id="%s">%s</h3>' % (a, t) + BC, i
         if name == 'example':
             self.example += 1
-            return BO + '<div class="example-h">Пример %d</div>' % self.example + BC, i
+            return BO + '<div class="example-h">%s</div>' % (self.L['example_n'] % self.example) + BC, i
         if name in ('problems', 'hints', 'solutions'):
             self.end_section()
             self.pcount = 0
             if name == 'problems':
                 self.blk += 1
                 a = self.new_id('problems-%d' % self.blk)
-                self.toc.append((a, 'Задачи'))
+                self.toc.append((a, self.L['problems']))
                 self.mode = 'problems'
-                return BO + '<h2 class="block-h" id="%s">Задачи</h2>' % a + BC, i
+                return BO + '<h2 class="block-h" id="%s">%s</h2>' % (a, self.L['problems']) + BC, i
             self.mode = name
             return '', i
         if name == 'printbibliography':
@@ -699,13 +717,13 @@ class Converter:
             who = '<span class="who">— %s</span>' % self.inline(o) if o else ''
             return BO + '<blockquote class="epigraph">%s%s</blockquote>' % (self.conv(s[j:ce]), who) + BC, after
         if name in ('fact', 'note', 'idea'):
-            t = {'fact': 'Интересный факт', 'note': 'Примечание', 'idea': 'Идея'}[name]
+            t = self.L[name]
             return BO + '<div class="box %s"><div class="box-t">%s</div><div class="box-c">%s</div></div>' % (
                 name, t, self.conv(body)) + BC, after
         if name == 'reminder':
             tgt, j = self.group(s, i)
-            return BO + ('<div class="box reminder"><div class="box-t"><a href="\x05%s\x05">Напоминание</a></div>'
-                         '<div class="box-c">%s</div></div>' % (ESC(tgt), self.conv(s[j:ce]))) + BC, after
+            return BO + ('<div class="box reminder"><div class="box-t"><a href="\x05%s\x05">%s</a></div>'
+                         '<div class="box-c">%s</div></div>' % (ESC(tgt), self.L['reminder'], self.conv(s[j:ce]))) + BC, after
         if name == 'theorem':
             tid, j = self.group(s, i)
             title, j = self.group(s, j)
@@ -716,7 +734,7 @@ class Converter:
             return BO + '<figure class="chcover">%s</figure>' % self.conv(body) + BC, after
         if name == 'example':
             self.example += 1
-            return BO + '<div class="example-h">Пример %d</div>' % self.example + BC + self.render(body), after
+            return BO + '<div class="example-h">%s</div>' % (self.L['example_n'] % self.example) + BC + self.render(body), after
         if name in ('tabular', 'tabularx', 'tabular*', 'array'):
             return self.table(name, s, i, ce), after
         if name == 'problem':
@@ -940,11 +958,22 @@ class Converter:
     def find_file(self, f):
         f = f.strip()
         cands = [f] if os.path.splitext(f)[1] else [f + e for e in ('.pdf', '.png', '.jpg', '.jpeg', '.svg')]
-        for c in cands:
-            p = os.path.join(self.dir, c)
+        for d in self.src_dirs():
+            for c in cands:
+                p = os.path.join(d, c)
+                if os.path.exists(p):
+                    return p
+        return None
+
+    def src_dirs(self):
+        return [self.dir] + ([self.fallback_dir] if self.fallback_dir else [])
+
+    def src_file(self, fname):
+        for d in self.src_dirs():
+            p = os.path.join(d, fname)
             if os.path.exists(p):
                 return p
-        return None
+        return os.path.join(self.dir, fname)
 
     def image(self, f, opts, cls=''):
         p = self.find_file(f)
@@ -961,9 +990,9 @@ class Converter:
 
     def figure_file(self, fname, style, cls='', inline=False):
         if fname in self.redact.get(self.ch['id'], ()):
-            ph = '<span class="ph">иллюстрация обновляется</span>'
+            ph = '<span class="ph">%s</span>' % self.L['ph']
             return ph if inline else BO + '<div class="fig">%s</div>' % ph + BC
-        p = os.path.join(self.dir, fname)
+        p = self.src_file(fname)
         if not os.path.exists(p):
             self.warn('figure file missing: %s' % fname)
             return ''
@@ -1025,7 +1054,11 @@ class Converter:
                    '\\begin{document}\\thispagestyle{empty}\\pagestyle{empty}\\noindent\n%s\n\\end{document}\n' % snippet)
             open(os.path.join(tmp, 'tikzfig.tex'), 'w', encoding='utf-8').write(doc)
             tect = os.environ.get('TECTONIC', shutil.which('tectonic') or 'tectonic')
-            r = subprocess.run([tect, 'tikzfig.tex'], cwd=tmp, capture_output=True, text=True, timeout=900)
+            try:
+                r = subprocess.run([tect, 'tikzfig.tex'], cwd=tmp, capture_output=True, text=True, timeout=900)
+            except OSError as e:                  # no tectonic on this machine: skip the picture, keep the chapter
+                self.warn('TikZ picture skipped, tectonic not available (%s)' % e)
+                return ''
             if r.returncode:
                 self.warn('TikZ picture failed to compile, skipped: %s' % r.stderr[-200:].replace('\n', ' '))
                 return ''
@@ -1099,7 +1132,7 @@ class Converter:
     def load_bib(self, pre):
         texts = re.findall(r'\\begin\{filecontents\*?\}(?:\[[^]]*\])?\{[^}]*\}\n(.*?)\\end\{filecontents\*?\}', pre, re.S)
         for m in re.findall(r'\\addbibresource\{([^}]*)\}', pre):
-            p = os.path.join(self.dir, m.replace('\\jobname', self.job))
+            p = self.src_file(m.replace('\\jobname', self.job))
             if os.path.exists(p):
                 texts.append(open(p, encoding='utf-8').read())
         entries, seen = [], set()
@@ -1156,8 +1189,8 @@ class Converter:
         if not items:
             return ''
         a = self.new_id('sources')
-        self.toc.append((a, 'Источники'))
-        return BO + '<h2 class="sect" id="%s">Источники</h2><ul class="bib">%s</ul>' % (a, ''.join(items)) + BC
+        self.toc.append((a, self.L['sources']))
+        return BO + '<h2 class="sect" id="%s">%s</h2><ul class="bib">%s</ul>' % (a, self.L['sources'], ''.join(items)) + BC
 
     # ------------------------------------------------------------ links
     def resolve_links(self, h, chid, rel):

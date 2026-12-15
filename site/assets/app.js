@@ -5,7 +5,7 @@
   if (burger) burger.addEventListener('click', function () {
     var open = d.body.classList.toggle('nav-open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    var t = burger.querySelector('.burger-t'); if (t) t.textContent = open ? 'Закрыть' : 'Меню';
+    var t = burger.querySelector('.burger-t'); if (t) t.textContent = open ? (burger.dataset.close || 'Закрыть') : (burger.dataset.open || 'Меню');
   });
   d.querySelectorAll('.nav a').forEach(function (a) {
     a.addEventListener('click', function () { d.body.classList.remove('nav-open'); });

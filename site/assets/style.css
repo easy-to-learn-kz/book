@@ -740,3 +740,30 @@ details.hint > .sol-c { border-left: 3px solid var(--coral); padding-left: 14px;
   animation: pl 2.5s cubic-bezier(.1,.7,.3,1) forwards; }
 @keyframes pl { to { width: 92%; } }
 @media (prefers-reduced-motion: reduce) { .pl { animation: none; width: 40%; } }
+
+/* ---------- languages (TG 9788): ru / kk / en switcher in the header, visible on phones too (outside the burger menu) */
+.langs { order: 3; display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; flex: none; }
+.langs a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: .82rem; line-height: 1; padding: 6px 8px; border-radius: 999px; }
+.langs a:hover { color: var(--ink); background: var(--navy-soft); }
+.langs a[aria-current] { color: #fff; background: var(--navy); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .langs a[aria-current] { color: #14151f; } }
+:root[data-theme="dark"] .langs a[aria-current] { color: #14151f; }
+.top-in .nav { order: 2; }
+@media (max-width: 860px) {
+  .langs { order: 0; margin-left: auto; }
+  .burger { margin-left: 0; }
+}
+@media (max-width: 440px) {          /* phones: the burger keeps its bars, its word "Меню" makes room for the switcher */
+  .top-in { gap: 10px; }
+  .langs a { padding: 6px 6px; }
+  .burger { padding: 0 11px; }
+  .burger .burger-t { display: none; }
+}
+@media (max-width: 360px) {
+  .top-in { gap: 8px; padding: 0 12px; }
+  .logo { gap: 6px; font-size: 1rem; }
+  .langs a { padding: 5px 5px; font-size: .78rem; }
+}
+/* a chapter not translated yet: notice above the Russian text, small tag on its card */
+.tr-note { margin: 0 0 1.4rem; padding: 10px 14px; border-radius: 10px; background: var(--navy-soft); color: var(--ink); font-size: .95rem; }
+.ru-tag { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; font-size: .72rem; }
