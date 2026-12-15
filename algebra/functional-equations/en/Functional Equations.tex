@@ -1,0 +1,631 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{Functional_Equations.bib}
+  @online{Functional_Equations-1,
+    author   = {Kırcak, Özgür},
+    title    = {Functional Equations},
+    date     = {2011-04-08},
+    url      = {https://ozgurmath.wordpress.com/wp-content/uploads/2011/12/functional-equations-book.pdf},
+    urldate  = {2025-12-15},
+    langid   = {english},
+    keywords = {Functional Equations}
+  }
+
+  @online{Functional_Equations-2,
+    organization = {МЦНМО},
+    url          = {https://problems.ru},
+    urldate      = {2025-12-15},
+    addendum     = {ID: 66354, 109577},
+    langid       = {russian},
+    keywords     = {Functional Equations}
+  }
+
+  @online{Functional_Equations-3,
+    author   = {Wu, Pang-Cheng},
+    title    = {Functional Equation -- Part 1},
+    date     = {2018-02-15},
+    url      = {https://services.artofproblemsolving.com/download.php?id=YXR0YWNobWVudHMvYi8xLzBhNjg2ZWNkOGE2ZmUzN2NkNGRmY2RhOGYyYmZhYTY0OTgxNWI0LnBkZg==&rn=cGFydDEucGRm},
+    urldate  = {2025-12-15},
+    langid   = {english},
+    keywords = {Functional Equations}
+  }
+
+  @online{Functional_Equations-4,
+    author   = {Chen, Evan},
+    title    = {Introduction to Functional Equations},
+    date     = {2016-10-18},
+    url      = {https://web.evanchen.cc/handouts/FuncEq-Intro/FuncEq-Intro.pdf},
+    urldate  = {2025-12-15},
+    langid   = {english},
+    keywords = {Functional Equations}
+  }
+
+  @online{Functional_Equations-5,
+    author   = {ВикипедиЯ},
+    title    = {Биекция},
+    url      = {https://ru.wikipedia.org/wiki/Биекция},
+    urldate  = {2025-12-15},
+    langid   = {russian},
+    keywords = {Functional Equations}
+  }
+\end{filecontents*}
+
+\addbibresource{Functional_Equations.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Functional Equations}{Yurkevich Miron}
+
+\begin{quote}
+  Solving functional equations is like \\ conducting \textbf{police investigations}.
+\end{quote}
+
+\EtoLcover{Functional Equations-1-pixel.png}
+
+Arriving at the crime scene, we can immediately analyze a few \textit{clues} (values for particular variables). Having gathered the initial hints and seen how they fit together, we can search for \textit{clues} again, not necessarily right away, but making progress toward the \textbf{solution}.
+
+We are pleased to broaden the scope of the description and of the information we have about the culprit. Now comes the moment when the hints come together to catch our attention. The culprit's profile and similarities to known crimes begin to emerge, and our circle of suspects narrows. At this stage we focus only on the clues that seem to lead to the emerging \textbf{criminal profile}. This continues until the culprit is found.
+
+\addcontentsline{toc}{section}{Introduction to FEs}
+
+In the world of functional equations I add an \textit{extra step}, after which we officially leave the world of \textbf{police investigations}:
+\begin{quote}
+  What led me to the solution?
+\end{quote}
+I simplify this path, look for shortcuts and, in essence, optimize it. This step is intellectually satisfying, since it produces solutions that look \textit{magical}, but that is not very satisfying for a book like this one. From an educational point of view, it is more appropriate to reveal the whole process, including the useless branches of reasoning.
+
+\needspace{8\baselineskip}
+
+\sect{FEs, the beginning: theory (sweaty)}
+
+\begin{note}
+  When a function of several variables comes up, you often see phrases like:
+  \begin{quote}
+    Let \(P(x,y)\) denote the assertion: \[f(x+y)=f(x)+f(y)\] for all \(x,y\in\mathbb{R}\).
+  \end{quote}
+  This is because we do not want to write the equation \[f(x+y)=f(x)+f(y)\] every time we plug new values of \(x\) and \(y\) into it. For example, instead of writing:
+  \begin{quote}
+    Substituting \(x=1\) and \(y=2\) into the equation: \[f(x+y)=f(x)+f(y)\] we get that \(\ldots\)
+  \end{quote}
+  we write:
+  \begin{quote}
+    Using \(P(1,2)\), we get \(\ldots\)
+  \end{quote}
+\end{note}
+
+I hope you did not skip the chapter on \hyperlink{Set}{sets}, so let us assume right away that we have \(2\) sets \(A\) and \(B\).
+
+A \textbf{function} \(f\) from \(A\) to \(B\) is a mapping (a rule of correspondence) such that each element of \(A\) corresponds to exactly \(1\) element of \(B\).
+
+In this case \(A\) is called the \hypertarget{Domain}{\textit{domain}} of \(f\), and \(B\)~--- the \hypertarget{Range}{\textit{codomain}} (the set in which the function takes its values; not every element of \(B\) has to be a value of \(f\)).
+
+
+\(f:A \to B\) is called \(\ldots\)
+
+\begin{itemize}
+  \item \textit{increasing} on an interval \(I \subseteq A\) if \[\forall\, a_{1},a_{2} \in I,\, a_{1}>a_{2}: f(a_{1}) \geqslant f(a_{2})\]
+  \item \textit{decreasing} on an interval \(I \subseteq A\) if \[\forall\, a_{1},a_{2} \in I,\, a_{1}>a_{2}: f(a_{1}) \leqslant f(a_{2})\]
+  \item \textit{monotonic} if it is always \textit{increasing/decreasing}.
+  \item \textit{even} if \[a \in A \Leftrightarrow -a \in A,\, f(a)=f(-a)\]
+  \item \textit{odd} if \[a \in A \Leftrightarrow -a \in A,\, f(a)=-f(-a) \Rightarrow f(0)=0\]
+\end{itemize}
+
+Below are examples of such functions.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      import graph;
+      import geometry;
+      size(4cm);
+      real f(real x){
+        return 2^x;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      clipdraw(graph(f,-5,A[0].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \caption*{Monotonically increasing}
+  \end{minipage}
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      import graph;
+      import geometry;
+      size(4cm);
+      real f(real x){
+        return 1-x;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      clipdraw(graph(f,A[0].x,5), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \caption*{Monotonically decreasing}
+  \end{minipage}
+
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      import graph;
+      import geometry;
+      size(4cm);
+      real f(real x){
+        return x^4-3x^2-1;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      clipdraw(graph(f,A[0].x,A[1].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \caption*{Even}
+  \end{minipage}
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      import graph;
+      import geometry;
+      size(4cm);
+      real f(real x){
+        return x^3-2x;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      clipdraw(graph(f,-5,A[0].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \caption*{Odd}
+  \end{minipage}
+\end{figure}
+
+
+\example
+
+\hspace{2mm} Let the \hyperlink{Domain}{domain} of \(f\) be such that if \(x\) belongs to it, then \(\frac{1}{x}\) belongs to it too, and let \(f\) satisfy the following condition: \[f(x)+f\left(\frac{1}{x}\right)=x\] Find the maximum \hyperlink{Cardinality}{cardinality} of the \hyperlink{Domain}{domain}.
+
+Note that the function \(\frac{1}{x}\) is its own inverse, i.e. \[\frac{1}{\frac{1}{x}}=x\] so substituting into the original expression we get: \[\frac{1}{x}=f\left(\frac{1}{x}\right)+f\left(\frac{1}{\frac{1}{x}}\right)=f(x)+f\left(\frac{1}{x}\right)=x \Leftrightarrow x=\pm1\]
+
+Hence \(x\) can take at most two distinct values, and therefore the \hyperlink{Cardinality}{cardinality} of the \hyperlink{Domain}{domain} is at most \(2\). Clearly this is attainable, with \[f(1)=\frac{1}{2},\, f(-1)=-\frac{1}{2}\]
+
+
+\example
+
+\hspace{2mm} Find all functions \(f:\mathbb{R}\to\mathbb{R}\) such that \[f(xf(x)+f(y))=x^{2}+y\] holds for all \(x,y\in\mathbb{R}\).
+
+Call this equality \(P(x,y)\). From \(P(0,x)\) it follows that \(\boxed{f(f(x))=x}\) (\textit{the first clue}).
+
+Substituting \(P(f(x),y)\), we get \[x^{2}+y=f(f(x)x+f(y))=f(f(x)f(f(x))+f(y))=f(x)^{2}+y \Rightarrow f(x)=\pm x\]
+
+\textbf{List of suspects:}
+
+\begin{enumerate}
+  \item \(f(x)=x\)
+  \item \(f(x)=-x\)
+  \item \(f(x)=x\) for some \(x\) and \(f(x)=-x\) for other \(x\)
+\end{enumerate}
+
+The first \(2\) fit every description and are answers; let us consider the third.
+
+Let us hold a \textit{trial}; the defense attorneys will be \(0 \neq a \neq b \neq 0\) such that \[f(a)=a,\, f(b)=-b\] then the substitution \(P(a,b)\) gives: \[\pm a^{2} \mp b=f(a^{2}-b)=f(af(a)+f(b))=a^{2}+b\]
+
+In both cases it turns out that one of \(a\) or \(b\) equals \(0\), which is impossible by the initial assumption, so the verdict is \textbf{not guilty}.
+
+\textbf{Check:} \begin{align*}
+  f(x)=x:\, & x^{2}+y=f(xf(x)+f(y))=f(x \cdot x+y)=x^{2}+y \\
+  f(x)=-x:\, & x^{2}+y=f(xf(x)+f(y))=f(x \cdot -x-y)=x^{2}+y
+\end{align*}
+
+\problems
+
+\begin{problem}
+  Determine whether the following functions are increasing or decreasing on their domains:
+
+  \begin{itemize}
+    \item [\((a)\)] \(f(x)=2x-3\)
+    \addtocounter{square}{1} \item [\((b)\)] \(f(x)=5-3x\)
+    \addtocounter{square}{1} \item [\((c)\)] \(f(x)=2^{x}+x\)
+  \end{itemize}
+\end{problem}
+
+\begin{problem}
+  Determine whether the following functions are even or odd on their domains:
+
+  \begin{itemize}
+    \item [\((a)\)] \(f(x)=2x^{3}+x\)
+    \addtocounter{square}{1} \item [\((b)\)] \(f(x)=2x^{4}+3x^{2}+7\)
+    \addtocounter{square}{1} \item [\((c)\)] \(f(x)=\frac{2|x|+1}{x^{4}-1}\)
+  \end{itemize}
+\end{problem}
+
+\begin{problem}
+  Find all functions \(f:\mathbb{R}\to\mathbb{R}\) such that \[f(2x+1) = 3x+2\]
+\end{problem}
+
+\begin{problem}
+  Find all functions \(f:\mathbb{R}^{*}\to\mathbb{R}\) such that \[f(x)+3f\left(\frac{1}{x}\right)=3x+2\]
+\end{problem}
+
+\begin{problem}[problems.ru 35379]
+  Find all functions \(f:\mathbb{R}\to\mathbb{R}\) such that \[2f(x) + f(1-x)= x^2\]
+\end{problem}
+
+\begin{problem}[All-Russian MO, Municipal Stage 2020-21/10/1]
+  A function \(f:\mathbb{R}\to\mathbb{R}\) is such that for all \(x,y\in\mathbb{R}\): \[f(x^{2}+y)=f(x)+f(y^{2})\] Find \(f(-1)\).
+\end{problem}
+
+\begin{problem}
+  Find all functions \(f:\mathbb{R}\to\mathbb{R}\) such that for all \(x\neq1\): \[(x-1)f\left(\frac{x+1}{x-1}\right)-f(x)=x\]
+\end{problem}
+
+\begin{problem}[Kyrgyzstan 2012/4]
+  Find all functions \(f:\mathbb{R}\to\mathbb{R}\) such that \[f(f(x)^{2}+f(y))=xf(x)+y\] holds for all \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  All of them share the same proof idea: plug in numbers \(x_{1}>x_{2}\) and see whether the value of the function increases or not:
+
+  \begin{center}
+    \begin{tabular}{crcl}
+      & \multicolumn{1}{c}{\(f(x_{1})\)} & & \multicolumn{1}{c}{\(f(x_{2})\)} \\
+      \((a)\) & \(2x_{1}-3\) & \(>\) & \(2x_{2}-3\) \\
+      \((b)\) & \(5-3x_{1}\) & \(<\) & \(5-3x_{2}\) \\
+      \((c)\) & \(2^{x_{1}}+x_{1}\) & \(>\) & \(2^{x_{2}}+x_{2}\) \\
+    \end{tabular}
+  \end{center}
+
+  \textbf{Answers:} \((a)\) -- increasing, \((b)\) -- decreasing, \((c)\) -- increasing.
+\end{solution}
+
+\begin{solution}
+  The idea here is to plug in the numbers \(x\) and \(-x\), and then look at the sign of the function:
+
+  \begin{center}
+    \begin{tabular}{crcl}
+      & \multicolumn{1}{c}{\(f(x)\)} & & \multicolumn{1}{c}{\(f(-x)\)} \\
+      \((a)\) & \(2x^{3}+x\) & \(\neq\) & \(2(-x)^{3}+(-x) = -2x^{3}-x\) \\
+      \((b)\) & \(2x^{4}+3x^{2}+7\) & \(=\) & \(2(-x)^{4}+3(-x)^{2}+7\) \\
+      \((c)\) & \(\frac{2|x|+1}{x^{4}-1}\) & \(=\) & \(\frac{2|-x|+1}{(-x)^{4}-1}\) \\
+    \end{tabular}
+  \end{center}
+
+  \textbf{Answers:} \((a)\) -- odd, \((b)\) -- even, \((c)\) -- even.
+\end{solution}
+
+\begin{solution}
+  Substituting \(\frac{x-1}{2}\), we get: \[f(x)=f\left(2\cdot\frac{x-1}{2}+1\right)=3\cdot\frac{x-1}{2}+2=\frac{3x+1}{2}\]
+\end{solution}
+
+\begin{solution}
+  Substituting \(\frac{1}{x}\), we get the system: \[\left\{\begin{aligned}
+    & f(x)+3f\left(\frac{1}{x}\right)=3x+2 \\
+    & f\left(\frac{1}{x}\right)+3f(x)=f\left(\frac{1}{x}\right)+3f\left(\frac{1}{\frac{1}{x}}\right)=\frac{3}{x}+2 \\
+  \end{aligned}\right. \Rightarrow f(x)=\frac{-3x^{2}+4x+9}{8x}\]
+  \textbf{Check:} \begin{multline*}3x+2=f(x)+3f\left(\frac{1}{x}\right)= \\
+  =\frac{-3x^{2}+4x+9}{8x}+3\cdot\frac{-3\cdot\left(\frac{1}{x}\right)^{2}+4\cdot\frac{1}{x}+9}{8\cdot\frac{1}{x}}=\frac{24x^{2}+16x}{8x}\end{multline*}
+\end{solution}
+
+
+\begin{solution}
+  Substituting \(1-x\), we get the system: \begin{gather*}\left\{\begin{aligned}
+    & 2f(x)+f(1-x)=x^{2} \\
+    & 2f(1-x)+f(1-(1-x))=2f(1-x)+f(x)=(1-x)^{2} \\
+  \end{aligned}\right. \Rightarrow \\
+  \Rightarrow f(x)=\frac{x^{2}+2x-1}{3}\end{gather*}
+  \textbf{Check:} \[x^{2}=2f(x)+f(1-x)=2\cdot\frac{x^{2}+2x-1}{3}+\frac{(1-x)^{2}+2(1-x)-1}{3}=\frac{3x^{2}}{3}\]
+\end{solution}
+
+\begin{solution}
+  Call the equality \(P(x,y)\). Let us make a couple of convenient substitutions:
+  \begin{align*}
+    P(0,0):\, & f(0^{2}+0)=f(0)+f(0^{2})=f(0)+f(0)=2f(0) \Leftrightarrow f(0)=0\\
+    P(0,-1):\, & f(-1)=f(0^{2}-1)=f(0)+f((-1)^{2})=f(0)+f(1)=f(1) \\
+    P(-1,-1):\, & 0=f(0)=f((-1)^{2}-1)=f(-1)+f((-1)^{2})= \\
+     & =f(-1)+f(1)=2f(-1)
+  \end{align*}
+  The last one implies \(\boxed{f(-1)=0}\).
+\end{solution}
+
+\begin{solution}
+  Substituting \(\frac{x+1}{x-1}\), we get the system: \[\left\{\begin{aligned}
+    & (x-1)f\left(\frac{x+1}{x-1}\right)-f(x)=x \\
+    & \frac{2}{x-1} \cdot f(x)-f\left(\frac{x+1}{x-1}\right)= \\
+    & \quad =\left(\frac{x+1}{x-1}-1\right)f\left(\frac{\frac{x+1}{x-1}+1}{\frac{x+1}{x-1}-1}\right)-f\left(\frac{x+1}{x-1}\right)=\frac{x+1}{x-1} \\
+  \end{aligned}\right. \Rightarrow\]
+  \[\Rightarrow f(x)=2x+1 \text{ for } x\neq1\]
+  The value \(f(1)\) does not appear in the condition (\(\frac{x+1}{x-1}\neq1\)), so \(f(1)\) can be any number.
+  \textbf{Check:} \begin{multline*}x=(x-1)f\left(\frac{x+1}{x-1}\right)-f(x)= \\
+  =(x-1)\left(2\cdot\frac{x+1}{x-1}+1\right)-(2x+1)=2x+2+x-1-2x-1\end{multline*}
+\end{solution}
+
+
+\begin{solution}
+  Call the equality \(P(x,y)\). Let us prove that \(f(a)=f(b) \Leftrightarrow a=b\); suppose not, and there exist distinct \(a\) and \(b\) such that \(f(a)=f(b)\), then \[xf(x)+b=f(f(x)^{2}+f(b))=f(f(x)^{2}+f(a))=xf(x)+a \Rightarrow a=b \Contradiction\]
+  \begin{align*}
+    P(0,0):\, & f(\underbrace{f(0)^{2}+f(0)}_{c})=0 \cdot f(0)+0=0 \Leftrightarrow \boxed{f(c)=0} \\
+    P(c,x):\, & f(f(x))=f(f(c)^{2}+f(x))=c \cdot f(c)+x=x \Leftrightarrow \boxed{f(f(x))=x}
+  \end{align*}
+  \[\underbrace{f(f(f(x))^{2}+f(y))=f(x) \cdot f(f(x))+y}_{P(f(x),y)}=\underbrace{xf(x)+y=f(f(x)^{2}+f(y))}_{P(x,y)}\]
+  \begin{multline*}f(x^{2}+f(y))=f(f(f(x))^{2}+f(y))=f(f(x)^{2}+f(y)) \Leftrightarrow \\
+  \Leftrightarrow x^{2}+f(y)=f(x)^{2}+f(y) \Leftrightarrow\end{multline*}
+  \[\Leftrightarrow f(x)=\pm x\]
+  Suppose there exist \(0 \neq a \neq b \neq 0\) such that \[f(a)=a,\, f(b)=-b\] then the substitution \(P(a,b)\) gives: \[\pm a^{2} \mp b=f(a^{2}-b)=f(f(a)^{2}+f(b))=af(a)+b=a^{2}+b\]
+  In both cases it turns out that one of \(a\) or \(b\) equals \(0\), which is impossible by the initial assumption.
+  
+  \textbf{Check:} \begingroup\thickmuskip=4mu % a narrower space around = keeps the longer line inside the text block
+  \begin{align*}
+    f(x)=x:\, & xf(x)+y=f(f(x)^{2}+f(y))=f(x^{2}+y)=x^{2}+y=xf(x)+y \\
+    f(x)=-x:\, & xf(x)+y=f(f(x)^{2}+f(y))=f(x^{2}-y)=-x^{2}+y=xf(x)+y
+  \end{align*}\endgroup
+\end{solution}
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{section}{Injectivity, surjectivity and bijectivity}
+\sect{Injectivity, surjectivity and bijectivity}
+
+\textit{Functional equations}, in fact, have no solving methods other than the \textbf{substitution method}. We got acquainted with it and with the properties of functions earlier. Everything we will discuss in this chapter consists of modifications and simplifications of this method, as well as useful techniques and tricks that can and should be used when solving problems of this type.
+
+
+\textbf{For now, a couple of new definitions:} A function \(f:A \to B\) is called \(\ldots\)
+
+\begin{itemize}
+  \item  \hypertarget{Injective}{\textit{injective}} if \[f(a)=f(b) \Leftrightarrow a=b\]
+  For example, \(f(x)=x\) is \textit{injective}, while \(f(x)=x^{2}\) is not, since it is even
+  \item \hypertarget{Surjective}{\textit{surjective}} if \[\forall\, b \in B,\, \exists\, a \in A: f(a)=b\]  
+  For example, \(f(x)=x\) is \hypertarget{Bijective}{\textit{surjective}} on the set \(\mathbb{R}\), while \(f(x)=x^{2}\) is not, since it takes no negative values. However, it is worth mentioning that it is \textit{surjective} onto the set \(\mathbb{R}_{\geqslant0}\), since it takes all nonnegative values.
+  \item and finally, \textit{bijective} if it is \hyperlink{Surjective}{\textit{surjective}} and \hyperlink{Injective}{\textit{injective}}.
+  
+  Examples on the set of real numbers are the functions: \\ \(f(x)=x^{2023},\, f(x)=x\); it is easy to check that they take all real values but do not take any value twice.
+  
+  The function \(f(x)=2^{x}\) is \textit{bijective} as \(\mathbb{R}\to\mathbb{R}^{+}\), because it takes all positive values and does not take any value twice at different points. But this function is not \textit{bijective} onto the whole set of real numbers, because it does not take nonpositive values; on this set it is merely \textit{injective}.
+\end{itemize}
+
+So everything here depends on the \hyperlink{Domain}{domain} and \hyperlink{Range}{codomain} we choose, but the idea, I hope, is clear. After all, none of these technical details are needed to solve problems successfully.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{asy}
+      import graph;
+      size(3.9cm);
+      real f(real x){
+        return x;}
+
+      draw(graph(f,-5,5), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \end{adjustbox}
+    \caption*{\(f(x)=x\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{asy}
+      import graph;
+      
+      size(3.9cm);
+      real f(real x){
+        return x^2;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      draw(graph(f,A[0].x,A[1].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \end{adjustbox}
+    \caption*{\(f(x)=x^{2}\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{adjustbox}{max width=\linewidth}
+    \begin{asy}
+      import graph;
+      
+      size(3.9cm);
+      real f(real x){
+        return 2^x;}
+      real lim(real x){
+        return 5;}
+      pair[] A=intersectionpoints(graph(f,-5,5),graph(lim,-5,5));
+
+      draw(graph(f,-5,A[0].x), blue);
+      coordinates(-5,5,-5,5);
+    \end{asy}
+    \end{adjustbox}
+    \caption*{\(f(x)=2^{x}\)}
+  \end{minipage}
+\end{figure}
+
+
+To train visual perception and understanding, let us answer the following:
+
+\textbf{What kind of mappings are \(X \to Y,\, Y \to Z,\, X \to Z\) shown in the figure below?}
+
+\begin{center}
+  \begin{asy}
+    size(8cm);
+    pair[][] V={{(0,4), (0,0), (0,-4)}, {(10,6), (10,2), (10,-2), (10,-6)}, {(20,4), (20,0), (20,-4)}};
+    path p=ellipse((0,0),4,sqrt(65));
+
+    draw(p);
+    draw(shift(10,0)*p);
+    draw(shift(20,0)*p);
+    for(int i=0; i<3; ++i){
+      draw(V[0][i]+(0.75,0)--V[1][i]-(0.75,0), arrow=ArcArrow(SimpleHead));
+      draw(V[1][i]+(0.75,0)--V[2][i]-(0.75,0), arrow=ArcArrow(SimpleHead));}
+    draw(V[1][3]+(0.75,0)--V[2][2]-(0.75,0), arrow=ArcArrow(SimpleHead));
+
+    label("\(X\)", (0,sqrt(65)+1));
+    label("\(1\)", V[0][0]);
+    label("\(2\)", V[0][1]);
+    label("\(3\)", V[0][2]);
+    label("\(Y\)", (10,sqrt(65)+1));
+    label("\(A\)", V[1][0]);
+    label("\(B\)", V[1][1]);
+    label("\(C\)", V[1][2]);
+    label("\(D\)", V[1][3]);
+    label("\(Z\)", (20,sqrt(65)+1));
+    label("\(P\)", V[2][0]);
+    label("\(Q\)", V[2][1]);
+    label("\(R\)", V[2][2]);
+  \end{asy}
+\end{center}
+
+\textbf{Answers:} \hyperlink{Injective}{injective}, \hyperlink{Surjective}{surjective}, \hyperlink{Bijective}{bijective} (be sure to think about \\ why this is so!).
+
+\medskip
+
+\example
+
+\hspace{2mm} As an example, let us work through the useful fact that if a function satisfies: \[\forall\, x \in A: f(f(x))=x\] then it is \hyperlink{Bijective}{bijective} on the set \(A\).
+
+\hyperlink{Surjective}{Surjectivity} is obvious. Indeed, for any number \(x \in A\), the function takes this value at the point \(f(x)\).
+
+To prove \hyperlink{Injective}{injectivity}, we use the standard method for problems of this kind -- \textbf{proof by contradiction}. Suppose the function is not \hyperlink{Injective}{injective}, then \[\exists\, a \neq b \in A: f(a)=f(b) \Rightarrow a=f(f(a))=f(f(b))=b \Contradiction\]
+So this condition means that the function is \hyperlink{Bijective}{bijective} on its domain. This condition is also simply called an \hypertarget{Involution}{\textit{“involution”}} (i.e. a transformation that is its own inverse).
+
+Now let us put the knowledge we have gained to use
+
+\problems
+
+\begin{problem}[Pang-Cheng Wu, Functional Equation, Example 9]
+  Find all functions \(f:\mathbb{Z}\to\mathbb{Z}\) such that \[f(x+f(y))=f(x)+y\] holds for all \(x,y\in\mathbb{Z}\).
+\end{problem}
+
+\begin{problem}[Pang-Cheng Wu, Functional Equation, Example 10]
+  Find all functions \(f,g:\mathbb{R}\to\mathbb{R}\) such that \(g\) is injective and \[f(g(x)+y)=g(x+f(y))\] holds for all \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\hypertarget{Functional Equations-3}{}\begin{problem}[IMO SL 2002 A1]
+  Find all functions \(f:\mathbb{R}\to\mathbb{R}\) such that \[f(f(x)+y)=2x+f(f(y)-x)\] holds for all \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\begin{problem}[Switzerland 2015]
+  Find all functions \(f:\mathbb{R}\to\mathbb{R}\) such that \[(y+1)f(x)+f(xf(y)+f(x+y))=y\] holds for all \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\begin{quote}
+  Let us finish our discussion with an incredibly beautiful and difficult problem, given to students at IZhO in 2011 (we will keep quiet about the fact that the problem is equivalent to a problem from the Balkan Mathematical Olympiad 2007, but that does not take away from its beauty), in which ideas of surjectivity are used in a very unusual way.
+\end{quote}
+
+\begin{problem}[IZhO 2011/2]
+  Find all functions \(f:\mathbb{R}\to\mathbb{R}\) such that \[f(x+f(y))=f(x-f(y))+4xf(y)\] holds for all \(x,y\in\mathbb{R}\).
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  If \(f(a)=f(b)\) for some \(a,b\in\mathbb{Z}\), then substitute successively \(y=a\) and \(y=b\) into the equation: \[f(x)+a=f(x+f(a))=f(x+f(b))=f(x)+b \Rightarrow a=b\]
+  So \(f\) is \hyperlink{Injective}{injective}. To use injectivity effectively, we need to obtain an equation of the form: \[f(\text{something }2)=f(\text{something }1)\]
+  Indeed, let us substitute \(y=0\) into the original equation \[f(x+f(0))=f(x)\]
+  By \hyperlink{Injective}{injectivity}, the arguments are equal, whence \(f(0)=0\). Then, if we substitute \(x=0\) into the original equation, we get \(f(f(y))=y\) -- an \hyperlink{Involution}{involution}. Let us try to use the \hyperlink{Involution}{involution} in the original equation: for this, substitute \(f(y)\) instead of \(y\). We get: \[f(x+y)=f(x)+f(y)\]
+  In particular, \(f(x+1)=f(x)+f(1)\), whence \[f(x)=xf(1)\]
+  Now only the easiest part remains. We know that \(f(x)=cx\) for all \(x\in\mathbb{Z}\) and some fixed \(c\in\mathbb{Z}\), so we substitute this into the original equation to find out which \(c\) work: \[cx+c^{2}y=y+cx \Rightarrow c=\pm1\]
+  \textbf{Check:} \begin{align*}
+    f(x)=x:\, & f(x+f(y))=f(x+y)=x+y=f(x)+y \\
+    f(x)=-x:\, & f(x+f(y))=f(x-y)=-x+y=f(x)+y \\
+  \end{align*}
+\end{solution}
+
+
+\begin{solution}
+  Since we are already given that \(g\) is \hyperlink{Injective}{injective}, we will use it following the already established strategy: let us try to obtain an equation of the form: \[g(\text{something }2)=g(\text{something }1)\]
+  To do this, we will try to fix the left-hand side of the original equation by the substitution \(P(x,-g(x))\). With this substitution the left-hand side will always equal \(f(0)\), and the right-hand side will be \(g(\text{something depending on }x)\), which is exactly what we need. More rigorously, it looks like this: \begin{multline*}P(x,-g(x)): f(0)=f(g(x)-g(x))=g(x+f(-g(x))) \Rightarrow \\
+  \Rightarrow x+f(-g(x))=y+f(-g(y))\end{multline*}
+  Call this \(Q(x,y)\); now we can say that \(f\) is \hyperlink{Surjective}{surjective}, since \[Q(y+f(-g(y))-z,y): f(-g(y+f(-g(y))-z))=z\]
+  Now, if \(f\) takes the value \(c\) at the point \(a\), that is, \(f(a)=c\), then \[P(x,a-g(x)): c=f(a)=f(g(x)+(a-g(x)))=g(x+f(a-g(x)))\]
+  So \(g\) also takes all real values, that is, it is \hyperlink{Surjective}{surjective}. The next two steps illustrate two important ideas that we use when dealing with \hyperlink{Surjective}{surjectivity}. First, find \(t\) such that \(f(t)=0\) (it exists); now \[P(x, t): f(g(x)+t)=g(x+f(t))=g(x)\]
+  But in fact \(g(x)\) can be any number, whence it follows that our equation actually looks like \[f(x+t)=x \Leftrightarrow f(x)=x-t\]
+  Now let us determine \(g\). For this, substitute the form of \(f\) that we have already found: \[g(x)+y-t=f(g(x)+y)=g(x+f(y))=g(x+y-t)\]
+  But from here it is easy to see that \(g(x)=x+c\).
+
+  \textbf{Check:} \[x+y+c-t=g(x)+y-t=f(g(x)+y)=g(x+f(y))=x+f(y)+c=x+y+c-t\]
+\end{solution}
+
+
+\begin{solution}
+  This problem illustrates well the idea of proving and using \hyperlink{Surjective}{surjectivity}, because I see no other approaches here, and once you understand what is required, the problem is solved quickly. Since we have brought it up, let us prove \hyperlink{Surjective}{surjectivity}. What pushes us toward this is the presence of \(2x\) in one part of the equation, since such a thing is \hyperlink{Surjective}{surjective} by itself.
+  
+  That is, it is enough for us to reduce the equation to the form: \[f(\text{something depending on }x)=2x+\text{something not depending on }x\]
+  Then we obtain \hyperlink{Surjective}{surjectivity}, since we can vary \(x\) and get all real values. The rest is a matter of technique: \[P(x, y-f(x)): f(f(x)+(y-f(x)))=2x+f(f(y-f(x))-x)\Leftrightarrow\]
+  \[\Leftrightarrow 2x-f(y)=-f(f(y-f(x))-x)\]
+  Now let us use the technique we have already used and find \(t\) such that \(f(t) = 0\); then \[P(t,y): f(y)=f(f(t)+y)=2t+f(f(y)-t) \Leftrightarrow x=2t+f(x-t) \Leftrightarrow f(x)=x-t\]
+  \emergencystretch=2em For completeness, I will write another possible way to continue after \hyperlink{Surjective}{surjectivity}, by proving injectivity. As usual, suppose there exist \(a \neq b\) such that \(f(a)=f(b)\); then substitute first \(x=a\), then \(x=b\), hoping that we can get \(2a=2b\) to obtain \hyperlink{Injective}{injectivity}: \[2a+f(f(y)-a)=f(f(a)+y)=f(f(b)+y)=2b+f(f(y)-b)\]
+  So it is enough for us to choose \(y\) such that \[f(f(y)-a)=f(f(y)-b)\]
+  For example, we can make \(f(y)=a+b\), which works, and so we have proved \hyperlink{Injective}{injectivity}! Now, \[P(0,y): f(f(0)+y)=f(f(y)) \Leftrightarrow f(y)=y+f(0)\]
+  \textbf{Check:} \begin{multline*}x+y-2t=f(x-t+y)=f(f(x)+y)= \\
+  =2x+f(f(y)-x)=2x+f(y-t-x)=x+y-2t\end{multline*}
+\end{solution}
+
+
+\begin{solution}
+  First, let us rewrite the condition: \[f(xf(y)+f(x+y))=(1-f(x))y-f(x)\]
+  Note that this is a linear function of \(y\), so if \(f(x)\neq1\) for some real \(x\), then this function takes all real values, and hence \(f\) is \hyperlink{Surjective}{surjective}. Let us make sure that this is indeed the case: otherwise the function would be constant and equal to \(1\), but that is false, since otherwise \(1=-1\). Suppose there exist real \(a \neq b\) such that \(f(a)=f(b)\); then \begin{align*}
+    P(0,a):\, & f(f(a))=f(0 \cdot f(a)+f(0+a))=(1-f(0))a-f(0) \\
+    P(0,b):\, & f(f(b))=f(0 \cdot f(b)+f(0+b))=(1-f(0))b-f(0)
+  \end{align*}
+  \begin{multline*}(1-f(0))a-f(0)=f(f(a))=f(f(b))=(1-f(0))b-f(0)\Leftrightarrow \\ \Leftrightarrow(a-b)(f(0)-1)=0\end{multline*}
+  Now it is enough to check that \(f(0)\neq1\); if this is not so, substitute: \[P(0,x): f(f(x))=-1 \Leftrightarrow f(x)=-1 \Leftrightarrow 1=f(0)=-1 \Contradiction\]
+  So \(f\) is \hyperlink{Bijective}{bijective}. Find \(t\) such that \(f(t)=0\); then
+  \[P(t,0): f(tf(0))=f(tf(0)+f(t+0))=(1-f(t))\cdot0-f(t)=0=f(t) \Leftrightarrow\]
+  \[\Leftrightarrow t=tf(0) \Leftrightarrow t=0\]
+  \begin{align*}
+    P(0,x):\, & f(f(x))=x \\
+    P(x,0):\, & f(f(x))=-f(x) \Leftrightarrow f(x)=-x
+  \end{align*}
+  \textbf{Check:} \begin{multline*}y=(y+1)f(x)+f(xf(y)+f(x+y))= \\
+  =-xy-x+f(-xy-x-y)=-xy-x+xy+x+y\end{multline*}
+\end{solution}
+
+
+\begin{solution}
+  An experienced student starts the solution by noticing a surjective function in one of the parts of the equation -- in our case \(4xf(y)\). Clearly, for this to hold, we must make sure that the function has a nonzero value; but if it does not, then the function is identically zero, which is a solution!
+  
+  \begin{note}
+    It is better not to forget such things in solutions, because they lead to additional answers that many people forget.
+  \end{note}
+  
+  Now suppose the function has a nonzero value; then the statement about the \hyperlink{Surjective}{surjectivity} of \(4xf(y)\) is true. Unlike \hyperlink{Functional Equations-3}{\textcolor{black}{No.~3.}}, \(4xf(y)\) also depends on \(y\), so we cannot isolate it, and hence deriving \hyperlink{Surjective}{surjectivity} will be problematic; but at least we understand that \(f(a)-f(b)\) takes all real values for some real \(a,b\), because \[f(x+f(y))-f(x-f(y))=4xf(y)\] and the latter takes all values as \(x\) varies.
+  
+  Now let us try some more standard substitutions, hoping that our knowledge will come in handy. Let us try to approach \(f(x)\): \[P(x+f(y),y): f(x+2f(y))=f(x)+4xf(y)+4f(y)^{2}\]
+  Call this \(Q(x,y)\). If \(f\) were \hyperlink{Surjective}{surjective}, then by substituting \(x=0\) into the resulting equation and replacing \(f(y)\) with an arbitrary \(y\), we could obtain the form of the function, but, alas, we do not know this. Fortunately, we have the surjective function \(f(y)-f(z)\), so why not try to get \(f(x+2f(y)-2f(z))\) on the right-hand side of \(Q\). This is how I came up with the following substitutions: \begin{align*}
+    Q(x-2f(z),y):\, & f(x-2f(z)+2f(y))= \\
+     & =f(x-2f(z))+4xf(y)-8f(y)f(z)+4f(y)^{2} \\
+    Q(x-2f(z),z):\, & f(x-2f(z)+2f(z))= \\
+     & =f(x-2f(z))+4xf(z)-8f(z)^{2}+4f(z)^{2}
+  \end{align*}
+  \enlargethispage{\baselineskip}Substituting the second into the first, we get: \begingroup\medmuskip=1.5mu % a narrower binary-operator space keeps the first line inside the text block
+  \begin{align*}
+    f(x+2(f(y)-f(z))) &=f(x)-4xf(z)+4f(z)^{2}+4xf(y)-8f(y)f(z)+4f(y)^{2}\\
+    &=f(x)+2x\cdot2(f(y)-f(z))+(2(f(y)-f(z)))^{2} \Rightarrow \\
+    \Rightarrow f(x+y) &=f(x)+2xy+y^{2} \Rightarrow f(y)=f(0)+y^{2}
+  \end{align*}\endgroup
+  One can check that this function works for any \(f(0)\).
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+{\emergencystretch=3em\printbibliography[heading=subbibintoc,keyword={Functional Equations},title={Sources}]}
+
+\end{document}

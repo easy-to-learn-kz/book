@@ -1,0 +1,540 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{\jobname.bib}
+  @online{Graph-1,
+    author   = {Спивак, А.},
+    title    = {Числа Каталана},
+    url      = {https://old.mccme.ru/circles/oim/materials/spivak-04-1.pdf},
+    urldate  = {2025-12-16},
+    langid   = {russian},
+    keywords = {Graph}
+  }
+\end{filecontents*}
+
+\addbibresource{\jobname.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{A Walk Through a Graph}{Mussin Salim}
+
+\begin{quote}[Norman Linstead Biggs]
+  The origins of graph theory are humble, even frivolous.
+\end{quote}
+
+\begin{EtoLcoverbox}\includegraphics[width=\linewidth,height=0.5\textwidth,keepaspectratio]{Graph-1.png}\end{EtoLcoverbox}
+
+\sect{Goals:}
+\begin{enumerate}
+  \item Learn what a \textit{leaf}, a \textit{cycle}, a \textit{tree}, etc.\ are.
+  \item Understand how graphs are applied.
+  \item Solve all the problems.
+  \item Enjoy learning:)
+\end{enumerate}
+
+
+\begin{center}
+  \includegraphics[width=\linewidth]{Graph-2-pixel.png}
+\end{center}
+
+So, let us begin.
+
+A \hypertarget{Graph}{\textbf{graph}} is a mathematical abstraction representing a set of objects with pairwise connections.
+
+A graph has \textit{vertices} (the objects) and \textit{edges} (the connections).
+
+The number of \textit{edges} attached to a \textit{vertex} is called the \textbf{degree of the vertex}.
+
+Even your conversation with a friend or colleague can be represented as a graph. It looks like a segment whose endpoints are you and the person you are talking to.
+
+\textbf{Let us consider \hypertarget{Graph-0}{the simplest example}:}
+
+There are \(4\) girls in a class, and each of them is friends with each of the others. How many friendships are there among the girls in total?
+
+This is a fairly elementary problem: each girl is friends with the three others, so we multiply \(4\) by \(3\) and then divide by \(2\), because every friendship has been counted twice. The answer is: \[\frac{4\cdot3}{2}=6\]
+Done, the problem is solved and we can all go home, but that is not why we are looking at this example. We have \(4\) friends, i.e.\ our \(4\) \textit{vertices}, and the friendships between the girls are exactly our \textit{edges}. Then the problem simply asks us to count the edges in the graph we have just built, and the solution goes as above. Knowing that all vertices have equal degrees, we can derive the general formula: \[\frac{\text{number of vertices}\cdot\text{vertex degree}}{2}\]
+We have not only solved the problem, but also derived a useful formula for problems of this kind.
+
+\needspace{8\baselineskip}
+
+\sect{Some of the basic terms of graph theory}
+
+A \hypertarget{Terminal Vertice}{\textbf{leaf}} (pendant vertex) is a \textit{vertex} of \textit{degree} \(1\).
+
+For example, if we start building a graph from the top and keep building paths downward, then when we finish, the bottom \textit{vertex} will be a \textbf{leaf}. In the picture below, vertices \(13\) through \(19\) are \textbf{leaves}.
+
+\begin{center}
+  \begin{asy}
+    size(6cm);
+    defaultpen(1.5bp);
+    pair[] V={(1,8), (-1,5), (4,5), (-4,3), (0,3), (4,3), (-6,1), (-4,0), (-2,0), (0,0), (3,1), (7,1), (-7,-2), (-5,-2), (-3,-3), (-1,-2), (2,-1), (4,-2), (7,-1)};
+    
+    draw(V[0]--V[1]);
+    draw(V[0]--V[2]);
+    draw(V[1]--V[3]);
+    draw(V[1]--V[4]);
+    draw(V[2]--V[5]);
+    draw(V[3]--V[6]);
+    draw(V[3]--V[7]);
+    draw(V[3]--V[8]);
+    draw(V[4]--V[9]);
+    draw(V[5]--V[10]);
+    draw(V[5]--V[11]);
+    draw(V[6]--V[12]);
+    draw(V[7]--V[13]);
+    draw(V[8]--V[14]);
+    draw(V[9]--V[15]);
+    draw(V[9]--V[16]);
+    draw(V[10]--V[17]);
+    draw(V[11]--V[18]);
+
+    for(int i=0; i<V.length; ++i){
+      vertice(V[i],red,"\("+string(i+1)+"\)");}
+  \end{asy}
+\end{center}
+
+A \hypertarget{Cycle}{\textbf{cycle}} is a path that does not repeat \textit{edges} and whose last \textit{vertex} coincides with the first. In simple words, it is a closed route that starts and ends at the same point.
+
+A \textit{graph} that is itself a cycle is called a \textbf{cycle graph}.
+
+In the picture below, the paths \(bcd\) and \(def\) are cycles.
+
+\begin{center}
+  \begin{asy}
+    size(6cm);
+    defaultpen(1.5bp);
+    pair[] V={(-5,6.5), (4.25,6), (4,0.1), (-5.25,-0.3), (-0.15,-4.85)};
+    
+    draw(V[0]--V[1], yellow*0.8);
+    draw(V[1]--V[2], yellow*0.8);
+    draw(V[1]--V[3], yellow*0.8);
+    draw(V[2]--V[3], yellow*0.8);
+    draw(V[2]--V[4], yellow*0.8);
+    draw(V[3]--V[4], yellow*0.8);
+
+    for(pair P:V){
+      vertice(P);}
+
+    label("\(a\)", V[0]--V[1]);
+    label("\(b\)", V[1]--V[2]);
+    label("\(c\)", V[1]--V[3]);
+    label("\(d\)", V[2]--V[3]);
+    label("\(e\)", V[2]--V[4]);
+    label("\(f\)", V[3]--V[4]);
+  \end{asy}
+\end{center}
+
+
+A \hypertarget{Tree}{\textbf{tree}} is a \textit{connected acyclic graph}.
+
+Let us explain step by step; you are already familiar with the notion of a \textit{graph}.
+
+Look at the second word: \textit{acyclic} means that it contains no \hyperlink{Cycle}{cycle}, and \textit{connected} means that there is a path from any vertex to any other.
+
+\begin{center}
+  \begin{asy}
+    size(6cm);
+    defaultpen(1.5bp);
+    pair[] V={(-1.95,2.8), (1.6,3.2), (3.75,1), (0,0), (1.2,-2.9), (-2.3,-4.3)};
+
+    draw(V[0]--V[3]);
+    draw(V[1]--V[3]);
+    draw(V[2]--V[3]);
+    draw(V[3]--V[4]);
+    draw(V[4]--V[5]);
+
+    for(pair P:V){
+      vertice(P);}
+  \end{asy}
+\end{center}
+
+A great way to understand or reinforce something you have not understood is to look at an example. Let us solve a couple of very interesting problems, and it will be easier for you to find your way when solving the exercises.
+
+
+\example
+
+\hspace{2mm} In a certain country, the cities are named \(1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9\). Two cities are connected by an air route if and only if their names form a two-digit number divisible by \(3\).
+
+\begin{wrapfigure}{r}{32mm}
+  \centering
+  \vspace{-1em}
+  \begin{asy}
+    size(2.8cm);
+    defaultpen(0.75bp);
+    pair[] V;
+    for(int i=0; i<9; ++i){
+      V[i]=dir(90+360/9*i);}
+
+    for(int i=0; i<9; ++i){
+      for(int j=i; j<9; ++j){
+        if((i+j)%3==1 && i%3!=2){
+          draw(V[i]--V[j]);}}}
+    draw(V[2]--V[5], blue);
+    draw(V[2]--V[8], blue);
+    draw(V[5]--V[8], blue);
+
+    for(int i=0; i<V.length; ++i){
+      vertice(V[i],"\("+string(i+1)+"\)");}
+  \end{asy}
+\end{wrapfigure}
+
+For example, one can fly from \(1\) to \(2\), since this forms \(12\), but one cannot get from \(1\) to \(6\), since \(16\) is not divisible by \(3\). Is it possible to get from \(1\) to \(9\), possibly with connections?
+
+By the \hyperlink{Divisibility}{divisibility rule for \(3\)}, we can simply look at the sum of the numbers in the names of the cities. Let us draw the \hyperlink{Graph}{graph} (picture on the right). Note that from \(3\) one can get to \(6\) and \(9\), from \(6\) only to \(3\) and \(9\), and from \(9\) to \(3\) and \(6\). That is, these \(3\) vertices form their own graph, which is not connected to the other vertices, so one cannot get from \(1\) to \(9\).
+
+\medskip
+
+\example
+
+\hspace{2mm} A class has more than \(30\) but fewer than \(40\) children. It is known that every boy is friends with three girls, and every girl is friends with five boys. How many children are there in the class?
+
+\begin{wrapfigure}[7]{r}{0.25\linewidth}
+  \centering
+  \vspace{-1em}
+  \begin{asy}
+    size(3cm);
+    defaultpen(0.75bp);
+    pair[] B, G;
+    for(int i=0; i<5; ++i){
+      B[i]=(-2,i-2);}
+    for(int i=0; i<3; ++i){
+      G[i]=(2,i-1);}
+
+    draw(ellipse(B[2],1,sqrt(10)));
+    draw(ellipse(G[1],1,sqrt(10)));
+    for(int i=0; i<B.length; ++i){
+      for(int j=0; j<G.length; ++j){
+        draw(B[i]--G[j]);}}
+
+    for(pair P:B){
+      vertice(P,blue);}
+    for(pair P:G){
+      vertice(P,red);}
+  \end{asy}
+\end{wrapfigure}
+
+Let there be \(b\) boys and \(g\) girls, and \(k\) children in total. Let us build the \hyperlink{Graph}{graph} of acquaintances and ignore friendships between boys, and likewise between girls. Let us count the edges between girls and boys. On the one hand, their number is \(3b\) (each boy knows three girls), and on the other hand it is \(5g\) (each girl knows five boys), so we get the equality: \[3b=5g\Rightarrow8b=5g+5b=5k\]
+Since \(5\) and \(8\) are coprime, \(k\) is divisible by \(8\); moreover, from the statement we know that \(30<k<40\), so \(k=32\).
+
+
+\example
+
+\hspace{2mm} In the Beeline communication system with \(2001\) subscribers, each subscriber is connected to exactly \(X\) others. Find all possible values of \(X\).
+
+Let us build the \hyperlink{Graph}{graph} of subscribers. From \hyperlink{Graph-0}{\textbf{the simplest example}} we know that in this case the number of edges is given by the formula: \[\frac{\text{number of vertices}\cdot\text{vertex degree}}{2}=\frac{2001 \cdot X}{2}\]
+
+\begin{wrapfigure}{r}{33mm}
+  \centering
+  \vspace{-1em}
+  \begin{asy}
+    size(2.8cm);
+    defaultpen(0.75bp);
+    pair[] V, D;
+    for(int i=0; i<3; ++i){
+      D[i]=dir(20+10*i);
+      D[5-i]=dir(140+10*i);}
+    for(int i=0; i<7; ++i){
+      V[i]=dir(-30*i);}
+
+    for(int i=0; i<V.length; ++i){
+      for(int j=1; j<4; ++j){
+        draw(V[i]--V[min(V.length-1,i+j)]);}}
+    
+    for(pair P:D){
+      dot(P);}
+    for(pair P:V){
+      vertice(P);}
+  \end{asy}
+\end{wrapfigure}
+
+Since the number of edges is a natural number, \(X\) must be divisible by \(2\). Let us prove that every even \(X\) from \(0\) to \(2000\) works. Let \(X=2x\); place the subscribers on a circle and connect each of them to the \(x\) following and the \(x\) preceding ones; the picture on the right shows that this works.
+
+\problems
+
+\hypertarget{Graph-1}{\begin{problem}[problems.ru 30786]
+  Prove that a tree has a vertex of degree \(1\) (a \hypertarget{Leaf}{\textit{leaf}}).
+\end{problem}}
+
+\hypertarget{Graph-2}{\begin{problem}[problems.ru 31098]
+  Prove that from a connected graph one can delete several edges so that it becomes a tree (a \hypertarget{Spanning Tree}{\textit{spanning tree}}).
+\end{problem}}
+
+\hypertarget{Graph-3}{\begin{problem}[problems.ru 31098]
+  Prove that a tree has \(1\) fewer edge than vertices.
+\end{problem}}
+
+\begin{problem}[problems.ru 31098]
+  Prove that a tree has at least two leaves.
+\end{problem}
+
+\begin{problem}[problems.ru 30790]
+  Prove that if a connected graph has \(1\) fewer edge than vertices, then it is a tree.
+\end{problem}
+
+\begin{problem}[Euler Olympiad 2011/Final/1/2]
+  \(40\) people are sitting at a round table. Can it happen that any two of them with an even number of people sitting between them have a common acquaintance at the table, while any two with an odd number of people between them do not?
+\end{problem}
+
+\begin{problem}[Matregata 2011/12/11/4.3]
+  In a certain country, the airline system is arranged so that every city is connected by air routes to at most three other cities, and from any city one can fly to any other making at most one connection. What is the largest possible number of cities in this country?
+\end{problem}
+
+\begin{problem}[All-Union MO 1979/8/3]
+  Each member of a parliament has at most three enemies (if member \(A\) is an enemy of member \(B\), then member \(B\) is an enemy of member \(A\)). Prove that the members can be split into two chambers so that each member has at most one enemy in his own chamber.
+\end{problem}
+
+\Square
+
+\begin{problem}
+  The favorite pastime of the young bully Arnur during a walk in the park is climbing over fences and hedges. Can Arnur, walking through the park and its surroundings, enter the park through one entrance, climb over each of the \(16\) hedges exactly once, and leave through the other entrance? (A map of the park is shown in the picture below.)
+
+  \begin{center}
+    \begin{asy}
+      unitsize(0.8cm);
+
+      draw((3,4)--(3,0)--(0,0)--(0,4.75));
+      draw((0,5.25)--(0,6)--(8,6)--(8,2)--(5.75,2));
+      draw((0,2)--(5.25,2));
+      draw((0,4)--(8,4));
+      draw((5,4)--(5,6));
+      draw((-0.15,4.75)--(0.15,4.75));
+      draw((-0.15,5.25)--(0.15,5.25));
+      draw((5.25,1.85)--(5.25,2.15));
+      draw((5.75,1.85)--(5.75,2.15));
+    \end{asy}
+  \end{center}
+
+  \textbf{A small remark on the problem:} Arnur is guaranteed to be able to do this, and in more than one way, so it is enough for you to give an example. The proof of why he can do it awaits you later in the book!
+\end{problem}
+
+\begin{problem}[problems.ru 30814]
+  In a certain country, each pair of cities is connected by exactly one transport route: either a railway or a bus route. Prove that there is a mode of transport with which one can travel from any city of the country to any other (possibly with transfers).
+\end{problem}
+
+\begin{problem}[problems.ru 21995]
+  Prove that among any \(6\) people there are always three who are pairwise acquainted or three who are pairwise unacquainted.
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, regional round 1999/9/7]
+  Every day during one quarter (\(92\) days) an airline operated ten flights, and each plane made at most one flight per day. It is known that for any two days there is exactly one plane that flew on both of these days. Prove that there is a plane that flew on every day of the quarter.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  Start a path at some vertex and walk along edges without traversing any edge twice. Since a \hyperlink{Tree}{tree} has no \hyperlink{Cycle}{cycles}, every move takes us to a new vertex; hence at some point we reach an end, and that will be a \hyperlink{Terminal Vertice}{leaf}.
+\end{solution}
+
+\begin{wrapfigure}[1]{r}{0.25\textwidth}
+  \centering
+  \vspace{-5em}
+  \begin{asy}
+    size(3cm);
+    defaultpen(0.75bp);
+    path p=polygon(9);
+    
+    draw(p);
+
+    for(int i=0; i<9; ++i){
+      vertice(point(p,i));}
+
+    label("\(a\)", point(p,0)--point(p,8));
+  \end{asy}
+\end{wrapfigure}
+
+\begin{minipage}{\linewidth}
+  \begin{solution}
+    If the graph contains a \hyperlink{Cycle}{cycle}, consider it (picture on the right). Note that if we delete the edge \(a\), the graph does not lose connectivity. We continue this process until it stops (it is finite, since the number of edges decreases with each step); then the graph is connected and contains no \hyperlink{Cycle}{cycles}, i.e.\ it is a \hyperlink{Tree}{tree}.
+  \end{solution}
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+  \begin{solution}
+    Let us reconstruct the \hyperlink{Tree}{tree}. Consider some \\ vertex: all edges leaving it lead to new vertices; if one of them led to an already reconstructed vertex, a \hyperlink{Cycle}{cycle} would be formed. Therefore each new edge brings a new vertex, which gives the relation.
+  \end{solution}
+
+  \begin{solution}
+    A tree has at least one \hyperlink{Leaf}{leaf}; start a path there and, as in the solution of \hyperlink{Graph-1}{\textcolor{black}{\textbf{No.~1.}}}, we reach an end, which will be the second \hyperlink{Leaf}{\textit{leaf}} of the \hyperlink{Tree}{tree}.
+  \end{solution}
+
+  \begin{solution}
+    If the graph contained a \hyperlink{Cycle}{cycle}, we could perform the operation from the solution of \hyperlink{Graph-2}{\textcolor{black}{\textbf{No.~2.}}}, but this would contradict \hyperlink{Graph-3}{\textcolor{black}{\textbf{No.~3.}}}; therefore it has no \hyperlink{Cycle}{cycle} and hence is a \hyperlink{Tree}{tree}.
+  \end{solution}
+
+  \begin{solution}
+    Suppose the people can be seated this way. Number them clockwise. Note that if two people have numbers of the same parity, then an odd number of people sit between them.
+
+    If someone knew two people of the same parity, he would be their common acquaintance, while an odd number of people sit between them. Hence everyone knows at most one person of each parity, that is, at most two people.
+
+    Consider one person; call him \(A\). There are \(20\) people sitting an even number of seats away from \(A\), and all of them have numbers of the same parity. With each of them \(A\) must have a common acquaintance, that is, one of \(A\)'s acquaintances. \(A\) has at most two acquaintances, and each of them knows at most one of these \(20\) people. Therefore at most two of them have a common acquaintance with \(A\), which is a contradiction.
+  \end{solution}
+\end{minipage}
+
+
+\begin{solution}
+  Naturally, we translate the problem into the language of graphs: vertices correspond to cities, and edges to the air routes between them. Then the condition means that the degree of every vertex is at most \(3\), and from any vertex to any other there is a path of length at most two edges.
+  
+  \begin{wrapfigure}{r}{0.15\textwidth}
+    \centering
+    \vspace{-5em}
+    \begin{asy}
+      size(2.6cm);
+      defaultpen(0.75bp);
+      pair[][] V={{(0,0)}, {(2,3), (2,0), (2,-3)}, {(4,4), (4,2), (4,1), (4,-1), (4,-2), (4,-4)}};
+
+      for(int i=0; i<V[1].length; ++i){
+        draw(V[0][0]--V[1][i]);
+        for(int j=0; j<2; ++j){
+          draw(V[1][i]--V[2][2*i+j]);}}
+
+      for(pair[] A:V){
+        for(pair P:A){
+          vertice(P);}}
+    \end{asy}
+  \end{wrapfigure}
+  
+  \begin{minipage}{\linewidth}
+    Now consider an arbitrary vertex \(A\). At most three edges leave it. Consider the vertices these edges lead to. From each such vertex at most two new edges can leave (that is, edges not leading back to \(A\)), which means that the total number of vertices in the graph is at most \(1+3+3\cdot2=10\) (the picture on the right shows this count). An example of a graph with exactly \(10\) vertices is the Petersen graph below.
+  \end{minipage}\WFclear
+\end{solution}
+
+\begin{fact}
+  \begin{center}
+    \begin{asy}
+      size(6cm);
+      defaultpen(1.5bp);
+      path p=polygon(5), q=scale(0.5)*p;
+
+      draw(p);
+      draw(point(q,0)--point(q,2)--point(q,4)--point(q,1)--point(q,3)--cycle);
+      for(int i=0; i<5; ++i){
+        draw(point(p,i)--point(q,i));
+        
+        vertice(point(p,i),black,blue);
+        vertice(point(q,i),black,blue);}
+    \end{asy}
+  \end{center}
+
+  The picture above shows a graph for which the bound is attained: it has \(10\) vertices, each of degree \(3\), and from any vertex to any other one can get along at most two edges. This graph is called the \textbf{\textit{Petersen} graph} (and the name \textit{Petersen} here has nothing to do with geography!).
+
+  The \textbf{\textit{Petersen} graph} is interesting because, despite its apparent simplicity, it has many unusual properties. It is often used as an example or counterexample in graph theory problems, and also as a convenient model for discussing a wide variety of topics in this area of mathematics.
+\end{fact}
+
+
+\begin{solution}
+  Again we translate the problem into a graph where the vertices are the members of parliament and the edges are enmities. Then the condition says that every vertex has degree at most three.
+
+  Split the members into two chambers arbitrarily. If some member has at least two enemies in his own chamber, move him to the other chamber: there he has at most one enemy (he has at most three in total). The number of pairs of enemies sitting in the same chamber then decreases by at least \(1\). This number is a nonnegative integer, so the process cannot continue forever, and at some point every member will have at most one enemy in his own chamber.
+\end{solution}
+
+\begin{solution}
+  \begin{center}
+    \begin{asy}
+      import flowchart;
+      usepackage("babel", "russian");
+      usepackage("fontenc", "T2A");
+      unitsize(1cm);
+      path circ=circle((0,0), 0.15);
+
+      draw((3,4)--(3,0)--(0,0)--(0,4.75));
+      draw((0,5.25)--(0,6)--(8,6)--(8,2)--(5.75,2));
+      draw((0,2)--(5.25,2));
+      draw((0,4)--(8,4));
+      draw((5,4)--(5,6));
+      draw((-0.15,4.75)--(0.15,4.75));
+      draw((-0.15,5.25)--(0.15,5.25));
+      draw((5.25,1.85)--(5.25,2.15));
+      draw((5.75,1.85)--(5.75,2.15));
+      draw((-1,5)--(1.5,5)--(1.5,5.5)--(-0.5,5.5)--(-0.5,6.5)--(4.5,6.5)--(4.5,5.5)--(5.5,5.5)--(5.5,6.5)--(8.5,6.5)--(8.5,4.5)--(7.5,4.5)--(7.5,3.5)--(3.5,3.5)--(3.5,4.5)--(2.5,4.5)--(2.5,3.5)--(-0.5,3.5)--(-0.5,0.5)--(0.5,0.5)--(0.5,-0.5)--(3.5,-0.5)--(3.5,0.5)--(2.5,0.5)--(2.5,3)--(8.5,3)--(8.5,1.5)--(7.5,1.5)--(7.5,2.5)--(5.5,2.5)--(5.5,1));
+      draw((-1.5,3.5)--(-1.5,4.5), arrow=ArcArrow(SimpleHead));
+      draw((7,0.5)--(6,0.5), arrow=ArcArrow(SimpleHead));
+
+      fill(shift((0,5.5))*circ, blue);
+      fill(shift((4.5,6))*circ, blue);
+      fill(shift((5,5.5))*circ, blue);
+      fill(shift((5.5,6))*circ, blue);
+      fill(shift((8,4.5))*circ, blue);
+      fill(shift((7.5,4))*circ, blue);
+      fill(shift((3.5,4))*circ, blue);
+      fill(shift((2.5,4))*circ, blue);
+      fill(shift((0,3.5))*circ, blue);
+      fill(shift((0,0.5))*circ, blue);
+      fill(shift((0.5,0))*circ, blue);
+      fill(shift((3,0.5))*circ, blue);
+      fill(shift((2.5,2))*circ, blue);
+      fill(shift((3,3))*circ, blue);
+      fill(shift((8,3))*circ, blue);
+      fill(shift((7.5,2))*circ, blue);
+
+      label(graphic("Graph-3.png", "width=1cm"), (-1.5, 5));
+      label(graphic("Graph-3.png", "width=1cm"), (5.5, 0.5));
+      add(pack(Label("Bully", fontsize(8)), Label("Arnur", fontsize(8))), (-1.5,3.25));
+      add(pack(Label("Bully Arnur", fontsize(8)), Label("from the future", fontsize(8))), (8,0.75));
+    \end{asy}
+  \end{center}
+\end{solution}
+
+
+\begin{solution}
+  Vertices are cities, \textcolor{blue}{blue} edges are bus routes, \textcolor{red}{red} edges are railways.
+
+  Consider the \textcolor{blue}{blue} graph. If it is connected, the statement is obvious. If not, it splits into several smaller connected subgraphs (\textit{connected components}).
+
+  Take a vertex \(A\) in one of these components. If no blue \textcolor{blue}{edge} leaves it toward a vertex, then a \textcolor{red}{red} one does. Then all vertices lying in other components of the \textcolor{blue}{blue} graph are joined to \(A\) by \textcolor{red}{red} edges. The same argument works for all vertices of this component. Consequently, the \textcolor{red}{red} graph is connected.
+\end{solution}
+
+\begin{solution}
+  People are vertices, acquaintances are \textcolor{blue}{blue} edges, non-acquaintances are \textcolor{red}{red} ones.
+
+  \begin{wrapfigure}{r}{0.25\textwidth}
+    \centering
+    \vspace{-5.35em}
+    \begin{asy}
+      size(3cm);
+      defaultpen(0.75bp);
+      pair[] V;
+      for(int i=0; i<6; ++i){
+        V[i]=dir(90+360/6*i);}
+      
+      for(int i=0; i<V.length; ++i){
+        for(int j=i; j<V.length; ++j){
+          draw(V[i]--V[j]);}}
+      draw(V[2]--V[3]--V[4]--cycle, red);
+      draw(V[0]--V[2], blue);
+      draw(V[0]--V[3], blue);
+      draw(V[0]--V[4], blue);
+      
+      vertice(V[0],"\(A\)");
+      for(pair P:V){
+        vertice(P);}
+    \end{asy}
+  \end{wrapfigure}
+
+  \begin{minipage}{\linewidth}
+    By the \hyperlink{Pigeonhole Principle}{pigeonhole principle}, at least \(3\) edges of the same color leave each vertex. Consider a vertex \(A\) and the \(3\) vertices joined to it by edges of this color.
+
+    If there is an edge of the same color between two of them, then together with vertex \(A\) it forms a monochromatic triangle, and the statement is proved. If there are no such edges, then these three vertices are joined to each other by edges of the other color and hence themselves form a monochromatic triangle.
+  \end{minipage}
+\end{solution}
+
+\begin{solution}
+  Consider the \(10\) planes that flew on the first day. By the \hyperlink{Pigeonhole Principle}{pigeonhole principle}, at least one of them flew on at least \(10\) other days, since \[\ceil{\frac{91}{10}}=10\] which implies that some plane flew on at least \(11\) days in total.
+
+  Consider this plane. WLOG assume that it flew on the first \(11\) days (and possibly some others). Suppose there is a day \(A\) on which it did not fly. Then for each of the first \(11\) days and the day \(A\) there is a plane that flew both on that day and on day \(A\).
+
+  However, at most \(10\) planes could fly on day \(A\). Hence, by the \hyperlink{Pigeonhole Principle}{pigeonhole principle}, there are \(2\) days among these eleven (say, the first and the second) for which the same plane flew both on day \(A\) and on these \(2\) days.
+
+  This means that \(2\) planes flew on both the first and the second day, which contradicts the statement.
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Graph},title={Sources}]
+
+\end{document}

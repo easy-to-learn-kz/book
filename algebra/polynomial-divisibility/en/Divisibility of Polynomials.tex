@@ -1,0 +1,244 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Divisibility of Polynomials}{}
+
+\begin{quote}
+  Success comes much faster when you do the work not because you can, but because you cannot live without it.
+\end{quote}
+
+Since the sum, difference and product of two polynomials are again polynomials~--- one may regard polynomials as merely a \textit{more complicated version} of the integers. Another analogy lies in division with remainder. Dividing a polynomial \(P(x)\) of degree \(n\) by a polynomial \(Q(x)\) of degree \(m\) gives (for \(n\geqslant m\)) a polynomial \(T(x)\) of degree \(n-m\) and a remainder -- a polynomial \(R(x)\) of degree less than \(m\), that is, \[P(x)=Q(x) \cdot T(x)+R(x)\]
+It is these remainders that we will study.
+
+
+\example
+
+\hspace{2mm} \textbf{(ToT Autumn 1991/10-11/2)} \(11\) girls and \(n\) boys went to the forest to pick mushrooms. Together they collected \(n^{2}+9n-2\) mushrooms, and each of them collected the same number of mushrooms. Who were more numerous: boys or girls?
+
+From the statement it follows that \[\begin{aligned}&n+11 \mid n^{2}+9n-2=(n-2)(n+11)+20\\ &\Leftrightarrow n+11\mid20\Rightarrow20 \geqslant n+11\Leftrightarrow 9 \geqslant n \Rightarrow 11>n\end{aligned}\] i.e. there were fewer boys than girls.
+
+\medskip
+
+\example
+
+\hspace{2mm} Find the remainder when the polynomial \(P(x)=x^{5}-17x+1\) is divided by \(x+2\).
+
+By \hyperlink{Polynomial Remainder Theorem}{Bézout's theorem} it suffices to compute \(P(-2)\), so the answer is: \[P(-2)=(-2)^{5}-17\cdot(-2)+1=-32+34+1=\boxed{3}\]
+
+\medskip
+
+\example
+
+\hspace{2mm} \textbf{(GGMO 2011/9/1)} Factor the polynomial \(x^{8}+98x^{4}y^{4}+y^{8}\) into a product of two polynomials with integer coefficients.
+\begin{multline*}
+  x^{8}+98x^{4}y^{4}+y^{8}= \\ (x^{8}+64x^{4}y^{4}+y^{8}+2x^{4}y^{4}+16x^{6}y^{2}+16x^{2}y^{6})-(16x^{6}y^{2}+16x^{2}y^{6}-32x^{4}y^{4})= \\
+  =(x^{4}+8x^{2}y^{2}+y^{4})^{2}-(4xy(x^{2}-y^{2}))^{2}= \\
+  =(x^{4}+8x^{2}y^{2}+y^{4}-4x^{3}y+4xy^{3})(x^{4}+8x^{2}y^{2}+y^{4}+4x^{3}y-4xy^{3})
+\end{multline*}
+
+
+\begin{theorem}{pd-1954}{Theorem}
+A polynomial \(P(x)\) is divisible by a polynomial \(Q(x)\neq0\) if and only if every root of \(Q(x)\), including complex ones, is a root of \(P(x)\) of at least the same multiplicity.
+\end{theorem}
+
+Continuing the analogies:
+
+\begin{theorem}{pd-2191}{Fundamental Theorem of Arithmetic}
+Every positive integer greater than one can be written as a product of its prime divisors, and this representation is unique up to the order of the factors.
+\end{theorem}
+
+\begin{theorem}{pd-2370}{Fundamental Theorem of Algebra}
+Every polynomial of the form \[x^{n}+a_{n-1}x^{n-1}+\ldots+a_{1}x+a_{0}\] of degree \(n\geqslant1\) with real coefficients has a root (not necessarily real), and factors uniquely into a product of polynomials of the form \(x-a\) and quadratic polynomials of the form \(x^{2}+px+q\) that have no real roots.
+\end{theorem}
+
+\begin{fact}
+  The rigorous proof of the \textbf{Fundamental Theorem of Algebra} was given by \textbf{\textit{Carl Friedrich Gauss}} in \(1799\), and only two years later he proved the \textbf{Fundamental Theorem of Arithmetic}.
+\end{fact}
+
+\problems
+
+\begin{problem}
+  Prove that for every positive integer \(n\) the polynomial \((x+1)^{2n+1}+x^{n+2}\) is divisible by the polynomial \(x^2+x+1\).
+\end{problem}
+
+\begin{problem}[problems.ru 32884]
+  Prove that if an irreducible fraction \(\frac{p}{q}\) is a root of a polynomial \(P(x)\) with integer coefficients, then \(P(x)=(qx-p)Q(x)\), where the polynomial \(Q(x)\) also has integer coefficients.
+\end{problem}
+
+\begin{problem}
+  Find all polynomials satisfying the equality \[(x+1)P(x)=(x-10)P(x+1)\] for all values of \(x\).
+\end{problem}
+
+\begin{problem}[Moscow Mathematical Regatta 2014-15/10/5/1]
+  Find all positive integers \(n>2\) for which the polynomial \(x^{n}+x^{2}+1\) is divisible by the polynomial \(x^{2}+x+1\).
+\end{problem}
+
+\begin{problem}[ToT Spring 2014/10-11/7]
+  A polynomial \(P(x)\) satisfies the conditions \[P(0)=1; \; (P(x))^{2}=1+x+x^{100}Q(x)\] where \(Q(x)\) is some polynomial.
+  
+  Prove that the coefficient of \(x^{99}\) in the polynomial \((P(x)+1)^{100}\) is zero.
+\end{problem}
+
+\begin{problem}
+  Find a polynomial \(P(x)\) of degree five such that \(P(x)+1\) is divisible by \((x-1)^{3}\) and \(P(x)-1\) is divisible by \((x+1)^3\).
+\end{problem}
+
+\begin{problem}[IMO SL 2000 A7]
+  For a polynomial \(P\) of degree \(2000\) with distinct real coefficients, let \(M(P)\) be the set of all polynomials obtained from \(P\) by permuting its coefficients. Call \(P\) \textit{\(n\)-independent} if \(P(n)=0\) and for every \(Q\) in \(M(P)\) one can swap at most one pair of coefficients to obtain a polynomial \(Q_{1}\) such that \(Q_{1}(n)=0\). Find all integers \(n\) for which an \textit{\(n\)-independent} polynomial exists.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  Let us solve the problem with the very first idea that comes to mind for the combination \textit{“prove for all positive integers”}.
+  
+  We proceed by \hyperlink{Induction}{mathematical induction} on \(n\). 
+  
+  \textbf{Base case:} \[n=1: (x+1)^{3}+x^{3}=((x+1)+x)((x+1)^{2}-x(x+1)+x^{2})=(2x+1)(x^{2}+x+1)\]
+  \textbf{Inductive step:} Suppose the statement holds for \(n=k\); consider \(n=k+1\).
+  \begin{multline*}
+    (x+1)^{2(k+1)+1}+x^{(k+1)+2}= \\
+    =(x^{2}+2x+1)(x+1)^{2k+1}+x \cdot x^{k+2}= \\
+    =(x^{2}+x+1)(x+1)^{2k+1}+x((x+1)^{2k+1}+x^{k+2})
+  \end{multline*}
+  By the induction hypothesis, the bottom part is divisible by the polynomial, hence so is the left-hand side.
+\end{solution}
+
+\begin{solution}
+  Again, we proceed by \hyperlink{Induction}{mathematical induction} on \(n\).
+
+  \textbf{Base case:} \[n=1: P(x)=a(qx-p) \Rightarrow Q(x)=a\]
+  \textbf{Inductive step:} The statement holds for \(n=k\); consider \(n=k+1\), and let the polynomial be \(P(x)=a_{k+1}x^{k+1}+a_{k}x^{k}+\ldots+a_{1}x+a_{0}\)
+
+  By the \hyperlink{Rational Root Theorem}{Rational Root Theorem}, \(a_{k+1}\) is a multiple of \(q\), so write \(a_{k+1}=qb_{k+1}\) and consider the polynomial \[R(x)=P(x)-(qx-p)b_{k+1}x^{k}\]
+  It has degree \(k\), all its coefficients are integers and \(\frac{p}{q}\) is its root, so the induction hypothesis applies to it, i.e. \[(qx-p)T(x)=R(x) \Leftrightarrow P(x)=(xq-p)(T(x)+b_{k+1}x^{k})\]
+  All coefficients in the second bracket are integers, so the inductive step is proved.
+\end{solution}
+
+
+\begin{solution}
+  Substituting convenient values of \(x\), we get: \begin{align*}
+    x=10:\, &(10+1)P(10)=(10-10)P(10+1) \Rightarrow \\ &\Rightarrow P(10)=0\Leftrightarrow(x-10) \mid P(x)\Rightarrow \\
+    &\Rightarrow P(x)=(x-10)P_{1}(x)\Leftrightarrow \\
+    &\Leftrightarrow (x+1)(x-10)P_{1}(x)=(x-10)((x+1)-10)P_{1}(x+1) \Leftrightarrow \\
+    &\Leftrightarrow (x+1)P_{1}(x)=(x-9)P_{1}(x+1) \\
+    x=9:\, &(x-9) \mid P_{1}(x) \Leftrightarrow (x+1)P_{2}(x)=(x-8)P_{2}(x+1) \\
+    &\ldots \\
+    x=0:\, &x \mid P_{10}(x) \Leftrightarrow Q(x)=Q(x+1)
+  \end{align*} Hence \(Q(x)\) is a constant polynomial, and the solution of the problem has the form \[\boxed{P(x)=ax(x-1)(x-2)\ldots(x-10)}\] where \(a\) is an arbitrary constant.
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(n=3k+1\)
+
+  Note that \[x^{2}+x+1 \mid x^{3}-1 \Leftrightarrow x^{3}\equiv1\pmod{x^{2}+x+1}\]
+  Therefore the expression becomes \[x^{n}+x^{2}+1 \equiv x^{r}+x^{2}+1 \equiv x^{r}-x\pmod{x^{2}+x+1}\] where \(0 \leqslant r\leqslant2\), and clearly only \(r=1\) works.
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(0\)
+
+  Since \(P(0)=1\), we have \(P(x)-1=x \cdot S(x)\), so the polynomial \[T(x)=(P(x)+1)^{100}+(P(x)-1)^{100}=(P(x)+1)^{100}+x^{100}S(x)^{100}\] has the same coefficient of \(x^{99}\) as \((P(x)+1)^{100}\).
+
+  We use the \hyperlink{Binomial Theorem}{binomial theorem}: \begin{align*}
+    T(x) &=(P(x)+1)^{100}+(P(x)-1)^{100}= \\
+    &=\sum_{i=0}^{100}\binom{100}{i}P(x)^{i}+\sum_{i=0}^{100}\binom{100}{i}P(x)^{i}(-1)^{100-i}= \\
+    &=\sum_{i=0}^{100}\binom{100}{i}P(x)^{i}(1+(-1)^{100-i})=2\sum_{i=0}^{50}\binom{100}{2i}P(x)^{2i}= \\
+    &=2\sum_{i=0}^{50}\binom{100}{2i}(1+x+x^{100}Q(x))^{i}
+  \end{align*}
+  None of the polynomials in the last sum has a term in \(x^{99}\). Consequently, \((P(x)+1)^{100}\) has none either.
+\end{solution}
+
+\begin{solution}
+  Note that \begin{gather*}
+    \left\{\begin{aligned}
+      & (x+1)^{3} \mid P(x)-1 \\
+      & (x-1)^{3} \mid P(x)+1
+    \end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}
+      & (-x+1)^{3} \mid P(-x)-1 \\
+      & (-x-1)^{3} \mid P(-x)+1
+    \end{aligned}\right.\Leftrightarrow \\ \Leftrightarrow\left\{\begin{aligned}
+      & (x-1)^{3} \mid P(-x)-1 \\
+      & (x+1)^{3} \mid P(-x)+1
+    \end{aligned}\right. \Rightarrow \\
+    \Rightarrow (x+1)^{3}(x-1)^{3} \mid P(x)+P(-x)
+  \end{gather*} but \(P(x)+P(-x)\) is a polynomial of degree at most \(5\), so \[\boxed{P(x)+P(-x)=0},\] hence the coefficients of the even powers of \(P(x)\) are equal to \(0\). Let \[P(x)+1=(x-1)^{3}(Ax^{2}+Bx-1)\] then, comparing the coefficients of the second and fourth powers, we get:
+  \[\left\{\begin{aligned}
+    & -3A+B=0 \\
+    & -A+3B+3=0
+  \end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}
+    & A=-\frac{3}{8} \\
+    & B=-\frac{9}{8}
+  \end{aligned}\right. \Leftrightarrow P(x)=-\frac{3}{8}x^{5}+\frac{5}{4}x^{3}-\frac{15}{8}x\]
+\end{solution}
+
+
+\begin{solution}
+  It is easy to find an \textit{\(n\)-independent} polynomial for \(n=0,1\). For example, for \(n=0\) such a polynomial is \[P_{0}(x)=2000x^{2000}+\ldots+2x^{2}+x+0\]
+  This is because for any \(Q \in M(P_{0})\) it suffices to swap the constant term with \(0\), and for \(n=1\) any \(Q \in M(P_{1})\) works at all, for \[P_{1}(x)=2000x^{2000}+\ldots+2x^{2}+x-(1+2+\ldots+2000)\]
+  Now we prove that for other values of \(n\) no such polynomial exists. First consider the case \(n=-1\) separately:
+
+  For a \hyperlink{Set}{set} \(T\) let \(S(T)\) denote the sum of all elements of \(T\).
+
+  Suppose that \[P(x)=a_{2000}x^{2000}+\ldots+a_{1}x+a_{0}\] is \textit{\(-1\)-independent}. Since \[P(-1)=(a_{0}+a_{2}+\ldots+a_{2000})-(a_{1}+a_{3}+\ldots+a_{1999})\] it follows that for every \hyperlink{Subset}{subset} \(E\) of the \hyperlink{Set}{set} \(C=\{a_{0}, a_{1}, \ldots, a_{2000}\}\) of \hyperlink{Cardinality}{cardinality} \(1000\) or \(1001\), there exist numbers \(e \in E\) and \(f \in C \backslash E\) such that \[S(E\medcup\{f\}\backslash\{e\})=\frac{1}{2}S(C) \Leftrightarrow S(E)-\frac{1}{2}S(C)=e-f\]
+  The order of the coefficients in \(P(x)\) does not matter, so WLOG \(a_{2000}>a_{1999}>\ldots>a_{1}>a_{0}\).
+
+  Consider \(E\) and \(E'\) such that \[|E|=1000,\, a_{0}, a_{1} \in E,\, a_{1999}, a_{2000} \notin E,\, E'=E\medcup\{a_{1999}, a_{2000}\}\backslash\{a_{0}, a_{1}\}\] By the fact proved above: \begin{align*}
+    \exists\, e \in E,\, f \in C \backslash E:\, & S(E)-\frac{1}{2}S(C)=e-f \\
+    \exists\, e' \in E',\, f' \in C \backslash E':\, & S(E')-\frac{1}{2}S(C)=e'-f'
+  \end{align*} then \[(e'-f')-(e-f)=S(E')-S(E)=a_{2000}+a_{1999}-a_{1}-a_{0}\] Since \(e'-f'\leqslant a_{2000}-a_{0}\), we get \[e-f\leqslant(a_{2000}-a_{0})-(a_{2000}+a_{1999}-a_{1}-a_{0})=a_{1}-a_{1999}<a_{2}-a_{1998}\] If \(e\) and \(f\) were both among \(a_{2}, \ldots, a_{1998}\), then \(e-f\geqslant a_{2}-a_{1998}\), so the pair \((e,f)\) must contain one of \((a_{0},a_{1},a_{1999},a_{2000})\). Moreover, \(e \in E\), \(f \notin E\), so \(a_{0}, a_{1}\) can only be \(e\), and \(a_{1999}, a_{2000}\) can only be \(f\); that is, each such pair gives one value of \(e-f\). And for each distinct sum of \(E\), the value \(e-f=S(E)-\frac{1}{2}S(C)\) must also be distinct.
+  
+  \textbf{Permutations involving one of \((a_{0},a_{1},a_{1999},a_{2000})\):} \[2000\cdot4-\binom{4}{2}=7994\]
+  To count the number of distinct sums possible in \(E\), we prove the following \textit{Lemma 1}:
+
+  \textit{Let \(k \leqslant n\) be positive integers and let \(S\) be a \hyperlink{Set}{set} of \(n\) distinct real numbers. Define the \hyperlink{Set}{set} \(T\) as \[T=\left\{\left.\sum_{i=1}^{k}x_{i}\,\right|\,\forall\, 1 \leqslant i \leqslant k: x_{i} \in S,\, \forall\, i \neq j: x_{i} \neq x_{j}\right\}\]
+  Then \(T\) has at least \(k(n-k)+1\) distinct elements.}
+
+  Let \(x_{1}<x_{2}<\ldots<x_{n}\) be the elements of \(S\). We prove the statement by \hyperlink{Induction}{mathematical induction} with \(n-k\) fixed:
+  
+  \textbf{Base case:} Let \(n-k=d\); then the case \(k=1\) and \(n=d+1\) is trivial.
+
+  \textbf{Inductive step:} Suppose it holds for \(k=t\) and \(n=d+t\); we prove it for \(k=t+1\) and \(n=d+t+1\):
+
+  By the induction hypothesis, among \(x_{2}, \ldots, x_{d+t+1}\) there are \(m\geqslant td+1\) distinct sums of \(k-1\) elements; call them \(S_{i}\), where \(S_{1}<S_{2}<\ldots<S_{m}\).
+
+  Now consider \(x_{1}+S_{1}, x_{1}+S_{2}, \ldots, x_{1}+S_{m}\). These are distinct sums of \(k\) numbers, and the largest of them \[x_{1}+S_{m}=x_{1}+x_{d+2}+x_{d+3}+\ldots+x_{d+t+1}\] does not contain \(x_{2}, \ldots x_{d+1}\), so we have found \(d\) more sums different from these, which proves the claim.
+
+  Since \textit{Lemma 1} is proved, \textbf{the number of distinct sums of 998 numbers in \(E\) (not containing \(a_{0}, a_{1}, a_{1999}, a_{2000}\)):} \[(1000-2)((2000-4)-(1000-2))+1>7994 \Contradiction\]
+
+
+  For the case \(|n|\geqslant2\) we prove one more \textit{Lemma 2}:
+
+  \textit{Let \(n\geqslant2\) and let \(P(x)=a_{m}x^{m}+\ldots+a_{1}x+a_{0}\) be a polynomial with distinct real coefficients; then the \hyperlink{Set}{set} \[\{Q(n)\,|\,Q \in M(P)\}\] contains at least \(2^{m}\) elements.}
+
+  We prove it by \hyperlink{Induction}{induction} on \(m\):
+
+  \textbf{Base case:} \(m=1\) is trivial.
+
+  \textbf{Inductive step:} Clearly, the order of the coefficients of \(P(x)\) does not matter, so WLOG \(a_{m}<\ldots<a_{1}<a_{0}\); consider polynomials \(Q_{k}\) and \(Q_{k+1}\) of the form \begin{align*}
+    Q_{k}(x) &=a_{m}x^{m}+\ldots+a_{k+1}x^{k+1}+a_{k}x^{k}+a_{0}x^{k-1}+b_{k-1}x^{k-2}+\ldots+b_{1} \\
+    Q_{k+1}(x) &=a_{m}x^{m}+\ldots+a_{k+1}x^{k+1}+a_{0}x^{k}+c_{k}x^{k-1}+c_{k-1}x^{k-2}+\ldots+c_{1}
+  \end{align*} where \(\{b_{k-1}, \ldots, b_{1}\}=\{a_{k-1}, \ldots, a_{1}\}\) and \(\{c_{k}, \ldots, c_{1}\}=\{a_{k}, \ldots, a_{1}\}\). We want to prove that \(Q_{k+1}(n)>Q_{k}(n)\); indeed, since \(a_{0}-c_{k} \leqslant a_{0}-a_{k},\, b_{j}-c_{j} \leqslant a_{0}-a_{k}\) \begin{multline*}
+    Q_{k+1}(n)-Q_{k}(n)=(a_{0}-a_{k})n^{k}-(a_{0}-c_{k})n^{k-1}- \\
+    -(b_{k-1}-c_{k-1})n^{k-2}-\ldots-(b_{1}-c_{1}) \geqslant \\
+    \geqslant (a_{0}-a_{k})(n^{k}-n^{k-1}-n^{k-2}-\ldots-1)>0
+  \end{multline*} By the hypothesis, \(Q_{k}\) takes at least \(2^{k-2}\) values (because starting from \(a_{0}\) all coefficients are fixed), and no value of \(Q_{k}(n)\) coincides with \(Q_{k+1}(n)\) by the fact proved above, so we simply add up the bound over all \(k\) and add the case where all coefficients stay in place: \[\sum_{i=0}^{m-1}2^{i}+1=2^{m}\] and the inductive step is proved.
+
+
+  Now let us return to the problem. Suppose \(P(x)=a_{2000}x^{2000}+\ldots+a_{1}x+a_{0}\) is \textit{\(n\)-independent}. Let us carefully apply \textit{Lemma 2}: since it works only for positive \(n\), we fix the coefficients of the odd powers and consider the remaining polynomial \[T(x^{2})=H(x)=a_{2000}x^{2000}+a_{1998}x^{1998}+\ldots+a_{2}x^{2}+a_{0}\] Now we can apply the fact proved above here.
+  
+  The \hyperlink{Set}{set} \(\{Q(n)\,|\,Q(n) \in M(T(n)) \in M(P(n))\}\) has at least \(2^{\frac{2000}{2}}=2^{1000}\) distinct elements. Moreover, if we swap some coefficients of \(Q(x)\) (for example \(b_{i}\) and \(b_{j}\)), it becomes \(0\). Now let us compute exactly how its value changed \begin{multline*}Q(n)=Q(n)-0=Q(n)-Q'(n)= \\ =(b_{i}n^{i}+b_{j}n^{j})-(b_{j}n^{i}+b_{i}n^{j})=(b_{i}-b_{j})(n^{i}-n^{j})\end{multline*}
+  The right-hand side takes at most \(2001^{4}\) values (counting over all coefficients and powers using the \hyperlink{Product Rule}{rule of product}), but clearly \[2^{1000}>2001^{4}\] which leads to a contradiction.
+\end{solution}
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Divisibility of Polynomials},title={Sources}]
+
+\end{document}

@@ -1,0 +1,621 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Algebraic Identities and Factorials}{Sakhipov Amir}
+
+
+
+% removed draft note (TG 8689)
+% \textbf{Comment from the editor-in-chief (Erik):} 
+% This article was one of the last we adapted, and because of the wording found in the text, I asked one of the members of the editorial team (\textit{Ualikhan Alnur}) to write a full chapter (whose title had not yet been decided at the time this chapter was edited; I hope you can understand what I am talking about), so that you, my dear readers, would not be confused while reading this masterpiece. Enjoy!
+
+% \newpage (separated the removed note, TG 8689)
+
+\addcontentsline{toc}{section}{Algebraic Identities}
+\sect{Algebraic Identities}
+
+\hypertarget{Algebraic Identitites}{\textbf{Algebraic identities (special product formulas)}} are special cases of
+multiplying \hyperlink{Polynomial}{polynomials}. Namely, they are the following identities: \begin{itemize}
+  \item \textit{Square of a sum/difference:} \[(a \pm b)^{2}=a^{2}\pm2ab+b^{2}\]
+  \item \hypertarget{Difference of squares}{\textit{Difference of squares:}} \[(a-b)(a+b)=a^{2}-b^{2}\]
+  \item \hypertarget{Cube of sum/difference}{\textit{Cube of a sum/difference:}} \[(a \pm b)^{3}=a^{3}\pm3a^{2}b+3ab^{2} \pm b^{3}\]
+  \item \textit{Sum/difference of cubes:} \[(a \pm b)(a^{2} \mp ab+b^{2})=a^{3} \pm b^{3}\]
+  \item \textit{Square of a trinomial:} \[(a+b+c)^{2}=a^{2}+b^{2}+c^{2}+2ab+2ac+2bc\]
+\end{itemize}
+
+For example, let us prove the first formula using the rule for multiplying a polynomial by a polynomial: \[(a+b)^{2}=(a+b)(a+b)=a \cdot a+a \cdot b+b \cdot a+b \cdot b=a^{2}+2ab+b^{2}\]
+The case with the minus sign is proved by replacing \(b\) with \(-b\).
+
+The proofs of the remaining formulas are left to the reader as an exercise.
+
+\begin{figure}[H]
+  \centering
+  \begin{asy}
+    unitsize(1cm);
+    defaultpen(linewidth(2bp));
+
+    filldraw(scale(3)*unitsquare, gray+opacity(0.5));
+    filldraw(shift(1,1)*scale(2)*unitsquare, white);
+
+    draw((0,1)--(1,1), dashed+linewidth(0.5bp));
+
+    label("\(a\)", (0,0)--(3,0), S);
+    label("\(b\)", (1,3)--(3,3), N);
+    label("\(b\)", (1,1)--(1,3), W);
+    label("\(b\)", (3,1)--(3,3), E);
+    label("\(a-b\)", (0,3)--(1,3), N);
+    label("\(a-b\)", (3,0)--(3,1), E);
+    label("\(a-b\)", (0,0)--(0,1), W, invisible);
+  \end{asy}
+  \caption*{Geometric representation of the difference of squares}
+\end{figure}
+
+
+\example
+
+\hspace{2mm} Find the sum of the first \(n\) odd numbers: \[1+3+\ldots+(2n-3)+(2n-1)\]
+
+{\large \textbf{First solution:}}
+
+\vspace{0.5em}
+
+\(2k-1\) is the \(k\)-th odd number. It is easy to check that \[2k-1 = k^2 - (k-1)^2\] by the \hyperlink{Difference of squares}{difference of squares} formula, so the given sum equals \[(1^{2}-0^{2})+(2^{2}-1^{2})+\ldots+(n^{2}-(n-1)^{2})=n^{2}\]
+
+{\large \textbf{Second solution:}}
+
+\vspace{0.5em}
+
+Cut a square of side \(n\) into \(n\) parts as shown in the figure. Note that the area of the \(k\)-th part equals \(2k-1\) square units (since it increases by \(2\) with each part), and the area of the whole square equals \(n^{2}\). Since the area of a figure equals the sum of the areas of its parts, the problem is solved.
+
+\begin{center}
+  \begin{asy}
+    unitsize(1cm);
+
+    for(int i=0; i<5; ++i){
+      draw(shift(0,i)*scale(5-i)*unitsquare);}
+    draw(brace((-0.1,0),(-0.1,5)));
+
+    label("\(1\)", (0,5)--(1,5), N);
+    label("\(1\)", ((0,4)+(1,5))/2);
+    label("\(2\)", (1,5)--(2,5), N);
+    label("\(3\)", ((1,3)+(2,4))/2);
+    label("\(3\)", (2,5)--(3,5), N);
+    label("\(5\)", ((2,2)+(3,3))/2);
+    label("\(\ldots\)", (3,5)--(4,5), N);
+    label("\(\ldots\)", ((3,1)+(4,2))/2);
+    label("\(n\)", (4,5)--(5,5), N);
+    label("\(2n-1\)", ((3.75,0)+(4.75,1))/2);
+    label("\(n\)", (-1.1,2.5));
+    label("\(n\)", (6.1,2.5), invisible);
+  \end{asy}
+\end{center}
+
+
+\example
+
+\hspace{2mm} Prove that for every positive integer \(n\), the product of \(n\) numbers \[\left(1+\frac{1}{3}\right)\cdot\left(1+\frac{1}{8}\right)\cdot\left(1+\frac{1}{15}\right)\cdot\ldots\cdot\left(1+\frac{1}{n^2+2n}\right)\] does not exceed \(2\).
+
+Note that \[1+\frac{1}{k^{2}+2k}=\frac{k^2+2k+1}{k^2+2k}=\frac{(k+1)^2}{k(k+2)}\] i.e. the expression becomes \[\frac{2\cdot2}{1\cdot3}\cdot\frac{3\cdot3}{2\cdot4}\cdot\frac{4\cdot4}{3\cdot5}\cdot\ldots\cdot\frac{(n+1)\cdot(n+1)}{n\cdot(n+2)}=2\cdot\frac{n+1}{n+2}<2\]
+
+\medskip
+
+\example
+
+Solve the system of equations: \[\left\{\begin{aligned}
+  & x^{2}+4x=7-5y \\
+  & y^{2}+2x=9y-20
+\end{aligned}\right.\]
+
+Add the equations and move the terms to one side, completing the squares at the same time:\[(x^{2}+6x+9)+(y^{2}-4y+4)=0 \Leftrightarrow (x+3)^{2} + (y-2)^{2}=0 \Leftrightarrow (x,y)=(-3,2)\]
+{\emergencystretch=2em Since adding equations is not an \textbf{equivalent transformation}, we check that \((-3,2)\) satisfies the system.\par}  
+
+\problems
+
+\begin{problem}
+  Compute the sum: \[1+2+3+\ldots+n\]
+\end{problem}
+
+\begin{problem}[Smagulov Olympiad 2021-22/6-7/15]
+  Let \(f(x)=x^2+3x+2\). Compute \[\left(1-\frac{2}{f(1)}\right)\cdot\left(1-\frac{2}{f(2)}\right)\cdot\left(1-\frac{2}{f(3)}\right)\cdot\ldots\cdot\left(1-\frac{2}{f(2019)}\right)\]
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, regional round 2012/9/1]
+  Find all real solutions of the equation: \[(x+y)^2=(x+1)(y-1)\]
+\end{problem}
+
+\begin{problem}
+  Find the maximum of the expression: \[-3x^{2}+12x+8\]
+\end{problem}
+
+\begin{problem}
+  Factor: \[19x^{3}+54x^{2}+36x+8\]
+\end{problem}
+
+\begin{problem}
+  Solve the system of equations: \[\left\{\begin{aligned}
+    & x+y=2 \\
+    & xy-z^{2}=1
+  \end{aligned}\right.\]
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, district round 2001-02/9/1]
+  Prove that if \(\sqrt[3]{a}+\sqrt[3]{b}+\sqrt[3]{c}=0\), then \[(a+b+c)^3=27abc\]
+\end{problem}
+
+\begin{problem}[Smagulov Olympiad 2021-22/6-7/8]
+  Call a positive integer \textit{special} if it can be written in the form \(m^{2}+2n^{2}\), where \(m\) and \(n\) are integers. Prove that the product of two special numbers is also \textit{special}.
+\end{problem}
+
+\begin{problem}
+  Compute the sum: \[\frac{1}{\sqrt{1}+\sqrt{2}}+\frac{1}{\sqrt{2}+\sqrt{3}}+\frac{1}{\sqrt{3}+\sqrt{4}}+\ldots+\frac{1}{\sqrt{99}+\sqrt{100}}\]
+\end{problem}
+
+\begin{problem}[Alfutova, Ustinov 06.082g]
+  Factor: \[a^{3}+b^{3}+c^{3}-3abc\]
+\end{problem}
+
+\Square
+
+\begin{problem}[Plekhanov Olympiad 2021-22/8-11/1]
+  A triple of numbers \(a,\, b,\, c\) was replaced by the triple \(a^{4}-2b^{2},\, b^{4}-2c^{2},\, c^{4}-2a^{2}\). As a result, the new triple coincided with the original one. Find the numbers \(a,\, b,\, c\) if their sum equals \(-3\).
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, district round 2019-20/9/2]
+  Find all positive integers \(n\) such that the number \[n^{4}-2n^{3}+23n^{2}-22n+16\] is a perfect square.
+\end{problem}
+
+\begin{problem}[Estonia 2021-22/10/F13]
+  Compute the sum: \[\sqrt{1+\frac{1}{1^{2}}+\frac{1}{2^{2}}}+\sqrt{1+\frac{1}{2^{2}}+\frac{1}{3^{2}}}+\ldots+\sqrt{1+\frac{1}{2021^{2}}+\frac{1}{2022^{2}}}\]
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, regional round 2016/10/1]
+  Find all quadruples of integers \((a,b,c,d)\) such that \[2a^{2}+2c^{2}+2ac+3b^{2}+3d^{2}=6bd+11\] and \(a \geqslant b \geqslant c \geqslant d\).
+\end{problem}
+
+\begin{problem}[All-Russian MO 1993/9/1]
+  A positive integer \(n\) is such that the numbers \(2n+1\) and \(3n+1\) are perfect squares. Can the number \(5n+3\) be prime?
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, regional round 2012/9/6]
+  Prove that if rational numbers \(a\) and \(b\) satisfy the relation: \[a^{5}+b^{5}=2a^{2}b^{2}\] then the number \(1-ab\) is the square of a rational number.
+\end{problem}
+
+\begin{problem}
+  The numbers \(a_{0},\, a_{1},\, \ldots,\, a_{n}\) satisfy the conditions: \[a_0=0,\; \forall\, i\in\{0, 1, \ldots, n-1\}: 0 \leqslant a_{i+1}-a_{i}\leqslant1\]
+  Prove the inequality \[a_{1}^{3}+a_{2}^{3}+\ldots+a_{n}^{3}\leqslant(a_{1}+a_{2}+\ldots+a_{n})^{2}\]
+\end{problem}
+
+\begin{problem}[Kazakhstan MO 2020/9/2]
+  Let \(1 \leqslant x_{1},\, x_{2},\, \ldots,\, x_{n}\leqslant160\) be real numbers such that for any integers \(1\leqslant i<j<k \leqslant n\) the following holds: \[x_{i}^{2}+x_{j}^{2}+x_{k}^{2}\geqslant2x_{i}x_{j}+2x_{i}x_{k}+2x_{j}x_{k}\]
+  Find the largest possible value of \(n\).
+\end{problem}
+
+\begin{problem}[IMO SL 2021 N1]
+  Find all positive integers \(n\) for which there exists a pair \((a,b)\) of positive integers such that \(a^{2}+b+3\) is not divisible by the cube of any prime and \[n=\frac{ab+3b+8}{a^{2}+b+3}\]
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  Note that by the \hyperlink{Difference of squares}{difference of squares} \(\boxed{k=\frac{(k+1)^{2}-k^{2}}{2}-\frac{1}{2}}\), then: \setlength{\multlinegap}{0pt}\begin{multline*}
+    1+2+\ldots+n=\left(\frac{2^{2}-1^{2}}{2}-\frac{1}{2}\right)+\left(\frac{3^{2}-2^{2}}{2}-\frac{1}{2}\right)+ \\ +\ldots+\left(\frac{(n+1)^{2}-n^{2}}{2}-\frac{1}{2}\right)= \\
+    =\frac{(n+1)^{2}-1^{2}}{2}-\frac{n}{2}=\frac{(n^{2}+2n+1)-1-n}{2}=\boxed{\frac{n(n+1)}{2}}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  Simply consider each factor separately: \begin{multline*}
+    1-\frac{2}{f(x)}=1-\frac{2}{x^{2}+3x+2}=\frac{x^{2}+3x}{(x+1)(x+2)}=\frac{x(x+3)}{(x+1)(x+2)} \Rightarrow \\
+    \Rightarrow \left(1-\frac{2}{f(1)}\right)\cdot\left(1-\frac{2}{f(2)}\right)\cdot\left(1-\frac{2}{f(3)}\right)\cdot\ldots\cdot\left(1-\frac{2}{f(2019)}\right)= \\
+    =\frac{1\cdot4}{2\cdot3}\cdot\frac{2\cdot5}{3\cdot4}\cdot\frac{3\cdot6}{4\cdot5}\cdot\ldots\cdot\frac{2019\cdot2022}{2020\cdot2021}=\frac{1}{3}\cdot\frac{2022}{2020}=\boxed{\frac{337}{1010}}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \((x,y)=(-1,1)\)
+  \begin{gather*}
+    \begin{aligned}
+      (x+y)^{2} &=(x+1)(y-1) \\
+      x^{2}+2xy+y^{2} &=xy-x+y-1
+    \end{aligned} \\
+    \begin{aligned}
+      0 &=x^{2}+xy+y^{2}+x-y+1 \\
+      0 &=2x^{2}+2xy+2y^{2}+2x-2y+2 \\
+      0 &=(x^{2}+2xy+y^{2})+(x^{2}+2x+1)+(y^{2}-2y+1) \\
+      0 &=(x+y)^{2}+(x+1)^{2}+(y-1)^{2}
+    \end{aligned} \\
+    \left\{\begin{aligned}
+      & x+y=0 \\
+      & x+1=0 \\
+      & y-1=0
+    \end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}
+      & x=-1 \\
+      & y=1
+    \end{aligned}\right.
+  \end{gather*}
+\end{solution}
+
+\begin{solution}
+  Let us try to complete the square, since a square is nonnegative for every \(x\): \[-3x^{2}+12x+8=-3(x^{2}-2\cdot2 \cdot x+2^{2})+20=-3(x-2)^{2}+20\leqslant-3\cdot0+20=\boxed{20}\]
+  The maximum is attained at \(x=2\).
+\end{solution}
+
+\begin{solution}
+  We see a cube in the expression, so it is immediately clear that we should form a \hyperlink{Cube of sum/difference}{cube of a sum or difference}
+  \begin{multline*}
+    19x^{3}+54x^{2}+36x+8=((3x)^{3}+3\cdot2\cdot(3x)^{2}+3\cdot2^{2} \cdot(3x)+2^{3})-(2x)^{3}= \\
+    =((3x+2)-2x)((3x+2)^{2}+(3x+2)\cdot2x+(2x)^{2})=\boxed{(x+2)(19x^{2}+16x+4)}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \((x,y,z)=(1,1,0)\)
+
+  Note that \[0=2^{2}-4\cdot1=(x+y)^{2}-4(xy-z^{2})=(x-y)^{2}+4z^{2}\Leftrightarrow\left\{\begin{aligned}
+    & x=y \\
+    & z=0
+  \end{aligned}\right.\]
+  Using this and \(x+y=2\), we get \((x,y,z)=(1,1,0)\). Checking it, we see that this is the only valid solution.
+\end{solution}
+
+\begin{solution}
+  \begin{align*}
+    \sqrt[3]{a}+\sqrt[3]{b}+\sqrt[3]{c} &=0 \\
+    \sqrt[3]{a}+\sqrt[3]{b} &=-\sqrt[3]{c} \\
+    (\sqrt[3]{a}+\sqrt[3]{b})^{3} &=(-\sqrt[3]{c})^{3} \\
+    (\sqrt[3]{a})^{3}+3\cdot(\sqrt[3]{a})^{2}\cdot\sqrt[3]{b}+3\cdot\sqrt[3]{a}\cdot(\sqrt[3]{b})^{2}+(\sqrt[3]{b})^{3} &= -c \\
+    a+3\sqrt[3]{ab}(\sqrt[3]{a}+\sqrt[3]{b})+b &= -c \\
+    a+b+c &=3\sqrt[3]{abc} \\
+    (a+b+c)^{3} &=27abc
+  \end{align*}
+\end{solution}
+
+\begin{solution}
+  Consider \(2\) \textit{special} numbers and their product: \begin{multline*}
+    (m^{2}+2n^{2})(k^{2}+2l^{2})=m^{2} \cdot k^{2}+m^{2} \cdot 2l^{2}+2n^{2} \cdot k^{2}+2n^{2} \cdot 2l^{2}= \\
+    =(mk)^{2}+4mnkl+4(nl)^{2}+2((nk)^{2}-2mnkl+(ml)^{2})= \\ =(mk+2nl)^{2}+2(nk-ml)^{2} \\
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  Rewrite each fraction separately \begin{multline*}\frac{1}{\sqrt{i}+\sqrt{i+1}}=\frac{\sqrt{i+1}-\sqrt{i}}{(\sqrt{i+1}+\sqrt{i})(\sqrt{i+1}-\sqrt{i})}= \\ =\frac{\sqrt{i+1}-\sqrt{i}}{(\sqrt{i+1})^{2}-(\sqrt{i})^{2}}=\sqrt{i+1}-\sqrt{i}\end{multline*}
+  Summing this equality for \(i\) from \(1\) to \(99\), we get that the required sum equals: \[(\sqrt{2}-\sqrt{1})+(\sqrt{3}-\sqrt{2})+\ldots+(\sqrt{100}-\sqrt{99})=\sqrt{100}-\sqrt{1}=9\]
+\end{solution}
+
+\begin{solution}
+  \begin{multline*}
+    a^{3}+b^{3}+c^{3}-3abc=((a+b)^{3}-3ab(a+b))+c^{3}-3abc= \\
+    =((a+b)+c)((a+b)^{2}-(a+b)c+c^{2})-3ab(a+b+c)= \\
+    =(a+b+c)((a^{2}+2ab+b^{2})-(ac+bc)+c^{2}-3ab)= \\
+    =\boxed{(a+b+c)(a^{2}+b^{2}+c^{2}-ab-ac-bc)}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \((a,b,c)=(-1,-1,-1)\)
+
+  If the triples coincide, then their sums are equal, that is \begin{align*}
+    (a^{4}-2b^{2})+(b^{4}-2c^{2})+(c^{4}-2a^{2})=a+b+c &=-3 \\
+    (a^{4}-2a^{2}+1)+(b^{4}-2b^{2}+1)+(c^{4}-2c^{2}+1) &=0 \\
+    (a^{2}-1)^{2}+(b^{2}-1)^{2}+(c^{2}-1)^{2} &=0
+  \end{align*}
+  We get \(|a|=|b|=|c|=1\). Since their sum equals \(-3\), we get \((a,b,c)=(-1,-1,-1)\).
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(n=1,2,7\)
+
+  Let this number equal \(a^{2}\). Note that the expression can be rewritten as
+  \begin{multline*}
+    a^{2}=n^{4}-2n^{3}+23n^{2}-22n+16= \\
+    ((n^{2})^{2}+(-n)^{2}+11^{2}+2 \cdot n^{2}\cdot(-n)+2\cdot(-n)\cdot11+2 \cdot n^{2}\cdot11)-105= \\
+    =(n^{2}-n+11)^{2}-105
+  \end{multline*} From here there are two ways to proceed:
+
+  \vspace{0.5em}
+
+  {\large \textbf{First way:}}
+
+  \vspace{0.5em}
+  
+  Note that for \(n\geqslant8\), \(a^{2}\) lies between two perfect squares: \[(n^{2}-n+11)^{2}>\underbrace{(n^{2}-n+11)^{2}-105}_{a^{2}}>(n^{2}-n+10)^{2}\]
+  Since these are consecutive squares, there are no other perfect squares between them, a contradiction. Therefore, \(n\leqslant7\). Substituting the values of \(n\) and checking whether we get a square, we obtain the answers.
+
+  \vspace{0.5em}
+
+  {\large \textbf{Second way:}}
+
+  \vspace{0.5em}
+  
+  Let \(b=n^{2}-n+11\); then we have the Diophantine equation: \[a^{2}=b^{2}-105\Leftrightarrow(b-a)(b+a)=105\]
+  Note that \(b-a\) is a positive integer that divides \(105\), and it is less than \(a+b\). Taking this into account, we examine \(4\) systems of equations, where \((b-a)={1,3,5,7}\), and after finding \(b\) we solve the quadratic equations for \(n\) and obtain the answers.
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(2022-\frac{1}{2022}\)
+
+  As every time before, consider each term separately: \begin{multline*}
+    \sqrt{1+\frac{1}{i^{2}}+\frac{1}{(i+1)^{2}}}=\frac{\sqrt{i^{2}(i+1)^{2}+(i+1)^{2}+i^{2}}}{i(i+1)}= \\
+    =\frac{\sqrt{(i^{2})^{2}+i^{2}+1+2 \cdot i^{2} \cdot i+2 \cdot i^{2}\cdot1+2 \cdot i\cdot1}}{i(i+1)}=\frac{i^{2}+i+1}{i(i+1)}= \\
+    =1+\frac{1}{i(i+1)}=1+\frac{1}{i}-\frac{1}{i+1}
+  \end{multline*} then, again as every time before, substitute into the original sum and cancel \begin{multline*}
+    \sqrt{1+\frac{1}{1^{2}}+\frac{1}{2^{2}}}+\sqrt{1+\frac{1}{2^{2}}+\frac{1}{3^{2}}}+\ldots+\sqrt{1+\frac{1}{2021^{2}}+\frac{1}{2022^{2}}}= \\
+    =\left(1+\frac{1}{1}-\frac{1}{2}\right)+\left(1+\frac{1}{2}-\frac{1}{3}\right)+\ldots+\left(1+\frac{1}{2021}-\frac{1}{2022}\right)= \\ =2021+\frac{1}{1}-\frac{1}{2022}
+  \end{multline*}
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \[(a,b,c,d)=\left[\begin{aligned}
+    & (2,-1,-2,-2) \\
+    & (2,-2,-2,-3) \\
+    & (2,0,0,-1) \\
+    & (2,1,0,0) \\
+    & (0,-2,-2,-3) \\
+    & (0,-1,-2,-2)
+  \end{aligned}\right.\]
+  Note that \[2a^{2}+2c^{2}+2ac+3b^2+3d^2=6bd+11\Leftrightarrow(a+c)^{2}+a^{2}+c^{2}+3(b-d)^{2}=11\]
+  If \(b=d\), then the equation becomes \[2(a^{2}+ac+c^{2})=11\] where the left-hand side is even and the right-hand side is odd, a contradiction.
+  
+  If \(|b-d|\geqslant2\), then \[11=(a+c)^{2}+a^{2}+c^{2}+3(b-d)^{2}\geqslant0+0+0+3\cdot4=12\Contradiction\]
+  Therefore, \(|b-d|=1\). We get a similar equality, for which we go through the cases in the same way and obtain the answers above.
+\end{solution}
+
+
+\begin{solution}
+  Suppose it can; then if \(2n+1=k^{2}\) and \(3n+1=m^{2}\), by the \hyperlink{Difference of squares}{difference of squares} \[5n+3=4(2n+1)-(3n+1)=4k^{2}-m^{2}=(2k-m)(2k+m)\] is composite if \(2k-m\neq1\).  
+  
+  Otherwise \(5n+3=2m+1\), and then \[0\leqslant(m-1)^{2}=m^{2}-(2m+1)+2=(3n+1)-(5n+3)+2=-2n<0\Contradiction\]
+\end{solution}
+
+\begin{solution}
+  The case \(a=0\) is trivial, so we assume that \(a\neq0\) and we may divide and multiply by it; then \begin{align*}
+    a^{5}+b^{5} &=2a^{2}b^{2} \\
+    a^{5}b+b^{6} &=2a^{2}b^{3} \\
+    b^{6}-2a^{2}b^{3} &=-a^{5}b \\
+    (b^{3})^{2}-2 \cdot a^{2} \cdot b^{3}+(a^{2})^{2} &=a^{4}-a^{5}b \\
+    (b^{3}-a^{2})^{2} &=(a^{2})^{2}(1-ab) \\
+    \left(\frac{b^{3}-a^{2}}{a^{2}}\right)^{2} &=1-ab
+  \end{align*} 
+\end{solution}
+
+\begin{solution}
+  We prove the statement by \hyperlink{Induction}{mathematical induction}. For \(n=1\) it is obvious. Suppose the inequality has been proved for \(k\) numbers. Let us check it for \(k+1\) numbers.
+  
+  Let the sum from \(a_{0}\) to \(a_{k}\) be \(s\), and the sum of their cubes be \(s_{3}\); by the induction hypothesis: \[(s+a_{k+1})^{2}=a_{k+1}^{2}+2 \cdot a_{k+1} \cdot s+s^{2} \geqslant a_{k+1}^{2}+2 \cdot a_{k+1} \cdot s+s_{3}\]
+  Thus, it suffices to check that \[a_{k+1}^{2}+2a_{k+1}s \geqslant a_{k+1}^{3} \Leftrightarrow a_{k+1}+2s \geqslant a_{k+1}^{2}\]
+  To prove the last statement, note that by the \hyperlink{Difference of squares}{difference of squares} \[a_{i+1}+a_{i}\geqslant(a_{i+1}+a_{i})(a_{i+1}-a_{i})=a_{i+1}^{2}-a_{i}^{2}\]
+  Summing these inequalities over all \(i\) from \(0\) to \(k\), we arrive at the inequality: \begin{multline*}
+    a_{k+1}+2s=(a_{k+1}+a_{k})+(a_{k}+a_{k-1})+\ldots+(a_{1}+a_{0})\geqslant \\
+    \geqslant(a_{k+1}^{2}-a_{k}^{2})+(a_{k}^{2}-a_{k-1}^{2})+\ldots+(a_{1}^{2}-a_{0}^{2})=a_{k+1}^{2}-a_{0}^{2}=a_{k+1}^{2}
+  \end{multline*} as required.
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(6\)
+
+  WLOG \(160 \geqslant x_{n}\geqslant\ldots\geqslant x_{2} \geqslant x_{1}\geqslant1\). For the rest of the solution we need the following \textit{Lemma}:
+  
+  \textit{Let positive numbers \(a \geqslant b \geqslant c\) satisfy the inequality: \[a^{2}+b^{2}+c^{2}\geqslant2ab+2ac+2bc\] then \(\sqrt{a}\geqslant\sqrt{b}+\sqrt{c}\).}
+  
+  Indeed, the condition implies that \begin{gather*}
+    \begin{aligned}a^{2}+(-b)^{2}+(-c)^{2}+2 \cdot a\cdot(-b)+2 \cdot a\cdot(-c)+{}& \\
+    +2\cdot(-b)\cdot(-c)&\geqslant2bc+2\cdot(-b)\cdot(-c)\end{aligned} \\
+    (a-b-c)^{2}\geqslant4bc\Leftrightarrow\left[\begin{aligned}
+      & a-b-c\geqslant2\sqrt{bc} \\
+      & b+c-a\geqslant2\sqrt{bc}
+    \end{aligned}\right.\Leftrightarrow \\ \Leftrightarrow\left[\begin{aligned}
+      & a\geqslant(\sqrt{b})^{2}+2\cdot\sqrt{b}\cdot\sqrt{c}+(\sqrt{c})^{2} \\
+      & 2\sqrt{bc}>c \geqslant b+c-a\geqslant2\sqrt{bc}\Contradiction
+    \end{aligned}\right.
+  \end{gather*}
+  The lemma is proved.
+  
+  Now suppose \(n\geqslant7\); then the \textit{Lemma} implies: \begin{multline*}
+    \sqrt{x_{7}}\geqslant\sqrt{x_{6}}+\sqrt{x_{5}}\geqslant(\sqrt{x_{5}}+\sqrt{x_{4}})+(\sqrt{x_{4}}+\sqrt{x_{3}})\geqslant \\
+    \geqslant(\sqrt{x_{4}}+\sqrt{x_{3}})+2(\sqrt{x_{3}}+\sqrt{x_{2}})+(\sqrt{x_{2}}+\sqrt{x_{1}})\geqslant \\
+    \geqslant(\sqrt{x_{3}}+\sqrt{x_{2}})+3(\sqrt{x_{2}}+\sqrt{x_{1}})+3\sqrt{x_{2}}+\sqrt{x_{1}}\geqslant(\sqrt{x_{2}}+\sqrt{x_{1}})+7\sqrt{x_{2}}+4\sqrt{x_{1}}= \\
+    =8\sqrt{x_{2}}+5\sqrt{x_{1}}\geqslant8\sqrt{1}+5\sqrt{1}=13\Rightarrow160\geqslant x_{7}\geqslant13^{2}=169\Contradiction
+  \end{multline*}
+  
+  So \(n\) is at most \(6\). An example for \(n=6\):\newline \(\{x_{1}, x_{2}, x_{3}, x_{4}, x_{5}, x_{6}\}=\{1, 1, 4, 9, 25, 64\}\)  
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(n=2\)
+
+  One can notice that \begin{multline*}
+    n=\frac{ab+3b+8}{a^{2}+b+3}=\frac{(a^{3}+ab+3a)-a^{3}-3a+(3a^{2}+3b+9)-3a^{2}-1}{a^{2}+b+3}= \\
+    =a+3-\frac{a^{3}+3a^{2}+3a+1}{a^{2}+b+3}=a+3-\frac{(a+1)^{3}}{a^{2}+b+3}
+  \end{multline*} i.e. \(\frac{(a+1)^{3}}{a^{2}+b+3}\) is a positive integer, hence \[3\nu_{p}(a+1)=\nu_{p}((a+1)^{3})\geqslant\nu_{p}(a^{2}+b+3)\] for every prime \(p\). Using the condition that the denominator is not divisible by the cube of any prime, we can say that \begin{multline*}
+    3\nu_{p}(a+1)\geqslant2+\nu_{p}(a+1)\geqslant\nu_{p}(a^{2}+b+3)+\nu_{p}(a+1)\Rightarrow \\
+    \Rightarrow\nu_{p}(a+3-n)=\nu_{p}\left(\frac{(a+1)^{3}}{a^{2}+b+3}\right)=3\nu_{p}(a+1)-\nu_{p}(a^{2}+b+3)\geqslant\nu_{p}(a+1)
+  \end{multline*} for every \(p\) dividing \(a+1\), i.e. \(a+3-n\) is divisible by \(a+1\); since \(a+1\) is at least \(2\) and \(a+3-n\) is at most \(a+2\), we get \(a+3-n=a+1 \Leftrightarrow n=2\).
+
+  Substitute into the condition: \begin{align*}
+    2 &=\frac{ab+3b+8}{a^{2}+b+3} \\
+    2a^{2}+2b+6 &=ab+3b+8 \\
+    2(a^{2}-1) &=b(a+1) \\
+    2a-2 &=b
+  \end{align*} so now it suffices that \(a^{2}+b+3=a^{2}+(2a-2)+3=(a+1)^{2}\) is not divisible by the cube of any prime, i.e. for every \(p\): \[2\geqslant\nu_{p}((a+1)^{2})=2\nu_{p}(a+1)\Rightarrow1\geqslant\nu_{p}(a+1).\] Such numbers exist, for example \(a=2\), \(b=2\): then \(n=\frac{4+6+8}{4+2+3}=\frac{18}{9}=2\).
+\end{solution}
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{section}{Factorials}
+\sect{Factorials}
+
+\begin{reminder}{Permutation}
+  The \textit{factorial} is the number of permutations of \(n\) distinct elements, or \[n!=1\cdot2\cdot\ldots \cdot n\]
+\end{reminder}
+
+In this chapter we look at less \textit{combinatorial} problems that use them.
+
+\begin{reminder}{Canonical Factorization}
+  The \textit{exponent} of a number \(p\) in \(n\) (\(\nu_{p}(n)\)) is the nonnegative integer \(\alpha\) such that \(n\) is divisible by \(p^{\alpha}\) but not divisible by \(p^{\alpha+1}\).
+\end{reminder}
+
+The \textit{integer part} of a number \(x\) (\(\floor{x}\)) is the largest integer not exceeding \(x\).
+
+\medskip
+
+\example
+
+\hspace{2mm} Prove \hypertarget{Legendre's formula}{\textbf{Legendre's formula}}: for every positive integer \(n\) and prime \(p\) the following equality holds: \[\nu_{p}(n!)=\floor{\frac{n}{p}}+\floor{\frac{n}{p^{2}}}+\floor{\frac{n}{p^{3}}}+\ldots\]
+
+Clearly, \(\floor{\frac{n}{m}}\) is the number of integers not exceeding \(n\) that are divisible by \(m\). Numbers not divisible by \(p\) make no contribution to its exponent in the factorial, so we ignore them altogether; we are interested in the numbers divisible by \(p,\, p^{2},\, p^{3},\, \ldots\). Naturally, a number divisible by \(p^{2}\) contributes one more than a number divisible just by \(p\); but we have already counted each of them in \(\floor{\frac{n}{p}}\), and the additional contribution of the former in \(\floor{\frac{n}{p^{2}}}\); the same goes for the rest.
+
+\problems
+
+\begin{problem}
+  Compute: \[\frac{10!-9!}{8!}\]
+\end{problem}
+
+\begin{problem}[a) Kazakhstan MO, regional round 2005/9/2; c) Kazakhstan MO, regional round 2018/9/1]
+  Compute the sums:
+  \begin{itemize}
+    \item[a)] \(\frac{1}{2!}+\frac{2}{3!}+\ldots+\frac{n-1}{n!}\)
+    \addtocounter{square}{1} \item[b)] \(1\cdot1!+2\cdot2!+\ldots+n \cdot n!\)
+    \addtocounter{square}{1} \item[c)] \(\frac{3}{1!+2!+3!}+\frac{4}{2!+3!+4!}+\ldots+\frac{2018}{2016!+2017!+2018!}\)
+  \end{itemize}
+\end{problem}
+
+\begin{problem}[problems.ru 60727]
+  Solve the equation: \[1!+2!+\ldots+n!=x^{2}\] in positive integers.
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, regional round 2006/10/4]
+  Solve the equation: \[3(p^{q}+q^{p})=n!\] for primes \(p,\, q\) and a positive integer \(n\).
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, regional round 2016/9/5]
+  Find all quadruples of positive integers \((a,b,c,d)\) satisfying the relation: \[a!+b!+c!=2^{d}\]
+\end{problem}
+
+\begin{problem}[Kazakhstan MO, regional round 2021/10/6]
+  For which positive integers \(n\) is the number \((n-1)!\) divisible by \(2021n^{2}\)?
+\end{problem}
+
+\begin{problem}[IMO 2019/4]
+  Find all pairs of positive integers \((m,n)\) satisfying the equation: \[(2^{n}-1)(2^{n}-2)(2^{n}-4)\cdot\ldots\cdot(2^{n}-2^{n-1})=m!\]
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \[\frac{10!-9!}{8!}=\frac{9!\cdot10-9!}{8!}=\frac{9!\cdot(10-1)}{8!}=\frac{(8!\cdot9)\cdot9}{8!}=81\]
+\end{solution}
+
+\begin{solution}
+  They all share a common idea: consider each term separately and substitute the resulting expression into the original sum.
+  \[\frac{i}{(i+1)!}=\boxed{\frac{1}{i!}-\frac{1}{(i+1)!}}\Rightarrow\]
+  \begin{multline*}\frac{1}{2!}+\frac{2}{3!}+\ldots+\frac{n-1}{n!}= \\ =\left(\frac{1}{1!}-\frac{1}{2!}\right)+\left(\frac{1}{2!}-\frac{1}{3!}\right)+\ldots+\left(\frac{1}{(n-1)!}-\frac{1}{n!}\right)=\boxed{1-\frac{1}{n!}}\end{multline*}
+  \[i \cdot i!=\boxed{(i+1)!-i!}\Rightarrow\]
+  \[1\cdot1!+2\cdot2!+\ldots+n \cdot n!=(2!-1!)+(3!-2!)+\ldots+((n+1)!-n!)=\boxed{(n+1)!-1}\]
+  \begin{multline*}
+    \frac{i+2}{i!+(i+1)!+(i+2)!}=\frac{i+2}{i!(1+(i+1)+(i+1)(i+2))}= \\
+    =\frac{i+2}{i!(i^{2}+4i+4)}=\frac{i+2}{i!(i+2)^{2}}=\frac{1}{i!(i+2)}=\boxed{\frac{i+1}{(i+2)!}}
+  \end{multline*} and the problem reduces to part a), so the \textbf{answer} is: \(\frac{1}{2}-\frac{1}{2018!}\) 
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(n=1,3\)
+
+  For \(n\geqslant4\), considering the expression modulo \(5\), we get: \[0, 1, 4 \equiv x^{2}=1!+2!+\ldots+n!\equiv1!+2!+3!+4!+0+\ldots=33\equiv3\pmod{5}\]
+  A contradiction, hence \(n\leqslant3\). Checking these cases, we get the answers.
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \((p,q,n)=(2,2,4)\)
+
+  Suppose that \(p \neq q\) and \(p,\, q\neq3\). WLOG \(p>q\); then \[q\nmid(3(p^{q}+q^{p}))=n! \Leftrightarrow q>n \Rightarrow q!>n!=3(p^{q}+q^{p})>6q^{q}>q!\Contradiction\]
+  So either one of \(p,\, q\) equals \(3\), or \(p=q\).
+
+  In the first case, WLOG \(p \neq q=3\); then \[\nu_{3}(n!)=\nu_{3}(3(p^{3}+3^{p}))=1\Rightarrow5 \geqslant n\]
+  Checking the cases, we see that none of them works, i.e. \(p=q\); then \[6p^{p}=n!\Leftrightarrow p^{p}=\frac{n!}{6}=\frac{n!}{3!}=4\cdot5\cdot\ldots \cdot n\]
+  where for \(n\geqslant5\) the product contains at least two distinct prime factors, which gives the answer.
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \[(a,b,c,d)=\left[\begin{aligned}
+    & (2,1,1,2) \\
+    & (3,1,1,3) \\
+    & (4,3,2,5) \\
+    & (5,3,2,7)
+  \end{aligned}\right.\quad\text{and all permutations of } a,\, b,\, c\]
+  WLOG \(a \geqslant b \geqslant c\); then \(\frac{a!}{c!}\) and \(\frac{b!}{c!}\) are integers, hence \[c!\left(1+\frac{b!}{c!}+\frac{a!}{c!}\right)=2^{d}\]
+  Hence \(c\leqslant2\) (otherwise \(3 \mid c!\mid2^{d}\)), and \(c+1 \geqslant b\) (otherwise \(2\mid\frac{b!}{c!}\mid\frac{a!}{c!}\Rightarrow2\nmid1+\frac{b!}{c!}+\frac{a!}{c!}\)).
+  
+  Consider the cases: \begin{enumerate}
+    \item \(c=1\) \begin{enumerate}
+      \item \(b=1\) \[\nu_{2}(a!)=\nu_{2}(2^{d}-2)=1\Rightarrow3 \geqslant a\]
+      Checking the cases, we find the solutions.
+      \item \(b=2\)
+      
+      A contradiction by parity.
+    \end{enumerate}
+    \item \(c=2\)
+    
+    We do the same as in case 1.(a): we bound the exponent of \(2\), check the cases and find the solutions.
+  \end{enumerate}
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} All \(n\geqslant47\), except numbers of the form \(p,\, 2p\) (\(p\) prime), and also \(129\) and \(141\).
+
+  Since \(2021=43 \cdot 47\), it is clear that \(n\geqslant47\).
+  
+  Consider \(n\) that cannot be written in the form \(q^{d}\) or \(2q^{d}\), where \(q\) is prime. Take an arbitrary prime divisor \(p\) of \(n\); then \(n=kp^{d}\), where \(k\geqslant3\), and by \hyperlink{Legendre's formula}{Legendre's formula} we get: \[\nu_{p}((n-1)!)=\floor{\frac{n-1}{p}}+\floor{\frac{n-1}{p^{2}}}+\ldots\geqslant\floor{\frac{n-1}{p}}=kp^{d-1}-1\geqslant3\cdot2^{d-1}-1\] by \hyperlink{Induction}{induction} it is easy to prove that \(3\cdot2^{d-1}-1\geqslant2d\) for every \(d\).
+  
+  Since \(\boxed{\nu_{p}((n-1)!) \geqslant \nu_{p}(n^{2})}\) for every prime divisor of \(n\), we have \(n^{2}\mid(n-1)!\).
+  
+  When \(p=43\) or \(47\), the same argument works, except that the cases \(n=3\cdot43\) and \(3\cdot47\) fail, since there is nowhere to get the additional factor from, so we exclude them. Therefore, for all other such \(n\) the statement of the problem holds.
+  
+  Now consider \(n\) of the form \(p^{d}\), where \(d\geqslant2\) and \(p\geqslant5\). We get \begin{multline*}
+    \nu_{p}((n-1)!)=\floor{\frac{p^{d}-1}{p}}+\floor{\frac{p^{d}-1}{p^{2}}}+\ldots+\floor{\frac{p^{d}-1}{p^{d}}}= \\
+    =(p^{d-1}-1)+(p^{d-2}-1)+\ldots+(1-1)\geqslant(5^{d-1}+5^{d-2}+\ldots+1)-d= \\
+    =\left(\frac{5^{d}-5^{d-1}}{4}+\frac{5^{d-1}-5^{d-2}}{4}+\ldots+\frac{5-1}{4}\right)-d=\boxed{\frac{5^{d}-1}{4}-d\geqslant2d}
+  \end{multline*}
+
+  If \(3 \geqslant p\), then \(d\geqslant4\) because \(n\geqslant47\). In this case we proceed similarly and arrive at the inequality: \[(2^{d}-1)-d>2d\] which holds by the bound on \(d\).
+
+  If \(n=p\) or \(2p\), then clearly \(n^{2}\nmid(n-1)!\). The case \(n=2p^{d}\) is proved similarly.
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \[(m,n)=\left[\begin{aligned}
+    & (1,1) \\
+    & (3,2)
+  \end{aligned}\right.\]
+  Note that \begin{multline*}\nu_{2}(LHS)=\nu_{2}(2^{n}-1)+\nu_{2}(2^{n}-2)+\ldots+\nu_{2}(2^{n}-2^{n-1})= \\
+  =0+1+\ldots+n-1=\frac{(n-1)n}{2}\end{multline*}
+  On the other hand, by \hyperlink{Legendre's formula}{Legendre's formula}: \begin{multline*}\nu_{2}(m!)=\floor{\frac{m}{2}}+\floor{\frac{m}{2^{2}}}+\ldots<\frac{m}{2}+\frac{m}{2^{2}}+\ldots= \\
+  =m\left(\left(\frac{1}{1}-\frac{1}{2}\right)+\left(\frac{1}{2}-\frac{1}{2^{2}}\right)+\ldots\right)=m\end{multline*}
+  Since \(LHS=m!\), the exponents of \(2\) in them are also equal, i.e. \[\frac{n(n-1)}{2}<m\]
+  Next, to obtain a bound on \(n\), note that \[LHS=(2^{n}-1)(2^{n}-2)\cdot\ldots\cdot(2^{n}-2^{n-1})<(2^{n})^{n}=2^{n^{2}}\]
+  Now let us try to prove that \(2^{n^2}<\left(\frac{n(n-1)}{2}\right)!\) for sufficiently large \(n\), so that the inequality \[LHS<2^{n^{2}}<\left(\frac{n(n-1)}{2}\right)!<m!=LHS\] holds and gives a contradiction; this yields a bound on \(n\), and then the problem can be finished by checking cases. Note that this becomes true starting from \(7\), since \[21!=\underset{>2^{2}}{(2\cdot3)}\underset{>4^{4}}{(4\cdot5\cdot\ldots\cdot7)}\ldots\underset{>16^{6}}{(16\cdot17\cdot\ldots\cdot21)}>2^{49}\]
+  For \(n\geqslant8\) we get: \begin{multline*}
+    \left(\frac{n(n-1)}{2}\right)!=21!\cdot22\cdot23\cdot\ldots\cdot\frac{n(n-1)}{2}>2^{49}\cdot16^{\frac{n(n-1)}{2}-21}= \\
+    =2^{2n(n-1)-84+49}=2^{n^{2}}\cdot2^{n(n-2)-35}>2^{n^{2}}
+  \end{multline*}
+  Therefore \(n\leqslant6\); checking the values, we get the answers.
+\end{solution}
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Algebraic Identities and Factorials},title={Sources}]
+
+\end{document}

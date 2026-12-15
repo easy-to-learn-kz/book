@@ -1,0 +1,463 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{\jobname.bib}
+  @online{Set-1,
+    organization = {МатБюро},
+    url          = {https://www.matburo.ru/ex_tv.php?p1=tvvi},
+    urldate      = {2025-12-15},
+    langid       = {russian},
+    keywords     = {Set}
+  }
+
+  @online{Set-2,
+    organization = {МЦНМО},
+    url          = {https://problems.ru},
+    urldate      = {2025-12-15},
+    addendum     = {ID: 107704, 98400, 104074},
+    langid       = {russian},
+    keywords     = {Set}
+  }
+
+  @incollection{Set-3,
+    author    = {Li, Kin Y.},
+    title     = {Inclusion--Exclusion Principle},
+    pages     = {38},
+    booktitle = {Math Problem Book I},
+    publisher = {Hong Kong Mathematical Society},
+    location  = {Hong Kong},
+    date      = {2001},
+    isbn      = {978-0486417570},
+    langid    = {english},
+    keywords  = {Set}
+  }
+\end{filecontents*}
+
+\addbibresource{Set.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+
+\chap{Sets and Their Quirks}{Kurmanalina Tomiris, Lim Erik}
+
+\begin{quote}
+  Sixty pieces of sushi, one pizza, a cola, fries.
+
+  All in all, five thousand five hundred tenge.
+
+  So what's up?
+\end{quote}
+
+A \hypertarget{Set}{\textbf{set}} is a group/collection of distinct objects.
+
+\textbf{Sets} themselves can be absolutely anything: they can contain numbers, geometric objects, variables, letters, whatever you like.
+
+Most likely you have come across the notion of \textbf{sets} in mathematics before. For example, the \textit{set of natural numbers} (denoted by \(\mathbb{N}\)) is the collection consisting of all natural numbers.
+
+\needspace{8\baselineskip}
+
+\sect{A Couple of Definitions and Notations:}
+
+Let us define \(3\) sets: \begin{enumerate}
+  \item \(A=\{23, 34, 13, 17\}\)
+  \item \(B=\{13, 17, 29, 24, 32\}\)
+  \item \(C=\{17, 29\}\)
+\end{enumerate}
+
+\begin{itemize}
+  \item \(\medcup\) denotes the \hypertarget{Union}{\textit{union}} of \hyperlink{Set}{sets}; for example, \(A \medcup B=\{23,\allowbreak 34,\allowbreak 13,\allowbreak 17,\allowbreak 29,\allowbreak 24,\allowbreak 32\}\) is often depicted as a \textbf{Venn diagram} or an \textbf{Euler--Venn diagram}, as in the figure below.
+  \item \(\medcap\) denotes the \hypertarget{Intersection}{\textit{intersection}} of \hyperlink{Set}{sets}; for example, \(A \medcap B=\{13,17\}\).
+  \item \(|A|\) denotes the \hypertarget{Cardinality}{\textit{cardinality}} of a \hyperlink{Set}{set}, in other words the number of its elements; again based on the previous example, \(|A|=4\).
+  \item \(\overline{A}\) denotes the \textit{complement}, that is, all elements that do not belong to this \hyperlink{Set}{set}; if we consider a universe in which there is nothing except the \hyperlink{Set}{sets} \(A,\, B,\, C\), then \(\overline{A}=\{29, 24, 32\}\).
+  \item \(C \subset B\) means that \(C\) is a \hypertarget{Subset}{\textit{subset}} of \(B\), i.e. all elements of \(C\) are elements of \(B\).
+  \item \(\backslash\) is used when \(C \subset B\): this is \(B\) without \(C\); for example, \(B \backslash C=\{13, 24, 32\}\).
+\end{itemize}
+All of this is needed for a better understanding of the next subtopic, but for now, a couple of examples.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair A=(-2,0), B=(2,0), C=(1,1);
+      path wA=circle(A,3), wB=circle(B,3), wC=circle(C,1);
+      pair X1=intersectionpoint(A--C,wA), X2=intersectionpoint(A--C,wC);
+      pair[] N={(-3,2), (-2,-1), (0,0), (X1+X2)/2, (C+dir(A--C)/3), (4,1), (3,-2)};
+
+      fill(wA, O+opacity(0.5));
+      fill(wB, V+opacity(0.5));
+
+      draw(wA);
+      draw(wB);
+
+      label("\(23\)", N[0], fontsize(8));
+      label("\(34\)", N[1], fontsize(8));
+      label("\(13\)", N[2], fontsize(8));
+      label("\(17\)", N[3], fontsize(8));
+      label("\(29\)", N[4], fontsize(8));
+      label("\(32\)", N[5], fontsize(8));
+      label("\(24\)", N[6], fontsize(8));
+    \end{asy}
+    \caption*{\(A \medcup B\)}
+  \end{minipage}
+  \begin{minipage}{0.45\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair A=(-2,0), B=(2,0), C=(1,1);
+      path wA=circle(A,3), wB=circle(B,3), wC=circle(C,1);
+      pair X1=intersectionpoint(A--C,wA), X2=intersectionpoint(A--C,wC);
+      pair[] N={(0,0), (X1+X2)/2}, T=intersectionpoints(wA,wB);
+
+      fill(arc(A,T[1],T[0])--arc(B,T[0],T[1])--cycle, O+opacity(0.5));
+      fill(arc(A,T[1],T[0])--arc(B,T[0],T[1])--cycle, V+opacity(0.5));
+
+      draw(arc(A,T[1],T[0])--arc(B,T[0],T[1])--cycle);
+
+      label("\(13\)", N[0], fontsize(8));
+      label("\(17\)", N[1], fontsize(8));
+    \end{asy}
+    \caption*{\(A \medcap B\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair A=(-2,0), B=(2,0), C=(1,1);
+      path wA=circle(A,3), wB=circle(B,3), wC=circle(C,1);
+      pair[] N={(C+dir(A--C)/3), (4,1), (3,-2)}, T=intersectionpoints(wA,wB), P=intersectionpoints(wA,wC);
+
+      fill(arc(A,P[0],P[1])--arc(C,P[1],P[0],direction=CW)--cycle, O+opacity(0.5));
+      fill(arc(A,T[1],T[0])--arc(B,T[0],T[1],direction=CW)--cycle, V+opacity(0.5));
+
+      draw((0,3)--(0,-3)--cycle, invisible);
+      draw(arc(A,P[0],P[1])--arc(C,P[1],P[0],direction=CW)--cycle);
+      draw(arc(A,T[1],T[0])--arc(B,T[0],T[1],direction=CW)--cycle);
+
+      label("\(29\)", N[0], fontsize(8));
+      label("\(32\)", N[1], fontsize(8));
+      label("\(24\)", N[2], fontsize(8));
+    \end{asy}
+    \caption*{\(\overline{A}\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair A=(-2,0), B=(2,0), C=(1,1);
+      path wA=circle(A,3), wB=circle(B,3), wC=circle(C,1);
+      pair X1=intersectionpoint(A--C,wA), X2=intersectionpoint(A--C,wC);
+      pair[] N={(0,0), (X1+X2)/2, (C+dir(A--C)/3), (4,1), (3,-2)};
+
+      fill(wC, O+opacity(0.5));
+      fill(wB, V+opacity(0.5));
+
+      draw(wC);
+      draw(wB);
+
+      label("\(13\)", N[0], fontsize(8));
+      label("\(17\)", N[1], fontsize(8));
+      label("\(29\)", N[2], fontsize(8));
+      label("\(32\)", N[3], fontsize(8));
+      label("\(24\)", N[4], fontsize(8));
+    \end{asy}
+    \caption*{\(C \subset B\)}
+  \end{minipage}
+  \begin{minipage}{0.32\linewidth}
+    \centering
+    \begin{asy}
+      unitsize(0.4cm);
+      pair B=(2,0), C=(1,1);
+      path wB=circle(B,3), wC=circle(C,1);
+      pair[] N={(0,0), (4,1), (3,-2)};
+
+      fill(wB, V+opacity(0.5));
+      fill(wC, white);
+
+      draw(wB);
+      draw(wC);
+
+      label("\(13\)", N[0], fontsize(8));
+      label("\(32\)", N[1], fontsize(8));
+      label("\(24\)", N[2], fontsize(8));
+    \end{asy}
+    \caption*{\(B \backslash C\)}
+  \end{minipage}
+\end{figure}
+
+
+\example
+
+\hspace{2mm} The members of the Mazhilis of the Parliament of Kazakhstan formed \textit{factions} in such a way that for any two \textit{factions} \(A\) and \(B\) (not necessarily distinct), \(\overline{A \medcup B}\) is also a \textit{faction}. Prove that for any two factions \(A\) and \(B\), \(A \medcup B\) is also a \textit{faction}.
+
+Consider two \textit{factions} \(A\) and \(B\). From the statement we know that \(\overline{A \medcup B}\) is a \textit{faction}, but the statement also does not say that the \textit{factions} must be distinct, therefore \[\overline{\overline{A \medcup B} \medcup \overline{A \medcup B}}=\overline{\overline{A \medcup B}}=A \medcup B\] is a \textit{faction}.
+
+\medskip
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{subsection}{Inclusion-Exclusion Formula}
+
+\sect{Inclusion-Exclusion Formula}
+
+\begin{quote}
+  Why do we need this formula at all?
+
+  We could just draw Venn circles and count.
+
+  But what will you do if there are more than three sets, say 5 or 50?
+
+  In that case, counting this way will be very hard.
+\end{quote}
+
+{\emergencystretch=1em The \textbf{formula} itself is used to count the elements of a number of \hyperlink{Set}{sets}. To begin with, let us see what it looks like for a small number of them.\par}
+
+\begin{theorem}{Inclusion-Exclusion Formula Case 2}{Inclusion-Exclusion Formula: the Case of Two Sets}
+  \[|A \medcup B|=|A|+|B|-|A \medcap B|\]
+\end{theorem}
+
+In the sum \(|A|+|B|\) the \hyperlink{Intersection}{intersection} \(|A \medcap B|\) is counted twice (both as elements of \(A\) \\ and as elements of \(B\)); to compensate for this, we subtract it.
+
+\begin{theorem}{Inclusion-Exclusion Formula Case 3}{Inclusion-Exclusion Formula: the Case of Three Sets}
+  \[|A \medcup B \medcup C|=|A|+|B|+|C|-|A \medcap B|-\ldots+|A \medcap B \medcap C|\]
+\end{theorem}
+
+Let us call elements \textit{double} and \textit{triple} if they belong to the intersection of exactly two and exactly three \hyperlink{Set}{sets}, respectively. In \(|A|+|B|+|C|\) all \textit{double} elements are counted \textbf{twice} and every \textit{triple} element \textbf{three times}. By subtracting the three pairwise intersections we have \enquote{restored justice} for the \textit{double} elements, but in doing so we subtracted the elements belonging to all three \hyperlink{Set}{sets} three times, so they ended up not counted at all.  Therefore we must add the \hyperlink{Cardinality}{cardinality} of the triple intersection.
+
+Let us go through examples of solutions to typical problems using the \textbf{inclusion-exclusion \\ formula} for the cases of two and three sets.
+
+
+\example
+
+\hspace{2mm} A survey of students' reading preferences showed that: \\ \(60\%\) of students read magazine \(A\), \(50\%\) read magazine \(B\), \(50\%\) read magazine \(C\), \\ \(30\%\) read magazines \(A\) and \(B\), \(40\%\) read magazines \(A\) and \(C\), \(20\%\) read magazines \(B\) and \(C\), and \\ \(10\%\) read all the magazines. Find what percentage of students:
+\begin{enumerate}
+  \item read none of these magazines.
+  \item read at least \(2\) magazines.
+  \item read exactly two magazines.
+\end{enumerate}
+
+The statement of the problem practically asks for the \hyperlink{Inclusion-Exclusion Formula Case 3}{formula}, so let us introduce the obvious notation: \(A\) is the set of students who read magazine \(A\), and similarly for the others.
+
+\begin{enumerate}
+  \item By the \hyperlink{Inclusion-Exclusion Formula Case 3}{\textbf{inclusion-exclusion formula for three sets:}} \begin{multline*}
+    |A \medcup B \medcup C|=|A|+|B|+|C|-|A \medcap B|-|A \medcap C|-|B \medcap C|+|A \medcap B \medcap C|= \\
+    =60\%+50\%+50\%-30\%-40\%-20\%+10\%=80\%
+  \end{multline*}
+  Clearly, the \textbf{total number of students} is \(100\%\), and exactly \(80\%\) of the students read at least one magazine; hence exactly \(100\%-80\%=20\%\) read none of these three magazines.
+  \hypertarget{Set-3.2}{\item It suffices to compute the \hyperlink{Union}{union} of all pairwise intersections of the \hyperlink{Set}{sets}. Since \hyperlink{Intersection}{intersections} can be treated just like ordinary sets, we apply the \hyperlink{Inclusion-Exclusion Formula Case 3}{\textbf{inclusion-exclusion formula:}} \begin{multline*}
+    |(A \medcap B)\medcup(A \medcap C)\medcup(B \medcap C)|=|A \medcap B|+|A \medcap C|+|B \medcap C|- \\
+    -|(A \medcap B)\medcap(A \medcap C)|-|(A \medcap B)\medcap(B \medcap C)|-|(A \medcap C)\medcap(B \medcap C)|+ \\
+    +|(A \medcap B)\medcap(A \medcap C)\medcap(B \medcap C)|=|A \medcap B|+|A \medcap C|+|B \medcap C|-2|A \medcap B \medcap C|= \\
+    =30\%+40\%+20\%-2\cdot10\%=70\%
+  \end{multline*}}
+  \hypertarget{Set-3.3}{\item To find the percentage of \textbf{students who read exactly two magazines}, it suffices to subtract from the value obtained above the percentage of students who read all three magazines, which is easy: \[|(A \medcap B)\medcup(A \medcap C)\medcup(B \medcap C)|-|A \medcap B \medcap C|=70\%-10\%=60\%\]}
+\end{enumerate}
+
+
+\example
+
+\hspace{2mm} One of the university departments has \(13\) employees, and each of them knows at least one language. It is known that: \\ \(10\) people know English, seven know German, six know French, \\ five know English and German, four know English and French, \\ three know German and French. Find how many people know:
+\begin{enumerate}
+  \item all three of these languages.
+  \item exactly \(2\) languages.
+  \item only English.
+\end{enumerate}
+
+Right away, as in the previous example, let us denote the sets of people working in the department as
+\begin{itemize}
+  \item \(E\) -- those who know English
+  \item \(G\) -- those who know German
+  \item \(F\) -- those who know French
+\end{itemize}
+\begin{enumerate}
+  \item In the \hyperlink{Inclusion-Exclusion Formula Case 3}{\textbf{inclusion-exclusion formula}} we know all the values except the \hyperlink{Cardinality}{cardinality} of the \hyperlink{Intersection}{intersection} of all the \hyperlink{Set}{sets}, so this part reduces to solving a simple equation: \[13=10+7+6-5-4-3+|E \medcap G \medcap F|\Leftrightarrow|E \medcap G \medcap F|=2\]
+  \item From \hyperlink{Set-3.2}{Example 2.2} and \hyperlink{Set-3.3}{2.3} we know that this equals: \[|E \medcap G|+|E \medcap F|+|G \medcap F|-3|E \medcap G \medcap F|=5+4+3-3\cdot2=6\]
+  \item If a person knows only English, this is equivalent to not knowing German or French, so we apply the \hyperlink{Inclusion-Exclusion Formula Case 3}{\textbf{inclusion-exclusion formula}} to the \textbf{number of people who know German or French} and subtract it from the \textbf{total number of employees of the department:} \begin{gather*}
+    |G \medcup F|=|G|+|F|-|G \medcap F|=7+6-3=10 \\
+    |E \medcup G \medcup F|-|G \medcup F|=13-10=3
+  \end{gather*}
+\end{enumerate}
+
+
+\begin{theorem}{Inclusion-Exclusion Formula}{Inclusion-Exclusion Formula}
+  \[\left|\bigcup_{i=1}^{n}A_{i}\right|=\sum_{i=1}^{n}(-1)^{i-1}\sum_{a_{1}<\ldots<a_{i}}\left|\bigcap_{j=1}^{i}A_{a_{j}}\right|\]
+\end{theorem}
+
+The formula looks very \ldots \texttt{scary}, but its essence is simple: \\ first we add up the \hyperlink{Cardinality}{cardinalities} of all the \hyperlink{Set}{sets}, subtract the \hyperlink{Cardinality}{cardinalities} of all pairwise \hyperlink{Intersection}{intersections}, add the \hyperlink{Cardinality}{cardinalities} of all triple \hyperlink{Intersection}{intersections}, and so on, alternating signs up to the last term, the \hyperlink{Cardinality}{cardinality} of the intersection of all \(n\) sets.
+
+Let us prove it by \hyperlink{Induction}{mathematical induction}; the base cases of one, two and three \hyperlink{Set}{sets} we proved above. Suppose the \textbf{formula} works for \(k\) \hyperlink{Set}{sets}. Since it counts a \hyperlink{Cardinality}{cardinality}, it suffices to see how many times a particular element belonging to particular \hyperlink{Set}{sets} is counted, because all elements like it will be counted in the same way. Consider some element \(e\).
+
+It suffices to prove that \(e\) is counted exactly once.
+
+\textbf{Case 1:} \(e\) belongs to \(i \leqslant k\) \hyperlink{Set}{sets}.
+
+WLOG it lies in \(A_{1},\, \ldots,\, A_{i}\); but then on the right-hand side of the \textbf{formula} the \hyperlink{Cardinality}{cardinality} of every \hyperlink{Set}{set} in which \(A_{i+1},\, \ldots,\, A_{k+1}\) participate is equal to \(0\) (\(e\) belongs to none of them, hence it cannot be in their intersection either).
+
+Once we remove all such \hyperlink{Intersection}{intersections}, the \textbf{formula} will give \(1\) by the induction hypothesis.
+
+\textbf{Case 2:} \(e\) belongs to all the \hyperlink{Set}{sets}.
+
+It is counted exactly \(1\) time in each of the \hyperlink{Set}{sets} on the right-hand side, so let us compute the \textbf{number of \hyperlink{Set}{sets} that are formed by a given number of \hyperlink{Intersection}{intersecting} \hyperlink{Set}{sets}}.
+
+\textbf{\hyperlink{Set}{Sets} formed by exactly one \hyperlink{Set}{set}:} \(n=\binom{n}{1}\)
+
+\textbf{\hyperlink{Set}{Sets} formed by exactly two \hyperlink{Set}{sets}:} \(\binom{n}{2}\)
+\[\ldots\]
+\textbf{\hyperlink{Set}{Sets} formed by exactly \(i\) \hyperlink{Set}{sets}:} \(\binom{n}{i}\)
+
+Adding/subtracting everything, we get that \(e\) is counted exactly this many times: \[S=\sum_{i=1}^{k+1}(-1)^{i-1}\binom{k+1}{i}=-\sum_{i=1}^{k+1}(-1)^{i}\binom{k+1}{i}\]
+If we write out the expansion of \((1-1)^{k+1}\) by the \hyperlink{Binomial Theorem}{binomial theorem}, we get: \[0=(1-1)^{k+1}=\sum_{i=0}^{k+1}(-1)^{i}\binom{k+1}{i}=1-S \Leftrightarrow S=1\]
+
+\problems
+
+\begin{problem}[Moscow District Olympiad 2006/6/1]
+  In Anya and Vitya's garden there were \(2006\) rose bushes. Vitya watered half of all the bushes, and Anya watered half of all the bushes. It turned out that exactly three bushes, the most beautiful ones, were watered by both Anya and Vitya. How many rose bushes were left unwatered?
+\end{problem}
+
+\begin{problem}[Lomonosov Tournament 2001/2]
+  In a group of \(50\) children, some know all the letters except \texttt{R}, which they simply skip when writing, and the rest know all the letters except \texttt{K}, which they also skip. One day the teacher asked \(10\) pupils to write the word \texttt{KOT}, \(18\) other pupils to write the word \texttt{ROT}, and the rest to write the word \texttt{KROT}. It turned out that the words \texttt{KOT} and \texttt{ROT} were each written \(15\) times. How many children wrote their word correctly?
+\end{problem}
+
+\begin{problem}[Tournament of Towns 1998/Autumn/Training/8-9/1]
+  A cube with side \(20\) is divided into \(8000\) unit cubes, and a number is written in each unit cube. It is known that in every column of \(20\) unit cubes parallel to an edge of the cube, the sum of the numbers is \(1\) (columns in all three directions are considered). In some unit cube the number \(10\) is written. Through this unit cube pass three \(1\times20\times20\) layers parallel to the faces of the cube. Find the sum of all the numbers outside these layers.
+\end{problem}
+
+\begin{problem}
+  Let \(A\) be a set of eight elements. Find the maximum number of three-element subsets of \(A\) such that the intersection of any two of them is not a two-element set.
+\end{problem}
+
+\begin{problem}
+  Natural numbers \(m \geqslant n>0\) are given. Find the number of different assignments of elements of \(M=\{1, \ldots, m\}\) to elements of \(N=\{1, \ldots, n\}\) (an element of \(N\) need not correspond to a unique element of \(M\)) such that every element of \(N\) has a pair.
+\end{problem}
+
+\begin{problem}[IMO 1991 P3]
+  Let \(S=\{1, 2, 3, \ldots, 280\}\). Find the smallest natural number \(n\) such that every \(n\)-element subset of \(S\) contains \(5\) pairwise coprime numbers.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \textbf{Answer:} \(3\)
+
+  Let us denote \(2\) \hyperlink{Set}{sets}:
+  \begin{itemize}
+    \item \(V\) -- the bushes watered by Vitya
+    \item \(A\) -- the bushes watered by Anya
+  \end{itemize}
+  Moreover, \(|V|=|A|=\frac{2006}{2}=1003,\, |V \medcap A|=3\), so applying the \hyperlink{Inclusion-Exclusion Formula Case 2}{inclusion-exclusion formula} we find which flowers they watered together \[|V \medcup A|=|V|+|A|-|V \medcap A|=1003+1003-3=2003\]
+  Hence the number of unwatered bushes left is: \(\boxed{2006-2003=3}\)
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(8\)
+
+  Note that everyone who was asked to write \texttt{KROT} wrote either \texttt{ROT} or \texttt{KOT}, i.e. failed the task; there are \(50-10-18=22\) such children.
+
+  On the other hand, the \hyperlink{Union}{union} of children who wrote \texttt{ROT} or \texttt{KOT} has: \(15+15=30\)
+
+  So \textbf{the total number of children who wrote correctly is:} \(30-22=8\)
+
+  The rest wrote \texttt{OT}, which is wrong.
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(333\)
+
+  Let us denote \(3\) \hyperlink{Set}{sets}:
+  \begin{itemize}
+    \item \(X\) -- the numbers in the unit cubes of the first layer passing through the unit cube with \(10\)
+    \item \(Y\) -- the numbers in the unit cubes of the second layer passing through the unit cube with \(10\)
+    \item \(Z\) -- the numbers in the unit cubes of the third layer passing through the unit cube with \(10\)
+  \end{itemize}
+  Let \(S(A)\) be the sum of all numbers in \(A\). Note that the same reasoning as for the \hyperlink{Inclusion-Exclusion Formula Case 3}{inclusion-exclusion formula} works for \(S\). Since the sum of the numbers in all unit cubes is easy to compute, it suffices to compute: \begin{multline*}
+    S(X \medcup Y \medcup Z)=S(X)+S(Y)+S(Z)-S(X \medcap Y)-S(X \medcap Z)-S(Y \medcap Z)+ \\
+    +S(X \medcap Y \medcap Z)=20\cdot1+20\cdot1+20\cdot1-1-1-1+10=67
+  \end{multline*}
+  \textbf{Sum of the numbers in all unit cubes:} \(20\cdot20\cdot1=400\)
+
+  \textbf{Sum in the unit cubes not in the layers \(X,\, Y,\, Z\):} \(400-67=333\)
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(8\)
+
+  \textbf{Bound:} WLOG \(A=\{1, 2, 3, \ldots, 8\}\), and the number asked for in the problem is \(n\). The \hyperlink{Subset}{subsets} on which it is attained are \(B_{1},\, \ldots,\, B_{n}\)
+  
+  Consider an element \(a \in A,\, B_{1},\, \ldots,\, B_{k}\); then \[8=|A|\geq\left|\bigcup_{i=1}^{k}B_{i}\right|=\underbrace{(3-1)+\ldots+(3-1)}_{k}+1=2k+1\Rightarrow3 \geqslant k\]
+  Each element is contained in at most three \hyperlink{Set}{sets}, i.e. \[3\cdot|A|\geqslant\sum_{i=1}^{n}|B_{i}|=3n\Rightarrow8 \geqslant n\]
+
+  \textbf{Example:} \vspace{1em}
+  
+  \begin{tabularx}{\linewidth}{|C|C|C|C|C|C|C|C|C|} \hline
+    & \(1\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) & \(7\) & \(8\) \\ \hline
+    \(B_{1}\) & \(+\) & \(+\) & \(+\) & \(-\) & \(-\) & \(-\) & \(-\) & \(-\) \\ \hline
+    \(B_{2}\) & \(+\) & \(-\) & \(-\) & \(+\) & \(+\) & \(-\) & \(-\) & \(-\) \\ \hline
+    \(B_{3}\) & \(+\) & \(-\) & \(-\) & \(-\) & \(-\) & \(+\) & \(+\) & \(-\) \\ \hline
+    \(B_{4}\) & \(-\) & \(+\) & \(-\) & \(+\) & \(-\) & \(-\) & \(+\) & \(-\) \\ \hline
+    \(B_{5}\) & \(-\) & \(+\) & \(-\) & \(-\) & \(-\) & \(+\) & \(-\) & \(+\) \\ \hline
+    \(B_{6}\) & \(-\) & \(-\) & \(+\) & \(+\) & \(-\) & \(-\) & \(-\) & \(+\) \\ \hline
+    \(B_{7}\) & \(-\) & \(-\) & \(+\) & \(-\) & \(+\) & \(+\) & \(-\) & \(-\) \\ \hline
+    \(B_{8}\) & \(-\) & \(-\) & \(-\) & \(-\) & \(+\) & \(-\) & \(+\) & \(+\) \\ \hline
+  \end{tabularx}
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(\displaystyle \sum_{i=0}^{n}(-1)^{i}\binom{n}{i}(n-i)^{m}\)
+
+  Let us count the assignments that do not satisfy the condition and subtract them from the \textbf{total number}. Let us denote \(n\) \hyperlink{Set}{sets}: \(F_{1},\, \ldots,\, F_{n}\), where \(F_{i}\) is the \hyperlink{Set}{set} of assignments in which \(i\) has no pair. By the \hyperlink{Inclusion-Exclusion Formula}{general inclusion-exclusion formula}: \[\left|\bigcup_{i=1}^{n}F_{i}\right|=\sum_{i=1}^{n}(-1)^{i-1}\sum_{f_{1}<\ldots<f_{i}}\left|\bigcap_{j=1}^{i}F_{f_{j}}\right|=\sum_{i=1}^{n}(-1)^{i-1}\binom{n}{i}(n-i)^{m}\]
+  Now, step by step, why the second equality makes sense:
+  \begin{enumerate}
+    \item To cover all assignments in which \(i\) elements are missing, we multiply by the \hyperlink{Binomial Coefficient}{binomial coefficient}, since by symmetry the \hyperlink{Cardinality}{cardinality} of every such \hyperlink{Set}{set} is the same.
+    \item We have chosen \(i\) elements that have no pair, hence the \(m\) elements of \(M\) can be paired only with the \(n-i\) elements of \(N\). We count this for each of them, and that is where the power comes from.
+  \end{enumerate}
+  \textbf{Total number of assignments:} \(n^{m}\)
+
+  \textbf{Mappings:} \[n^{m}-\sum_{i=1}^{n}(-1)^{i-1}\binom{n}{i}(n-i)^{m}=\sum_{i=0}^{n}(-1)^{i}\binom{n}{i}(n-i)^{m}\]
+\end{solution}
+
+
+\begin{solution}
+  \textbf{Answer:} \(217\)
+
+  Denote by \(A_{m}\) the \hyperlink{Set}{set} of elements of \(S\) divisible by \(m\). We will consider a \hyperlink{Subset}{subset} \(T \subset S\).
+
+  \emergencystretch=3em\textbf{Bound:} Consider \(|A_{2} \medcup A_{3} \medcup A_{5} \medcup A_{7}|\); by the \hyperlink{Inclusion-Exclusion Formula}{general inclusion-exclusion formula}: \begin{multline*}
+    |T|=|A_{2} \medcup A_{3} \medcup A_{5} \medcup A_{7}|=|A_{2}|+|A_{3}|+|A_{5}|+|A_{7}|- \\
+    -|A_{2\cdot3}|-|A_{2\cdot5}|-|A_{2\cdot7}|-|A_{3\cdot5}|-|A_{3\cdot7}|-|A_{5\cdot7}|+|A_{2\cdot3\cdot5}|+|A_{2\cdot3\cdot7}|+|A_{2\cdot5\cdot7}|+ \\
+    +|A_{3\cdot5\cdot7}|-|A_{2\cdot3\cdot5\cdot7}|=\floor{\frac{280}{2}}+\floor{\frac{280}{3}}+\floor{\frac{280}{5}}+\floor{\frac{280}{7}}- \\
+    -\floor{\frac{280}{6}}-\floor{\frac{280}{10}}-\floor{\frac{280}{14}}-\floor{\frac{280}{15}}-\floor{\frac{280}{21}}-\floor{\frac{280}{35}}+ \\
+    +\floor{\frac{280}{30}}+\floor{\frac{280}{42}}+\floor{\frac{280}{70}}+\floor{\frac{280}{105}}-\floor{\frac{280}{210}}=140+93+56+40- \\
+    -46-28-20-18-13-8+9+6+4+2-1=216
+  \end{multline*}
+  If \(n\leqslant216\), then in \(T\), by the \hyperlink{Pigeonhole Principle}{pigeonhole principle}, any five numbers will include \(2\) that have a common divisor.
+
+  \textbf{Proof:} Without this \hyperlink{Subset}{subset}, \(8\) composite numbers remain in \(S\), and there are \(4\) primes here, so \(S\) contains \(59\) primes and \(220\) composite numbers.
+
+  If \(T\) contains at least \(5\) numbers each of which is prime or equal to \(1\), then obviously such a five exists. Hence there are at most \(4\) such numbers in \(T\), and it contains at least \(217-4=213\) composite numbers. So \(S \backslash T\) contains at most \(7\) composite numbers; therefore it suffices to exhibit \(8\) disjoint sets of five pairwise coprime numbers, which will mean that one of them is contained in \(T\):
+
+  {\vspace{0.5em} \Large \begin{tabularx}{\linewidth}{CCCCC}
+    \(2\cdot2\) & \(3\cdot3\) & \(5\cdot5\) & \(7\cdot7\) & \(13\cdot13\) \\ 
+    \(2\cdot23\) & \(3\cdot19\) & \(5\cdot17\) & \(7\cdot13\) & \(11\cdot11\) \\
+    \(2\cdot29\) & \(3\cdot23\) & \(5\cdot19\) & \(7\cdot17\) & \(11\cdot13\) \\
+    \(2\cdot31\) & \(3\cdot29\) & \(5\cdot23\) & \(7\cdot19\) & \(11\cdot17\) \\
+    \(2\cdot37\) & \(3\cdot31\) & \(5\cdot29\) & \(7\cdot23\) & \(11\cdot19\) \\
+    \(2\cdot41\) & \(3\cdot37\) & \(5\cdot31\) & \(7\cdot29\) & \(11\cdot23\) \\
+    \(2\cdot43\) & \(3\cdot41\) & \(5\cdot37\) & \(7\cdot31\) & \(13\cdot17\) \\
+    \(2\cdot47\) & \(3\cdot43\) & \(5\cdot41\) & \(7\cdot37\) & \(13\cdot19\)
+  \end{tabularx}}
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Set},title={Sources}]
+
+\end{document}

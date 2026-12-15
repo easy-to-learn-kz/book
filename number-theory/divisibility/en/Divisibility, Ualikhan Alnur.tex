@@ -1,0 +1,295 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Basics of Number Theory}{Ualikhan Alnur}
+
+% removed draft note (TG 8689): Something about the introduction
+
+\sect{Theory and Definitions}
+
+\hypertarget{Divisibility}{\textbf{Divisibility}}
+
+A number \(a\) \textit{is divisible by / is a multiple of} \(p\) if and only if \(a=pq\), where \(q\) is an integer. This is usually written as follows: \[a\,\vdots\,p \Leftrightarrow p \mid a\]
+
+\begin{theorem}{thm-358}{Theorem 1}
+\(a \mid b \mid c \Rightarrow a \mid c\)
+\end{theorem}
+
+\[\left.\begin{aligned}
+    a &\mid b \Rightarrow b=aq \\
+    b &\mid c \Rightarrow c=br
+\end{aligned}\right\}c=br=aqr \Leftrightarrow a \mid c\]
+
+\begin{theorem}{thm-567}{Theorem 2}
+If \(a\) is divisible by \(p\), then \[p \mid a+b \Leftrightarrow p \mid b\]
+\end{theorem}
+
+\begin{gather*}
+    p \mid a \Leftrightarrow a=pq \\
+    p \mid a+b \Leftrightarrow a+b=pr \Leftrightarrow b=p(r-q) \Leftrightarrow p \mid b
+\end{gather*}
+
+\begin{theorem}{thm-816}{Theorem 3}
+When dividing a number \(a\) by \(b\), every integer can be written uniquely in the form \[ a = bq + r \text{, where \(0 \leq r < b\)} \]
+In this case \(r\) is called the \textbf{remainder} of \(a\) upon division by \(b\).
+\end{theorem}
+
+\textbf{Proof:} Suppose \(a = bq_1 + r_1\). Then \(0 = a - a = b (q-q_1) + (r - r_1)\), so \((r-r_1)\) is divisible by \(b\); but since \(|r-r_1| < b\), it also follows that \(r = r_1\), and then \(q = q_1\) as well, so the representation is unique.
+
+\medskip
+
+\example
+    
+    What is the remainder when 222 is divided by 11, and when it is divided by 12?
+
+    \textbf{Solution: } 
+
+    \(222 = 220 + 2 = 11\cdot20 + 2\), so the remainder is 2.
+
+    \(222 = 240 - 18 = 216 + 24 - 18 = 12\cdot18 + 6\), so the remainder is 6.
+
+
+\begin{example}
+
+    Prove that there is no positive integer \(n>1\) such that \(n\) | \(n^{10}+n^5+1\).
+
+        \textbf{Proof:} By Theorem 2, \(1\) is a multiple of \(n\), so \(n=1\); but \(n>1\), hence no such \(n\) exists. 
+
+\end{example}
+
+\textbf{Prime Numbers}
+
+A positive integer greater than \(1\) whose only positive divisors are \(1\) and itself is called \textbf{prime}.
+
+If a number has divisors other than 1 and itself, it is called \textbf{composite}.
+
+
+\begin{fact}
+By these definitions, the number 1 is neither prime nor composite.
+\end{fact}
+
+
+\begin{theorem}{thm-2205}{Theorem 4}
+The smallest divisor of a number other than 1 is a \textbf{prime} number.
+\end{theorem}
+
+\textbf{Proof:} Let \(p\) be the smallest divisor of the number. If \(p\) is \textbf{composite}, then it too has a smallest divisor \(p_1 > 1\); but then \textbf{Theorem 1} implies that \(p_1\) is a divisor of the number smaller than \(p\), which contradicts the choice of \(p\). Hence \(p\) is \textbf{prime}.
+
+\begin{theorem}{thm-2599}{Theorem 5}
+There are infinitely many \textbf{primes}.
+\end{theorem}
+
+\textbf{Proof:} Suppose there are finitely many of them, and let \(p\) be the largest prime among them. Consider the number \(p!+1\). Note that \(p!\) is divisible by all the primes, so \(p!+1\) is not divisible by any of the known primes; but it is greater than 1, so it has a prime divisor different from all the known primes.
+
+\begin{fact}
+This theorem was already proved by Euclid.
+\end{fact}
+
+\textbf{GCD and LCM}
+
+From now on we consider only positive divisors of numbers. 
+The \textbf{greatest common divisor} is the largest of the common divisors of the numbers 
+
+\(a_1, a_2, \ldots, a_l\), and it is denoted by \((a_1, a_2, \ldots, a_l)\). 
+
+The numbers \(a_1, a_2, \ldots, a_l\) are called \textbf{relatively prime} (coprime) if \((a_1,\allowbreak a_2,\allowbreak \ldots,\allowbreak a_l) = 1\). If each of the numbers \(a_1, a_2, \ldots, a_l\) 
+is coprime to every other one of them, then \(a_1, a_2, \ldots, a_l\) are called \textbf{pairwise coprime}.
+
+\begin{example}
+
+    What is \((30,10)\)?
+
+    \textbf{Solution:} Since 30 is divisible by 10, \((30,10) = 10\)
+
+    
+\end{example}
+
+\textbf{Lemma 1:} If a prime \(p \text{ | } ab\) (where \(a,b>1\)), then either \(p \text{ | } a\) or \(p \text{ | } b\).
+
+\textbf{Proof: } We use a well-known fact (Bézout's identity): if \((a,p) = 1\), then there exist integers \(x, y\) such that \(ax + py = 1\). Suppose \(p\) does not divide \(a\); then \((a,p) = 1\) and \(1 = ax + py\) for some integers \(x, y\). Multiply by \(b\): \(b = abx + pby\). Since \(p \text{ | } ab\), the right-hand side is divisible by \(p\), and therefore \(p \text{ | } b\).
+
+\begin{theorem}{thm-4308}{Theorem 6 (Euclidean algorithm)}
+If \(a = bq + r\), then \((a,b) = (b,r)\).
+\end{theorem}
+
+\textbf{Proof:} Consider the common divisors of \(a\) and \(b\); all of them divide \(r\). Similarly, all common divisors of \(b\) and \(r\) divide \(a\). Hence the set of common divisors of \(a\) and \(b\) is the set of common divisors of \(b\) and \(r\), and so their GCDs are equal.
+
+\begin{example}
+    
+    Prove that \((18n+11, 8n+5) = 1\).
+
+    \textbf{Proof:} We use the Euclidean algorithm: \[ (18n+11, 8n+5) = (18n+11 - 2(8n+5), 8n+5) = \] 
+    \[ =(2n+1,8n+5) = (2n+1,8n+5 - 4(2n+1)) = (2n+1,1) = 1\]
+
+\end{example}
+
+\begin{example}
+
+    Prove that \((14n+2, 7n+2) = \{1,2\}\).
+
+        \textbf{Proof:} By Theorem 6, \[\begin{aligned}(14n+2, 7n+2) &= (14n+2 - (7n+2), 7n+2) = (7n, 7n+2)\\ &= (7n, 7n+2 - 7n) = (7n, 2)\end{aligned}\]
+    Hence \((7n, 2) = 2\) for even \(n\), and \((7n, 2) = 1\) for odd \(n\).
+
+\end{example}
+
+The \textbf{least common multiple} is the smallest number divisible by each of the numbers \(a_1, a_2, \ldots, a_l\), and it is denoted by \([a_1, a_2, \ldots, a_l]\).
+
+\begin{example}
+    
+    What is \([13,11]\)?
+
+    \textbf{Solution:}
+    Since they have no common prime divisors, their LCM equals their product, that is, \( [13,11] = 13\cdot11 = 143\).
+
+\end{example}
+
+
+\textbf{Canonical Factorization of a Number}
+
+\begin{theorem}{thm-5879}{Fundamental Theorem of Arithmetic}
+Every positive integer \(n\) can be factored into primes, and this factorization is unique.
+\end{theorem}
+
+\textbf{Proof: }
+
+Let \(n\) be an integer greater than one. 
+
+First we prove \textbf{that \(n\) can be factored} into primes. 
+
+Let \(p_1\) be the smallest positive divisor of \(n\) different from 1. 
+
+By \textbf{Theorem 4}, \(p_1\) is prime. Then by the definition of divisibility there is an integer \(n_1\) such that \(n=p_1 \cdot n_1\). If \(n_1\) is greater than one, then it has \textbf{its own smallest prime divisor} \(p_2\), so \(n_1=p_2 \cdot n_2\) and \(n=p_1 \cdot p_2 \cdot n_2\). 
+If \(n_2\) is greater than one, then it also has \textbf{its own smallest prime divisor} \(p_3\), so \(n_2=p_3 \cdot n_3\), whence \(n=p_1 \cdot p_2 \cdot p_3 \cdot n_3\). We continue this process until we get \(n_k=1\), which is inevitable, since \(n, n_1, n_2, \ldots\) is a \textbf{decreasing} sequence of positive integers. 
+Thus we can always obtain a factorization of \(n\) into primes of the form \(n=p_1 \cdot p_2 \cdot \ldots \cdot p_k\) (for \(k=1\) we have \(n=p_1\); this factorization corresponds to the case when \(n\) is prime). 
+It remains to prove \textbf{the uniqueness of this factorization}. 
+
+Suppose that, besides the factorization \(n=p_1 \cdot p_2 \cdot \ldots \cdot p_k\), there is another factorization of \(n\) into primes \(q_1, q_2, \ldots, q_m\) of the form \(n=q_1 \cdot q_2 \cdot \ldots \cdot q_m\). 
+Then the following \textbf{equality must hold}: \[p_1 \cdot p_2 \cdot \ldots \cdot p_k=q_1 \cdot q_2 \cdot \ldots \cdot q_m \] 
+We show that for \(k \neq m\) this equality is impossible, and for \(k=m\) the products \(p_1 \cdot  p_2 \cdot  \ldots \cdot p_k\) and  \(q_1 \cdot  q_2 \cdot  \ldots \cdot  q_m\) are identical. 
+The right-hand side of the last equality is divisible by  \(q_1\), so by \textbf{Lemma 1} at least one of the factors  \(p_1,  p_2, \ldots, p_k\) must be divisible by  \(q_1\). 
+Say \(p_1\) is divisible by  \(q_1\); since \(p_1\) and  \(q_1\) are both prime, \(p_1\) is divisible by  \(q_1\) only when  \(q_1 = p_1\). 
+This lets us cancel both sides of the equality  \(p_1 \cdot  p_2 \cdot  \ldots \cdot p_k= q_1 \cdot  q_2 \cdot  \ldots \cdot  q_m\) by  \(q_1= p_1\), and we get  \(p_2 \cdot  \ldots \cdot p_k= q_2 \cdot  \ldots \cdot  q_m\). 
+Arguing similarly about  \(p_2\) and  \(q_2\), we arrive at the equality \(p_3 \cdot \ldots \cdot p_k=q_3 \cdot  \ldots \cdot  q_m\). 
+We continue in the same way until all the factors on one side of the equality have been cancelled. 
+
+For \(k \neq m\) we obtain either the equality \(1=q_{k+1} \cdot  \ldots \cdot  q_m\) or the equality \(p_{m+1} \cdot  \ldots \cdot p_k=1\), both impossible for primes \(q_{k+1},  \ldots,  q_m\) and \(p_{m+1},  \ldots, p_k\). 
+If \(k=m\), we obtain the identity \(1=1\), which shows that the factorizations \(n= p_1 \cdot  p_2 \cdot  \ldots \cdot p_k\) and \(n= q_1 \cdot  q_2 \cdot \ldots \cdot q_m\) are identical. 
+This proves \textbf{the uniqueness of the factorization of a number} into primes.
+
+
+The \textbf{Fundamental Theorem of Arithmetic} gives the \hypertarget{Canonical Factorization}{\textbf{canonical factorization of a number}}:
+\[ n = p_1^{\alpha_1} \cdot p_2^{\alpha_2} \cdot \ldots \cdot p_k^{\alpha_k} \text{, where \(p_1 < p_2 < \ldots < p_k\)}\]
+
+As a corollary of the canonical factorization, note:
+\[ a = p_1^{\alpha_1} \cdot p_2^{\alpha_2} \cdot \ldots \cdot p_k^{\alpha_k} \]
+\[ b = p_1^{\beta_1} \cdot p_2^{\beta_2} \cdot \ldots \cdot p_k^{\beta_k} \]
+\[ (a,b) = p_1^{min(\alpha_1,\beta_1)} \cdot p_2^{min(\alpha_2,\beta_2)} \cdot \ldots \cdot p_k^{min(\alpha_k,\beta_k)}\]
+\[ [a,b] = p_1^{max(\alpha_1,\beta_1)} \cdot p_2^{max(\alpha_2,\beta_2)} \cdot \ldots \cdot p_k^{max(\alpha_k,\beta_k)}\]
+
+That is: \[ (a,b) \cdot [a,b] = ab\]
+
+
+\begin{example}
+
+    Prove that the equation \(x^3 = 3y^3 + 9z^3\) has no solutions in positive integers.
+
+        \textbf{Proof:} By Theorem 2, \(x^3\) is a multiple of 3, so \(x\) is a multiple of 3, and therefore \(x^3\) is a multiple of 27. That is, \(27x_1^3 = 3y^3 + 9z^3\), or \(9x_1^3 = y^3 + 3z^3\). Repeating the same argument for \(y\) and \(z\), we end up with \(x_1^3 = 3y_1^3 + 9z_1^3\). Thus each of \(x, y\) and \(z\) has decreased by a factor of 3, so by repeating this operation infinitely many times we could decrease positive integers infinitely many times, which is impossible.   
+\end{example}
+
+\problems
+
+\begin{problem}[IMO 1959/1]
+    Prove that for every \(n \in \mathbb{N}\) the fraction \[ \frac{21n+4}{14n+3} \] is irreducible.
+
+\end{problem}
+
+\begin{problem}[Tournament of Towns Spring 1995/8-9/4]
+    Positive integers \(a, b, c \text{ and } d\) satisfy  \(ab = cd\).  Can the number  \(a + b + c + d\)  be prime?
+\end{problem}
+
+\begin{problem}[All-Russian Olympiad, Regional Round 2001/11/1]
+    Find all primes \(p, q\) such that \[ p+q = (p-q)^3\] 
+\end{problem}
+
+\begin{problem}
+    For a positive integer \(n>3\), denote by \(n?\) (\(n\)-questorial) the product of all primes less than \(n\). Solve the equation \[n? = 2n+16\]
+\end{problem}
+
+\begin{problem}[All-Russian Olympiad 1994/10/5]
+    Prove that for all positive integers \(k,m \text{ and } n\) the following inequality holds:
+    \[ [k,m] \cdot [k,n] \cdot [n,m] \geq [k,n,m]^2 \] 
+\end{problem}
+
+\begin{problem}
+    Find all positive integers \(n\) such that
+    \[ 3^{n-1} + 5^{n-1} \text{ | } 3^{n} + 5^{n} \] 
+\end{problem}
+
+\begin{problem}[Number Theory Marathon, problem 27]
+    Let \(n,p > 1\) be positive integers, where \(p\) is a prime such that \(n \text{ | } p-1\) and \(p \text{ | } n^3-1\). Prove that \(4p-3\) is a perfect square.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+    If the fraction is irreducible, then the \textbf{GCD} of its numerator and denominator equals 1. We show this using the \textbf{Euclidean algorithm}: \[ (21n+4,14n+3) = (21n+4 - (14n+3),14n+3) = (7n+1, 14n+3) = \] 
+    \[ = (7n+1, 14n+3 - 2(7n+1)) = (7n+1, 1) = 1\]
+    As required.
+\end{solution}
+
+\begin{solution}
+    Use the equality from the statement and express \(d\): \[ d = \frac{ab}{c}\]
+    Substitute it into our expression and transform: \[ a+b+c+d = a+b+c+\frac{ab}{c} = \frac{ac+bc+c^2+ab}{c} = \frac{(b+c)(a+c)}{c}\]
+    Suppose the contrary: \[ a+b+c+d = \frac{(b+c)(a+c)}{c} = p \text{, where p is prime}\]
+    Then \[ (b+c)(a+c) = pc\]
+    By \textbf{Lemma 1}, \(p \text{ | } (b+c)\) or \(p \text{ | } (a+c)\); say \(p \text{ | } (b+c)\). Then \(p \leq b+c\), and since \(c < a+c\), \[ (b+c)(a+c) > pc\] A contradiction, so \(a+b+c+d\) is composite.
+\end{solution}
+
+\begin{solution}
+    Substitute \(p-q = n\): \[ n+2q = n^3  \Leftrightarrow 2q = n(n-1)(n+1) \]
+    Since the right-hand side is a product of three consecutive integers, it is a multiple of 3, so \(3 \text{ | } 2q\), hence \(3 \text{ | } q\), that is, \(q = 3\). 
+    \[ p+3 = (p-3)^3\]
+    For \(p>5\) the left-hand side is less than the right-hand side, so \(p\leq5\). It is then easy to check that \(p=5 \text{ and } q=3\) is the only solution.
+\end{solution}
+
+\begin{solution}
+    Note that if \(n\) is even, there are no solutions (since \(n?\) would have to be divisible by 4, which is false); we prove that \(n\) must be even.
+    Transform the equation: \[ n? = 2n+16 \Leftrightarrow n?-32 = 2n-16 \Leftrightarrow n?-32 = 2(n-8)\]
+    For \(n>9\), consider any prime divisor of \(n-8\); clearly it is less than \(n\), so it divides \(n?\); but then by \textbf{Theorem 2}, 32 is divisible by \(p\), so \(p=2\), and therefore \(n\) is even. Hence there are no solutions for \(n>8\), and it is easy to check that for \(3<n\leq9\) the only solution is \(n=7\).
+\end{solution}
+
+\begin{solution}
+    Consider some prime \(p\). Let the exponent of \(p\) in \(k\) be \(\alpha\), in \(m\) be \(\beta\), and in \(n\) be \(\gamma\). WLOG \(\alpha \geq \beta \geq \gamma\). Then by the \textbf{corollary of the canonical factorization}, the exponent in the left-hand side of the inequality is \(2\alpha+\beta\), and in the right-hand side it is \(2\alpha\), which implies the inequality. 
+\end{solution}
+
+\begin{solution}
+    Note that \[3^{n-1}+5^{n-1} \text{ | } 5(3^{n-1}+5^{n-1}) = 3^n + 2\cdot3^{n-1} + 5^n\]
+    From the condition it follows that \[ 3^{n-1}+5^{n-1} \text{ | } 3^n + 2\cdot3^{n-1} + 5^n - (3^n + 5^n) = 2\cdot3^{n-1}\]
+    But for \(n>1\) we have \[ 3^{n-1}+5^{n-1} > 2\cdot3^{n-1}\] A contradiction. Hence this is possible only for \(n=1\).
+\end{solution}
+
+\begin{solution}
+    First, use the condition: \[ p \text{ | } n^3-1 = (n-1)(n^2+n+1)\]
+    By \textbf{Lemma 1}, either \(p \text{ | } n-1\) or \(p \text{ | } n^2+n+1\). But if \(p\) divides \(n-1\), the condition gives \(n \leq p-1 \leq n-2\), a contradiction. 
+    
+    Hence \(p \text{ | } n^2+n+1\), and so \(n^2+n+1 \geq p\). 
+    
+    On the other hand, let \(p = nk+1\); then \[ nk+1 = p \text{ | } n^2+n+1 \text{ | } kn^2+nk+k \Rightarrow \]
+    \[ \Rightarrow nk+1 \text{ | } kn^2+kn+k - n(nk+1) = (k-1)n+k \Rightarrow \] 
+    \[ \Rightarrow (k-1)n+k \geq nk+1 \Rightarrow k \geq n+1\]
+    That is, \(p = nk+1 \geq n(n+1)+1 = n^2+n+1\); recalling that \(n^2+n+1 \geq p\), it becomes clear that \(p = n^2+n+1\).
+
+    Therefore \[4p-3 = (2n+1)^2\] As required.
+\end{solution}
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Divisibility},title={Sources}]
+
+\end{document}

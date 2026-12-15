@@ -1,0 +1,391 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{Invariant.bib}
+  @online{Invariant-1,
+    organization = {МЦНМО},
+    url          = {https://problems.ru},
+    urldate      = {2025-12-23},
+    addendum     = {ID: 30750, 78265, 89932, 35431, 35544, 66628, 102984, 30758, 34853, 58173, 30764},
+    langid       = {russian},
+    keywords     = {Invariant}
+  }
+
+  @article{Invariant-2,
+    author       = {Ионин, Ю. and Курляндчик, Л.},
+    title        = {Поиск инварианта},
+    journaltitle = {Квант},
+    date         = {1976-02},
+    number       = {2},
+    pages        = {32--35},
+    publisher    = {Наука},
+    location     = {Москва},
+    issn         = {0130-2221},
+    url          = {http://kvant.mccme.ru/1976/02/poisk_invarianta.htm},
+    urldate      = {2025-12-23},
+    langid       = {russian},
+    keywords     = {Invariant}
+  }
+\end{filecontents*}
+
+\addbibresource{Invariant.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Invariants and Their Types}{Kurmankulov Sultan, Nugumanov Ilyas}
+
+\begin{quote}
+  An invariant is ``something'' that does not change.
+\end{quote}
+
+\begin{center}
+  % Redrawn in TikZ instead of a screenshot with the Google logo (09.12.2026): the same joke, without someone else's interface and trademark.
+  \begin{EtoLcoverbox}\resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[font=\sffamily]
+    \draw[rounded corners=3pt, draw=black!30, line width=0.6pt, fill=white] (0,0) rectangle (10,1.2);
+    \node[anchor=west, font=\sffamily\Large] at (0.35,0.6) {how to change an invariant};
+    \draw[line width=1.4pt, draw=V] (9.25,0.68) circle[radius=0.24];
+    \draw[line width=1.8pt, draw=V, line cap=round] (9.07,0.5) -- (8.85,0.28);
+    \node[draw=black!15, fill=black!5, rounded corners=2pt, minimum width=2.6cm, minimum height=0.75cm, font=\sffamily\bfseries\color{black!65}] at (5,-0.8) {Search};
+    \draw[draw=black!35, line width=0.6pt, fill=white]
+      (0.2,-1.8) -- (0.6,-1.8) -- (0.85,-1.5) -- (1.1,-1.8) -- (9.8,-1.8) -- (9.8,-5.4) -- (0.2,-5.4) -- cycle;
+    \node[anchor=west, font=\sffamily] at (0.45,-2.45) {A psychiatric clinic is requesting permission to:};
+    \node[font=\sffamily\large\bfseries\color{black!60}] at (9.45,-2.15) {\(\times\)};
+    \fill[black!75] (0.9,-3.55) -- (0.72,-3.18) arc[start angle=180, end angle=0, radius=0.18] -- cycle;
+    \fill[white] (0.9,-3.15) circle[radius=0.07];
+    \node[anchor=west, font=\sffamily] at (1.25,-3.3) {access your location data};
+    \node[draw=black!40, rounded corners=2pt, minimum width=2.4cm, minimum height=0.75cm, font=\sffamily] at (5.2,-4.6) {Allow};
+    \node[draw=black!40, rounded corners=2pt, minimum width=2.4cm, minimum height=0.75cm, font=\sffamily] at (8.15,-4.6) {Block};
+  \end{tikzpicture}}\end{EtoLcoverbox}
+\end{center}
+
+\textbf{The invariant is one of the most popular topics in combinatorics.}
+
+At first glance the topic may seem to be meant for beginners, but it often appears even at international olympiads.
+
+An \hypertarget{Invariant}{\textbf{invariant}} is a property of a certain class of mathematical objects that remains unchanged under transformations of a certain type. Clearly, then the value of the invariant in the final state is the same as in the initial state, i.e., the system cannot end up in a state with a different value of the invariant. 
+
+Put simply, an \textbf{invariant} is a quantity that does not change under the given transformations. There are also subtypes of it, such as a \hypertarget{Monovariant}{\textbf{monovariant}}, a quantity that changes strictly in one direction (strictly increases or strictly decreases), and a \hypertarget{Semi-invariant}{\textbf{semi-invariant}}, which is like a monovariant, except that the change is not strict (hence the word \textit{invariant} in the name).
+
+
+\example
+
+\hspace{2mm} The numbers from \(1\) to \(100\) are written on a board. One may erase any two numbers \(a\) and \(b\) and write the number \(a+b\) in their place. What number will be obtained in the end?
+
+Note that the sum of all numbers written on the board is an \hyperlink{Invariant}{invariant}.
+
+Indeed, at each operation we first decrease the sum of all the numbers on the board by \(a\) and \(b\), and then increase it by \(a+b\). That is, the total sum of the numbers on the board does not change.
+
+Hence, when exactly one number remains on the board, it will equal the sum of all the numbers that were written initially, that is: \[1+2+\ldots+100=5050\]
+
+\example
+
+\hspace{2mm} The alphabet of the language of the UYU tribe has only two letters: \texttt{U} and \texttt{Y}. It is known that the meaning of a word does not change
+\begin{itemize}
+  \item if the adjacent letters \texttt{UY} are deleted from the word, and
+  \item if the letter combination \texttt{YU} or \texttt{UUYY} is inserted anywhere in the word.
+\end{itemize}
+Can one claim that the words \texttt{UYY} and \texttt{YUU} have the same meaning?
+
+Note that under any allowed operation the difference between the numbers of letters \texttt{U} and \texttt{Y} in the word does not change, i.e., it is an \hyperlink{Invariant}{invariant}, since we add or remove pieces with equal numbers of letters \texttt{U} and \texttt{Y}.
+
+Knowing this fact, let us return to the solution:
+\begin{itemize}
+  \item in \texttt{UYY} the difference is: \(-1\)
+  \item in \texttt{YUU} the difference is: \(1\)
+\end{itemize}
+Hence the word \texttt{YUU} cannot be obtained from the word \texttt{UYY} by allowed operations, so one cannot claim that these words have the same meaning.
+
+
+\example
+
+\hspace{2mm} The following operations are allowed on a number:
+\begin{itemize}
+  \item add \(9\)
+  \item replace it by the sum of its digits
+\end{itemize}
+Can the number \(8\) be obtained from \(9\) by such operations?
+
+Note that the remainder of the number upon division by \(9\) is an \hyperlink{Invariant}{invariant}, because the remainder does not change either when \(9\) is added or when the number is replaced by the sum of its digits (by the \hyperlink{Divisibility}{divisibility rule for 9}).
+
+Therefore \(8\) cannot be obtained from \(9\).
+
+\medskip
+
+\example
+
+\hspace{2mm} Some numbers are written in the cells of an \(m \times n\) table. One may simultaneously change the sign of all the numbers in some column or some row. Prove that by repeating this operation many times one can turn the given table into one in which the sums of the numbers in every column and every row are nonnegative.
+
+Consider the following algorithm: each time we see a row or column whose sum of numbers is negative, we change the signs there and make the sum positive. Then the sum of the numbers in the table is a \hyperlink{Monovariant}{monovariant}, because it strictly increases (by twice the absolute value of the negative sum).
+
+But signs can be placed in the table in only finitely many ways (\(2^{mn}\)), so the sum takes finitely many values. Being strictly increasing, it cannot change forever, so this algorithm will stop.
+
+\problems
+
+\begin{problem}[MCCME math circle 2004-05/6/4.5]
+  \(20\) scarves hang on a coat rack. \(17\) girls come up to the rack one after another, and each either takes off or hangs up exactly one scarf. Can \(10\) scarves remain on the rack after the girls leave?
+\end{problem}
+
+\begin{problem}[problems.ru 35431]
+  Sultan and Ilyas play a game: Sultan moves first, and then they move alternately. There are two piles of stones on the table: the first pile has \(10\) stones and the second has \(15\). A move consists of splitting any pile into two smaller ones. The player who cannot move loses. Can the second player win? Imagine that they have considered every possible scenario of the game. Is there at least one among them in which Ilyas wins?
+\end{problem}
+
+\begin{problem}[problems.ru 35544]
+  A chocolate bar consists of \(4\times10\) squares. In one move one may break one of the existing pieces into two along a straight line. What is the smallest number of moves needed to break the whole bar into pieces of one square each?
+\end{problem}
+
+\begin{problem}[Lomonosov Tournament 2019/3]
+  Ilya has a \(3\times3\) table filled with the numbers from \(1\) to \(9\) as in the table on the left. In one move Ilya may swap any two rows or any two columns. Can he obtain the table on the right in several moves?
+
+  \begin{table}[h]
+    \newcommand{\cell}[1]{
+    \raisebox{1.5pt}{\fbox{#1}}}
+
+    \centering
+    \setlength\fboxsep{2mm}
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{2.0}
+
+    \begin{tabular}{c@{\hspace{2cm}}c}
+      \begin{tabular}{|c|c|c|} \hline
+        \cell{1} & \cell{2} & \cell{3} \\ \hline 
+        \cell{4} & \cell{5} & \cell{6} \\ \hline
+        \cell{7} & \cell{8} & \cell{9} \\ \hline
+      \end{tabular}
+      &
+      \begin{tabular}{|c|c|c|} \hline
+        \cell{1} & \cell{4} & \cell{7} \\ \hline
+        \cell{2} & \cell{5} & \cell{8} \\ \hline
+        \cell{3} & \cell{6} & \cell{9} \\ \hline
+      \end{tabular}
+    \end{tabular}
+  \end{table}
+\end{problem}
+
+\begin{problem}[MCCME math circle 2004-05/5/8.5]
+  Can a knight visit all the squares of a chessboard, starting at square \(a1\), finishing at square \(h8\), and visiting each square of the board exactly once?
+\end{problem}
+
+\begin{problem}[Leningrad Math Circles 12/9]
+  The numbers \(1,\, 2,\, 3,\, \ldots,\, 1989\) are written on a board. One may erase any two numbers and write their difference in their place. Can one make all the numbers on the board equal to zero?
+\end{problem}
+
+\Square
+
+\begin{minipage}{\linewidth}
+\begin{wrapfigure}{r}{0.25\linewidth}
+  \centering
+  \vspace{-1em}
+  \begin{asy}
+    size(3cm);
+
+    for(int i=0; i<4; ++i){
+      for(int j=0; j<4; ++j){
+        if(i==2 && j==3){
+          cell((i,j),"\(-\)");}
+        else{
+          cell((i,j),cyan,"\(+\)");}}}
+  \end{asy}
+\end{wrapfigure}
+  \begin{problem}[Kvant 1976/2, problem 2]
+    In a \(4\times4\) table the signs \(+\) and \(-\) are placed as shown on the right. One may change the sign to the opposite simultaneously in all cells located in one row, in one column, or along a line parallel to one of the diagonals (in particular, in any corner cell). Can one obtain a table containing no minus signs by these operations?
+  \end{problem}
+\end{minipage}
+
+\hypertarget{Invariant-8}{\begin{problem}[Kvant 1975/8, M338]
+  Several zeros, ones and twos are written on a board. One may erase two different digits and write in their place one digit different from the erased ones. Prove that if after several such operations a single digit remains on the board, then it does not depend on the order in which the erasures were made.
+\end{problem}}
+
+\begin{problem}[Kvant 1976/2, on problem 3]
+  Let us change the statement of \hyperlink{Invariant-8}{\textcolor{black}{\textbf{No.~8.}}}: now two identical pairs of different digits are erased at once (for example, \(0,\, 1,\, 0,\, 1\)), and in place of these four digits one digit different from the erased ones is written. The same thing has to be proved.
+\end{problem}
+
+\begin{problem}[Prasolov 23.014]
+  A token stands at the center of each square of a chessboard. The tokens were rearranged so that the pairwise distances between them did not decrease. Prove that the pairwise distances did not change.
+\end{problem}
+
+\begin{problem}[Leningrad Math Circles 12/15]
+  Can a knight tour a \(4 \times N\) board, visiting each square exactly once, and return to the starting square?
+\end{problem}
+
+\begin{problem}[Tuymaada 2018/Junior/6]
+  The numbers \(1,\, 2,\, 3,\, \ldots,\, 1024\) are written on a board. They are split into pairs, then each pair is erased and replaced by the (nonnegative) difference of the numbers in the pair. The resulting \(512\) numbers are again split into pairs, and so on. After ten operations one number remains on the board. What can it be equal to?
+\end{problem}
+
+\Square
+
+\hints
+
+\begin{hint}
+  It cannot.
+\end{hint}
+
+\begin{hint}
+  Count how many moves will be made in total.
+\end{hint}
+
+\begin{hint}
+  After each break the number of pieces increases by \(1\).
+\end{hint}
+
+\begin{hint}
+  He cannot.
+\end{hint}
+
+\begin{hint}
+  Note that after each odd-numbered move the knight is on a white square, and after each even-numbered move it is on a black one.
+\end{hint}
+
+\begin{hint}
+  Note that the parity of the sum of the numbers on the board does not change.
+\end{hint}
+
+\begin{hint}
+  Note that the product of certain cells does not change (take \(+\) as \(1\) and \(-\) as \(-1\)).
+\end{hint}
+
+\begin{hint}
+  Consider the initial count of each of the digits. Denote them by \(x_{0},\, x_{1},\, x_{2}\) (the numbers of zeros, ones and twos, respectively). Performing an allowed operation once changes each of these numbers by \(1\).
+\end{hint}
+
+\begin{hint}
+  Consider the numbers modulo \(3\).
+\end{hint}
+
+\begin{hint}
+  Note that the sum of the pairwise distances did not change.
+\end{hint}
+
+\begin{hint}
+  It cannot.
+\end{hint}
+
+\begin{hint}
+  Look at what happens to the sum of all the numbers.
+\end{hint}
+
+\solutions
+
+\begin{solution}
+  Note that after each girl the parity of the number of scarves on the rack changes.
+
+  This means that when the last girl leaves, an odd number of scarves will remain on the rack. Therefore there could not be \(10\) scarves on it.
+\end{solution}
+
+\begin{solution}
+  Note that after each move the number of piles increases by exactly \(1\) (a \hyperlink{Monovariant}{monovariant}).
+
+  In the final position (when every pile has one stone, otherwise a move can be made) there are exactly \(25\) piles (as many as stones), so exactly \(23\) moves will be made -- an odd number. Hence it cannot happen that Ilyas wins in even one of the scenarios.
+\end{solution}
+
+\begin{solution}
+  Note that after each break the number of pieces increases by \(1\) (a \hyperlink{Monovariant}{monovariant}).
+
+  At the beginning we had the whole bar, i.e., one piece, and at the end we need to obtain \(40\) pieces of size \(1\times1\). Thus \(39\) \\ operations are always made.
+\end{solution}
+
+\begin{solution}
+  The \hyperlink{Invariant}{invariant} is the set of numbers in each column and row (not their order).
+
+  One sees at once that the sets of digits in the rows containing \(1\) in the first and second tables do not coincide, so Ilya will not succeed.
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} No.
+
+  \textbf{Proof:} Note that with each move the knight changes the color of the square it stands on; hence, to get from a white square to a white one (from the lower-left corner of the board to the upper-right one), it must make an even number of moves. On the other hand, to visit all the squares once it must make \(8\cdot8-1=63\) moves \(\Contradiction\).
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} No.
+
+  \textbf{Proof:} Suppose it is possible. When the numbers \(a\) and \(b\) are erased and \(a-b\) is written, the sum of all the numbers decreases by \(a+b-(a-b)=2b\), i.e., by an even number, so the parity of the sum of the numbers is an \hyperlink{Invariant}{invariant}.
+
+  At the beginning the sum is: \[1+2+3+\ldots+1989=\frac{1989\cdot1990}{2}=1989\cdot995\] which is odd, while at the end it must be even, since all the numbers are zeros \(\Contradiction\).
+\end{solution}
+
+\noindent\begin{minipage}[t]{0.72\linewidth}
+\vspace{0pt}
+  \begin{solution}
+    Replace the pluses and minuses by the numbers \(1\) and \(-1\), respectively. As the \hyperlink{Invariant}{invariant} we take the product of the numbers in the cells shaded in the figure on the right, since after each operation an even number of shaded cells change sign.
+
+    In the initial position the product equals \(-1\), and in the final one it must be \(1\), which is impossible.
+  \end{solution}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}
+  \centering
+  \begin{asy}
+    size(3cm);
+
+    for(int i=0; i<4; ++i){
+      for(int j=0; j<4; ++j){
+        if(i==j || i+j==3){
+          cell((i,j));}
+        else{
+          cell((i,j),cyan);}}}
+  \end{asy}
+\end{minipage}
+
+\begin{solution}
+  Denote by \(x_{0},\, x_{1},\, x_{2}\) the numbers of digits \(0,\, 1\) and \(2\), respectively. After each operation the value of each variable changes by \(1\). In the final position only one digit remains on the board, so two of the values \(x_{0},\, x_{1},\, x_{2}\) are zero and the third is one. Hence initially two of the values have the same parity and the third has the other parity.
+
+  Therefore, regardless of the order of the operations, the digit that remains at the end is the one whose counter initially had a parity different from the parities of the other two.
+\end{solution}
+
+\begin{solution}
+  Argue as in \hyperlink{Invariant-8}{\textcolor{black}{\textbf{No.~8.}}}, but now what changes is not the parity but the remainder upon division by \(3\); namely, equal remainders stay equal and unequal ones stay unequal.
+\end{solution}
+
+\begin{minipage}{\linewidth}
+  \begin{solution}
+    Clearly, the sum of the pairwise distances does not change when the tokens are rearranged, i.e., it is an \hyperlink{Invariant}{invariant}.
+
+    Therefore, if some of the distances increased, some other one must have decreased (since the sum is preserved), which is a contradiction; hence the pairwise distances did not change.
+  \end{solution}
+\end{minipage}
+
+\begin{solution}
+  \textbf{Answer:} No.
+
+  \textbf{Proof:} Number the squares of the board as shown in the table below. One can notice that from a square numbered \(1/2\) the knight can only move to a square numbered \(3/4\). Moreover, the total number of squares numbered \(1/2\) equals the number of squares numbered \(3/4\), and one cannot get from \(1\) to \(2\); so if the knight is on a square \(3/4\), it must jump to a square \(1/2\) (so as not to create a difference in the numbers of visited squares in the first and second groups), but one cannot get from \(3\) to \(2\) (squares \(2\) and \(3\) have the same color). Hence the move \(1\to3\to1\) keeps alternating, and similarly the move \(2\to4\to2\). Thus, starting from square \(1\) or \(3\), the knight will move only on squares \(1\) and \(3\) and will never reach squares \(2\) and \(4\) (and vice versa), that is, it will not tour the whole board. A contradiction.
+
+  \vspace{1em}
+  \centering
+  {\newcommand{\cell}[1]{
+  \raisebox{1.5pt}{\fbox{#1}}}
+
+  \centering
+  \setlength\fboxsep{2mm}
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{2.0}
+
+  \begin{tabular}{|c|c|c|c|c|c|c|c|} \hline
+    \cell{1} & \cell{2} & \cell{1} & \cell{2} & \cell{1} & \cell{2} & \cell{1} & \cell{2} \\ \hline
+    \cell{3} & \cell{4} & \cell{3} & \cell{4} & \cell{3} & \cell{4} & \cell{3} & \cell{4} \\ \hline
+    \cell{4} & \cell{3} & \cell{4} & \cell{3} & \cell{4} & \cell{3} & \cell{4} & \cell{3} \\ \hline
+    \cell{2} & \cell{1} & \cell{2} & \cell{1} & \cell{2} & \cell{1} & \cell{2} & \cell{1} \\ \hline
+  \end{tabular}}
+  \vspace{1em}
+
+\end{solution}
+
+\begin{solution}
+  Consider a pair \(a\) and \(b\): their sum and difference have the same parity (since they differ by an even number), so the parity of the sum of all the numbers is an \hyperlink{Invariant}{invariant}.
+
+  The initial sum is: \[1+2+3+\ldots+1024=\frac{1024\cdot1025}{2}\] which is even. Clearly, \(1024\) cannot be obtained, since after the very first operation the largest number is at most \(1023\).
+
+  Suppose we need to obtain an even number \(n\) from \(0\) to \(1022\). Pair the number \(n+2\) with one, and pair up consecutive numbers in the remaining pairs. Then after the first operation the number \(n+1\) and \(511\) ones remain. After the next move \(n\) and \(255\) zeros remain. In the end the number \(n\) remains.
+\end{solution}
+
+\newpage
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Invariant},title={Sources}]
+
+\end{document}

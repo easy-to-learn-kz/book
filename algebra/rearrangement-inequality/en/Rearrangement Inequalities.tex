@@ -1,0 +1,336 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{Rearrangement_Inequalities.bib}
+  @incollection{Rearrangement_Inequalities-1,
+    author    = {Бибиков, Павел Витальевич},
+    title     = {Транснеравенство},
+    chapter   = {1.4},
+    pages     = {16--19},
+    booktitle = {Неравенства в задачах},
+    publisher = {МЦНМО},
+    location  = {Москва},
+    date      = {2020},
+    isbn      = {978-5-4439-1518-0},
+    langid    = {russian},
+    keywords  = {Rearrangement Inequalities}
+  }
+
+  @incollection{Rearrangement_Inequalities-2,
+    author    = {Bulajich Manfrino, Radmila and Gómez Ortega, José Antonio and Valdez Delgado, Rogelio},
+    title     = {The Rearrangement Inequality},
+    booktitle = {Inequalities: A Mathematical Olympiad Approach},
+    chapter   = {1.4},
+    pages     = {13--20},
+    publisher = {Birkhäuser},
+    location  = {Basel},
+    date      = {2009},
+    isbn      = {978-3-0346-0049-1},
+    doi       = {10.1007/978-3-0346-0050-7},
+    langid    = {english},
+    keywords  = {Rearrangement Inequalities}
+  }
+
+  @online{Rearrangement_Inequalities-3,
+    author   = {{Mathlinks Members}},
+    editor   = {Suppa, Ercole},
+    title    = {Inequalities From Around the World 1995--2005},
+    date     = {2011-03-27},
+    version  = {1.1},
+    url      = {https://www.esuppa.it/Articoli/Suppa_Inequalities%20from%20the%20word%201995-2005.pdf},
+    urldate  = {2025-12-13},
+    langid   = {english},
+    keywords = {Rearrangement Inequalities}
+  }
+
+  @article{Rearrangement_Inequalities-4,
+    author       = {Пинтер, Л. and Хегедыш, Й.},
+    title        = {Упорядоченные наборы чисел и неравенства},
+    journaltitle = {Квант},
+    date         = {1985-12},
+    number       = {12},
+    pages        = {14--16},
+    publisher    = {Наука},
+    location     = {Москва},
+    issn         = {0130-2221},
+    url          = {https://kvant.mccme.ru/1985/12/uporyadochennye_nabory_chisel.htm},
+    urldate      = {2025-12-13},
+    langid       = {russian},
+    keywords     = {Rearrangement Inequalities}
+  }
+\end{filecontents*}
+
+\addbibresource{Rearrangement_Inequalities.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Rearrangement Inequality}{Kurmankulov Sultan}
+
+
+\EtoLcover{Rearrangement Inequalities-1-pixel.png}
+
+In the previous chapters we considered the extremely popular \hyperlink{Cauchy Inequality}{Cauchy inequality}: \[\frac{a_{1}+a_{2}+\ldots+a_{n}}{n}\geqslant\sqrt[n]{a_{1}a_{2} \ldots a_{n}}\]
+There are quite a few proofs of this inequality. Today we will look at one of them, via the \textbf{Rearrangement Inequality}.
+
+To begin with, let us consider an example from everyday life, namely taking money from a piggy bank: there are coins of denominations \(200\tenge,\, 100\tenge\) and \(50\tenge\), infinitely many of each. But one may only take \(10,\, 15\) and \(20\) coins of one denomination.
+
+\textbf{Question:} \textit{How should we take the coins to get the largest sum?}
+
+It is natural that the most profitable is to take the most coins of denomination \(200\tenge\), then fewer coins of denomination \(100\tenge\), and the rest in \(50\tenge\) coins. 
+
+And now let us show this rigorously using the \textbf{rearrangement inequality}:
+
+\needspace{8\baselineskip}
+
+\hypertarget{Rearrangement Inequality}{\sect{Rearrangement Inequality}}
+
+To understand what the \textit{rearrangement inequality} is, consider two non-decreasing sequences: \begin{gather*}
+  a_{n} \geqslant\ldots\geqslant a_{2} \geqslant a_{1} \\
+  b_{n} \geqslant\ldots\geqslant b_{2} \geqslant b_{1}
+\end{gather*}
+A couple of definitions: \begin{itemize}
+  \item The \hypertarget{Ordered Sum}{\textit{ordered sum}} is the quantity: \[A=a_{1}b_{1}+a_{2}b_{2}+\ldots+a_{n}b_{n}\]
+  \item The \hypertarget{Reverse Sum}{\textit{reversed sum}} is the quantity: \[B=a_{1}b_{n}+a_{2}b_{n-1}+\ldots+a_{n}b_{1}\]
+  \item If \(x_{1}, x_{2}, \ldots, x_{n}\) is a permutation of \(b_{1}, b_{2}, \ldots, b_{n}\), then the \hypertarget{Mixed Sum}{\textit{mixed sum}} is the quantity: \[X=a_{1}x_{1}+a_{2}x_{2}+\ldots+a_{n}x_{n}\]
+\end{itemize}
+The inequality itself reads: \begin{gather*}
+  A \geqslant X \geqslant B \\
+  \begin{aligned}a_{1}b_{1}+a_{2}b_{2}+\ldots+a_{n}b_{n} &\geqslant a_{1}x_{1}+a_{2}x_{2}+\ldots+a_{n}x_{n} \\
+  &\geqslant a_{1}b_{n}+a_{2}b_{n-1}+\ldots+a_{n}b_{1}\end{aligned}
+\end{gather*}
+
+Let us prove it head-on by \hyperlink{Induction}{induction}.
+
+\textbf{Base:} \[a_{1}b_{1}+a_{2}b_{2} \geqslant a_{1}b_{2}+a_{2}b_{1} \Leftrightarrow (a_{2}-a_{1})(b_{2}-b_{1})\geqslant0\]
+\textbf{Step:} For \(n=k\) the statement is true; let us prove it for \(n=k+1\).
+
+First we prove one direction; the other is analogous:
+
+If \(x_{k+1}=b_{k+1}\), then the inequality reduces to the \textit{induction hypothesis}.
+
+If not, swap them: \[A \geqslant \ldots+a_{i}x_{k+1}+\ldots+a_{k+1}b_{k+1} \geqslant \ldots+a_{i}b_{k+1}+\ldots+a_{k+1}x_{k+1}=X\]
+
+The first inequality holds by the induction hypothesis; the second follows from the base and because \(b_{k+1}\) is the largest number in its set.
+
+
+\begin{theorem}{Rearrangement Inequality Generalization}{Generalized Rearrangement Inequality}
+  For \(k\) sets of \(n\) nonnegative real numbers each: \begin{gather*}
+    a_{1,n} \geqslant\ldots\geqslant a_{1,2} \geqslant a_{1,1} \\
+    a_{2,n} \geqslant\ldots\geqslant a_{2,2} \geqslant a_{2,1} \\
+    \ldots \\
+    a_{k,n} \geqslant\ldots\geqslant a_{k,2} \geqslant a_{k,1}
+  \end{gather*}
+  the following holds: \begin{multline*}a_{1,1}a_{2,1} \ldots a_{k,1}+a_{1,2}a_{2,2} \ldots a_{k,2}+\ldots+a_{1,n}a_{2,{n}} \ldots a_{k,n} \geqslant \\ \geqslant T_{1}+T_{2}+\ldots+T_{n}\end{multline*}
+  where \(T_{i}\) has the form: \[T_{i}=a_{1,b_{1,i}}a_{2,b_{2,i}} \ldots a_{k,b_{k,i}}\] and the set \((b_{j,1}, b_{j,2}, \ldots, b_{j,n})\) coincides with the set \((1, 2, \ldots, n)\).
+\end{theorem}
+
+We also prove this by \hyperlink{Induction}{induction} on \(n\):
+
+\textbf{Base:} Let the common factors of \(a_{1,1}a_{2,1} \ldots a_{k,1}+a_{1,2}a_{2,2}\) and \(T_{1}\) be collected into \(A_{1}\), and those of the other two terms into \(B_{1}\); then the inequality takes the form: \[A_{1}B_{1}+A_{2}B_{2} \geqslant A_{1}B_{2}+A_{2}B_{1}\]
+Clearly \(A_{1} \geqslant A_{2}\) and \(B_{1} \geqslant B_{2}\), so this is true by the \hyperlink{Rearrangement Inequality}{rearrangement inequality}.
+
+\textbf{Step:} Consider an arbitrary permutation; using the fact proved in the \textbf{Base}, we can increase the resulting sum by applying it to any two terms: \[T_{1}+T_{2}+\ldots+T_{n} \leqslant T'_{1}+T'_{2}+\ldots+T_{n}\]
+That is, if \(T_{1}\) and \(T_{2}\) had factors \(a_{i,b_{i,1}}<a_{i,b_{i,2}}\) respectively, then in \(T'_{1}\) and \(T'_{2}\) there will no longer be such a pair, while the sets of numbers stay the same. By such operations we can eventually reach the situation where the last \(T_{i}\) has all factors of the form \(a_{i,n}\), and similarly for the others.
+
+\needspace{8\baselineskip}
+
+\sect{Where to use the rearrangement inequality}
+
+The \hyperlink{Rearrangement Inequality}{rearrangement inequality} is used in proving \textit{symmetric} inequalities, even though, it would seem, nothing is said in the statement about the \textbf{ordering} of the values of the variables.
+
+The technique is as follows.
+
+{\emergencystretch=2em Suppose, for example, we need to prove a \textit{symmetric} inequality of the form \(f(a,b,c)\geqslant0\). Since permuting the variables changes nothing, we may assume without loss of generality that \(a \geqslant b \geqslant c\).\par}
+
+This \textbf{powerful} technique of ordering the variables often turns out to be useful even in situations where the \hyperlink{Rearrangement Inequality}{rearrangement inequality} itself gives no results. However, creating such additional inequalities on the variables sometimes makes it possible to prove the original inequality by other considerations.
+
+\hypertarget{Symmetrical Inequality}{\begin{note}
+  An inequality is called \textit{symmetric} if it does not change when the variables are interchanged.
+\end{note}}
+
+
+\example
+
+\hspace{2mm} Given positive numbers \(a,\, b,\, c\). Prove the inequality \[a^{2}+b^{2}+c^{2} \geqslant ab+bc+ac\]
+Since the inequality is \hyperlink{Symmetrical Inequality}{symmetric}, WLOG \(a \geqslant b \geqslant c\); then by the \hyperlink{Rearrangement Inequality}{rearrangement inequality} between the \hyperlink{Ordered Sum}{ordered} and the \hyperlink{Mixed Sum}{mixed sum} we may conclude: \[\left.\begin{gathered}
+  a \geqslant b \geqslant c \\
+  a \geqslant b \geqslant c
+\end{gathered}\right\} a \cdot a+b \cdot b+c \cdot c \geqslant a \cdot b+b \cdot c+a \cdot c\]
+
+\example
+
+\hspace{2mm} Given positive numbers \(a,\, b,\, c\). Prove the inequality \[\frac{ab}{c}+\frac{ac}{b}+\frac{bc}{a} \geqslant a+b+c\]
+We immediately see that the inequality is \hyperlink{Symmetrical Inequality}{symmetric}, so right away WLOG let \(a \geqslant b \geqslant c\); then \[\left.\begin{gathered}
+  ab \geqslant ac \geqslant bc \\
+  \frac{1}{c} \geqslant \frac{1}{b} \geqslant \frac{1}{a}
+\end{gathered}\right\} \frac{ab}{c}+\frac{ac}{b}+\frac{bc}{a} \geqslant \frac{bc}{c}+\frac{ab}{b}+\frac{ac}{a}=a+b+c\]
+
+
+\example
+
+\hspace{2mm} Let \(a,\, b,\, c\) be the side lengths of a triangle. Prove the inequality \[a^{2}(b+c-a)+b^{2}(a+c-b)+c^{2}(a+b-c)\leqslant3abc\]
+Here we see one of the main ideas in \hyperlink{Rearrangement Inequality}{rearrangement inequalities}: produce several inequalities and then \textit{add/multiply} them.
+
+As usual by now, \(a \geqslant b \geqslant c\); then consider the following sets: \[\begin{gathered}
+  a \geqslant b \geqslant c \\
+  c(a+b-c) \geqslant b(a+c-b) \geqslant a(b+c-a)
+\end{gathered}\]
+\begin{multline*}
+  a^{2}(b+c-a)+b^{2}(a+c-b)+c^{2}(a+b-c) \leqslant \\
+  \leqslant ab(b+c-a)+bc(a+c-b)+ac(a+b-c)
+\end{multline*}
+\begin{multline*}
+  a^{2}(b+c-a)+b^{2}(a+c-b)+c^{2}(a+b-c) \leqslant \\
+  \leqslant ac(b+c-a)+ab(a+c-b)+bc(a+b-c)
+\end{multline*}
+Adding them up, we get the required inequality.
+
+\medskip
+
+\example
+
+\hspace{2mm} Let us return to the beginning, where I told you that the \hyperlink{Cauchy Inequality}{Cauchy inequality} can be proved using the \hyperlink{Rearrangement Inequality}{rearrangement inequality}: \[\frac{a_{1}+a_{2}+\ldots+a_{n}}{n}\geqslant\sqrt[n]{a_{1}a_{2} \ldots a_{n}}\]
+WLOG \(a_{1} \geqslant a_{2} \geqslant\ldots\geqslant a_{n}\); then consider the sets \begin{gather*}n\left\{\begin{gathered}
+  \sqrt[n]{a_{1}}\geqslant\sqrt[n]{a_{2}}\geqslant\ldots\geqslant\sqrt[n]{a_{n}} \\
+  \sqrt[n]{a_{1}}\geqslant\sqrt[n]{a_{2}}\geqslant\ldots\geqslant\sqrt[n]{a_{n}} \\
+  \ldots \\
+  \sqrt[n]{a_{1}}\geqslant\sqrt[n]{a_{2}}\geqslant\ldots\geqslant\sqrt[n]{a_{n}}
+\end{gathered}\right.\Rightarrow \\
+\left(\sqrt[n]{a_{1}}\right)^{n}+\left(\sqrt[n]{a_{2}}\right)^{n}+\ldots+\left(\sqrt[n]{a_{n}}\right)^{n} \geqslant n\sqrt[n]{a_{1}a_{2} \ldots a_{n}}\end{gather*}
+Dividing by \(n\), we get: \[\frac{a_{1}+a_{2}+\ldots+a_{n}}{n}\geqslant\sqrt[n]{a_{1}a_{2} \ldots a_{n}}\]
+
+\problems
+
+\begin{problem}
+  Given positive numbers \(a,\, b,\, c\). Prove the inequality \begin{enumerate}
+    \item \(a^{3}+b^{3}+c^{3} \geqslant a^{2}b+b^{2}c+c^{2}a\)
+    \addtocounter{square}{1} \item \(a^{4}+b^{4}+c^{4} \geqslant abc(a+b+c)\)
+    \addtocounter{square}{1} \item \(a^{5}+b^{5}+c^{5} \geqslant abc(ab+bc+ac)\)
+  \end{enumerate}
+\end{problem}
+
+\begin{problem}[problems.ru 108474]
+  Let \(a,\, b,\, c\) be the side lengths of a triangle. Prove the inequality \[\frac{a}{b+c-a}+\frac{b}{a+c-b}+\frac{c}{a+b-c}\geqslant3\]
+\end{problem}
+
+\hypertarget{Rearrangement Inequalities-3}{\begin{problem}
+  Given positive numbers \(x,\, y,\, z\). Prove the inequality \[\frac{x}{1+y^{2}}+\frac{y}{1+z^{2}}+\frac{z}{1+x^{2}}\geqslant\frac{x}{1+x^{2}}+\frac{y}{1+y^{2}}+\frac{z}{1+z^{2}}\]
+\end{problem}}
+
+\hypertarget{Rearrangement Inequalities-4}{\begin{problem}[Nesbitt's Inequality]
+  Given positive numbers \(a,\, b,\, c\). Prove the inequality \[\frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\geqslant\frac{3}{2}\]
+\end{problem}}
+
+\begin{problem}[IMO 1995/2]
+  Let \(a,\, b,\, c\) be positive real numbers such that \(abc=1\). Prove the inequality \[\frac{1}{a^{3}(b+c)}+\frac{1}{b^{3}(a+c)}+\frac{1}{c^{3}(a+b)}\geqslant\frac{3}{2}\]
+\end{problem}
+
+\begin{problem}[German TST 2005/3/2]
+  Let \(a,\, b,\, c\) be positive real numbers such that \(a+b+c=1\). Prove the inequality \[\frac{1+a}{1-a}+\frac{1+b}{1-b}+\frac{1+c}{1-c}\leqslant2\left(\frac{b}{a}+\frac{c}{b}+\frac{a}{c}\right)\]
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  WLOG \(a \geqslant b \geqslant c\); then note that on the left there is an \hyperlink{Ordered Sum}{ordered sum}, and on the right a \hyperlink{Mixed Sum}{mixed} one, hence by the \hyperlink{Rearrangement Inequality Generalization}{Generalized Rearrangement Inequality}: \begin{enumerate}
+    \item \[\left.\begin{gathered}
+      a^{2} \geqslant b^{2} \geqslant c^{2} \\
+      a \geqslant b \geqslant c
+    \end{gathered}\right\}a^{3}+b^{3}+c^{3} \geqslant a^{2} \cdot b+b^{2} \cdot c+c^{2} \cdot a\]
+    \item \[\left.\begin{gathered}
+      a^{2} \geqslant b^{2} \geqslant c^{2} \\
+      a \geqslant b \geqslant c \\
+      a \geqslant b \geqslant c
+    \end{gathered}\right\}a^{4}+b^{4}+c^{4} \geqslant a^{2} \cdot b \cdot c+b^{2} \cdot c \cdot a+c^{2} \cdot a \cdot b\]
+    \item \[\left.\begin{gathered}
+      a^{2} \geqslant b^{2} \geqslant c^{2} \\
+      a^{2} \geqslant b^{2} \geqslant c^{2} \\
+      a \geqslant b \geqslant c
+    \end{gathered}\right\}a^{5}+b^{5}+c^{5} \geqslant a^{2} \cdot b^{2} \cdot c+b^{2} \cdot c^{2} \cdot a+c^{2} \cdot a^{2} \cdot b\]
+  \end{enumerate}
+\end{solution}
+
+\begin{solution}
+  Since the numbers are the sides of a triangle and every triangle has an inscribed circle, we can consider the segments from the vertices to the points of tangency with the incircle, i.e. \[\left\{\begin{aligned}
+    & a=x+y \\
+    & b=x+z \\
+    & c=y+z
+  \end{aligned}\right.\Rightarrow\frac{a}{b+c-a}+\frac{b}{a+c-b}+\frac{c}{a+b-c}=\frac{x+y}{2z}+\frac{x+z}{2y}+\frac{y+z}{2x}\]
+  WLOG \(x \geqslant y \geqslant z\); then by the \hyperlink{Rearrangement Inequality}{rearrangement inequality} the following holds: \begin{gather*}
+    \begin{gathered}
+      \frac{x+y}{2}\geqslant\frac{x+z}{2}\geqslant\frac{y+z}{2} \\
+      \frac{1}{z}\geqslant\frac{1}{y}\geqslant\frac{1}{x}
+    \end{gathered}\Rightarrow \\ \left.\begin{gathered}
+      \frac{x+y}{2z}+\frac{x+z}{2y}+\frac{y+z}{2x}\geqslant\frac{x+y}{2y}+\frac{x+z}{2x}+\frac{y+z}{2z} \\
+      \frac{x+y}{2z}+\frac{x+z}{2y}+\frac{y+z}{2x}\geqslant\frac{x+y}{2x}+\frac{x+z}{2z}+\frac{y+z}{2y}
+    \end{gathered}\right\} \\
+    \left\}\frac{a}{b+c-a}+\frac{b}{a+c-b}+\frac{c}{a+b-c}=\frac{x+y}{2z}+\frac{x+z}{2y}+\frac{y+z}{2x}\geqslant\frac{6}{2}=3\right.
+  \end{gather*}
+\end{solution}
+
+
+\begin{solution}
+  The left-hand side of the inequality is not \hyperlink{Symmetrical Inequality}{symmetric}, so we cannot immediately order \(x,y,z\), but the right-hand side is, and the signs between the fractions depend directly on the signs between \(x,y,z\), so in theory it can serve as the \hyperlink{Ordered Sum}{ordered} or the \hyperlink{Reverse Sum}{reversed sum} in the \hyperlink{Rearrangement Inequality}{rearrangement inequality}.
+
+  Indeed, the increasing order of \(x, y, z\) coincides with the decreasing order of \(\frac{1}{1+x^{2}}, \frac{1}{1+y^{2}}, \frac{1}{1+z^{2}}\), so the expression on the right is the \hyperlink{Reverse Sum}{reversed sum}. And the expression on the left can be obtained, because the sets of factors coincide.
+\end{solution}
+
+\begin{solution}
+  WLOG \(a \geqslant b \geqslant c\); then we simply apply the \hyperlink{Rearrangement Inequality}{rearrangement inequality}: \begin{gather*}
+    \begin{gathered}
+      a \geqslant b \geqslant c \\
+      \frac{1}{b+c}\geqslant\frac{1}{a+c}\geqslant\frac{1}{a+b}
+    \end{gathered}\Rightarrow\left.\begin{gathered}
+      \frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\geqslant\frac{b}{b+c}+\frac{c}{a+c}+\frac{a}{a+b} \\
+      \frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\geqslant\frac{c}{b+c}+\frac{a}{a+c}+\frac{b}{a+b}
+    \end{gathered}\right\} \\
+    \left\}\frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\geqslant\frac{\frac{b+c}{b+c}+\frac{a+c}{a+c}+\frac{a+b}{a+b}}{2}=\frac{3}{2}\right.
+  \end{gather*}
+\end{solution}
+
+\begin{solution}
+  Substitute \begin{gather*}
+    \left\{\begin{aligned}
+      & x=\frac{1}{a} \\
+      & y=\frac{1}{b} \\
+      & z=\frac{1}{c}
+    \end{aligned}\right. \Rightarrow xyz=1,\, \\
+    \frac{1}{a^{3}(b+c)}+\frac{1}{b^{3}(a+c)}+\frac{1}{c^{3}(a+b)}=\frac{x^{3}}{\frac{1}{y}+\frac{1}{z}}+\frac{y^{3}}{\frac{1}{x}+\frac{1}{z}}+\frac{z^{3}}{\frac{1}{x}+\frac{1}{y}} \\
+    \frac{x^{3}}{\frac{1}{y}+\frac{1}{z}}+\frac{y^{3}}{\frac{1}{x}+\frac{1}{z}}+\frac{z^{3}}{\frac{1}{x}+\frac{1}{y}}=\frac{x^{2}}{y+z}+\frac{y^{2}}{x+z}+\frac{z^{2}}{x+y}
+  \end{gather*}
+  The inequality is \hyperlink{Symmetrical Inequality}{symmetric}, so WLOG \(x \geqslant y \geqslant z\); then by the \hyperlink{Rearrangement Inequality}{rearrangement inequality}: \begin{gather*}
+    \begin{gathered}
+      x \geqslant y \geqslant z \\
+      \frac{x}{y+z}\geqslant\frac{y}{x+z}\geqslant\frac{z}{x+y}
+    \end{gathered} \Rightarrow \\ \left.\begin{gathered}
+      \frac{x^{2}}{y+z}+\frac{y^{2}}{x+z}+\frac{z^{2}}{x+y}\geqslant\frac{xy}{y+z}+\frac{yz}{x+z}+\frac{xz}{x+y} \\
+      \frac{x^{2}}{y+z}+\frac{y^{2}}{x+z}+\frac{z^{2}}{x+y}\geqslant\frac{xz}{y+z}+\frac{xy}{x+z}+\frac{yz}{x+y}
+    \end{gathered}\right\} \\
+    \left\}\frac{x^{2}}{y+z}+\frac{y^{2}}{x+z}+\frac{z^{2}}{x+y}\geqslant\frac{\overbrace{x+y+z}^{AM}}{2}\geqslant\frac{\overbrace{3\sqrt[3]{xyz}}^{GM}}{2}=\frac{3}{2}\right.
+  \end{gather*}
+\end{solution}
+
+\begin{solution}
+  Substitute \(a+b+c\) for the ones: \[\frac{1+a}{1-a}+\frac{1+b}{1-b}+\frac{1+c}{1-c}=3+2\left(\frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\right)\]
+  Therefore the inequality is equivalent to: \[\frac{ab}{c(b+c)}+\frac{ac}{b(a+b)}+\frac{bc}{a(a+c)}=\frac{b}{a}+\frac{a}{c}+\frac{c}{b}-\frac{a}{b+c}-\frac{b}{a+c}-\frac{c}{a+b}\geqslant\frac{3}{2}\]
+  Let us try to pull off the same trick as in \hyperlink{Rearrangement Inequalities-3}{\textbf{\textcolor{black}{No. 3.}}}, but this time we ourselves bound it from below by a \hyperlink{Symmetrical Inequality}{symmetric} value.
+
+  Note that the order of \(\frac{ab}{c}, \frac{ac}{b}, \frac{bc}{a}\) coincides with the order of \(a+b, a+c, b+c\) (for example, \(\frac{ab}{c}\geqslant\frac{ac}{b}\Leftrightarrow b\geqslant c\Leftrightarrow a+b\geqslant a+c\)), that is, it is opposite to the order of \(\frac{1}{a+b}, \frac{1}{a+c}, \frac{1}{b+c}\), so we can bound from below using the \hyperlink{Reverse Sum}{reversed sum}: \[\frac{ab}{c(b+c)}+\frac{ac}{b(a+b)}+\frac{bc}{a(a+c)}\geqslant\frac{ab}{c(a+b)}+\frac{ac}{b(a+c)}+\frac{bc}{a(b+c)}\]
+  And by the substitution \[\left\{\begin{aligned}
+    x=ab \\
+    y=bc \\
+    z=ac
+  \end{aligned}\right.\] everything reduces to \hyperlink{Rearrangement Inequalities-4}{\textbf{Nesbitt's Inequality}}.
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Rearrangement Inequalities},title={Sources}]
+
+\end{document}

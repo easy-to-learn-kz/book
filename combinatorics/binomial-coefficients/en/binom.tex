@@ -1,0 +1,458 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{The Binomial Theorem and Binomial Coefficients}{Galberg Yaroslav, Kim Denis}
+
+\begin{quote}[M. A. Bulgakov, \enquote{The Master and Margarita}]
+    Newton's binomial, indeed! He'll die in nine months, next February, of liver cancer, in the clinic of the First Moscow State University, in ward four.
+\end{quote}
+
+% TODO picture (TG 8685)
+% \begin{center}
+%     \LARGE A picture should go here
+% \end{center}
+
+In this article we will talk about some properties of \hyperlink{Binomial Coefficient}{combinations without repetition}, as well as about the \textit{binomial theorem}, an elegant formula from the world of combinatorics that is nevertheless closely tied to algebra.
+
+\begin{theorem}{binom-reminder}{Reminder}
+The number of combinations of \(n\) elements taken \(k\) at a time (i.e. the number of selections of \(k\) elements where order does not matter) is called the \textbf{binomial coefficient} \(n\) choose \(k\), and it equals: \[_{n}C_{k}=C(n,k)=C_{n}^{k}=\binom{n}{k}=\frac{n!}{(n-k)! \cdot k!}\]
+\end{theorem}
+
+First, let us figure out what the \textbf{binomial theorem} (Newton's binomial) is and what these \textit{\enquote{coefficients}} of it are.
+A \textbf{binomial} is an algebraic expression with two terms. But why is it named after Newton?
+Since ancient times many great mathematicians tried to find a formula for the expansion of \((a+b)^{n}\), but this problem gave way only to \textbf{\textit{Newton}} in the 17th century.
+After many long hours of work and computation he did manage to find and prove the formula.
+We will deal with this formula a little later; for now, let us prepare for it with the following examples.
+
+\medskip
+
+This brings us smoothly to \textbf{binomial coefficients}. Looking ahead, let us say that binomial coefficients are so called because they appear in the expansion of Newton's
+binomial. Now let us move on to their properties. Many properties of binomial coefficients usually have two proofs. One of them is algebraic. For it you just need to know the formulas
+for the coefficients and be able to expand brackets. The other way is combinatorial. It consists in coming up with a problem in which there are two ways to count the answer.
+One of them will be the left-hand side of the identity, and the other the right-hand side. In the proofs we will more often use the second way, since it shows more clearly what
+all these formulas are for.
+
+\bigskip
+
+\textbf{Property 1.}  \(\binom{n}{k} = \binom{n}{n-k}\)
+
+\medskip
+
+\textbf{Proof 1.} Recall the definition of binomial coefficients. The number of ways to choose \(k\) people out of \(n\) is \(\binom{n}{k}\).
+But this is the same as the number of ways to choose the \(n-k\) remaining people, which is exactly \(\binom{n}{n-k}\).
+
+\medskip
+
+\textbf{Proof 2.} Recall the formula for binomial coefficients. Then note that:
+
+\begin{center}
+  \(\binom{n}{k} = \frac{n!}{(n-k)!k!} = \frac{n!}{k!(n-k)!} = \binom{n}{n-k}\)
+\end{center}
+
+\medskip
+
+\textbf{Property 2.}  \(\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}\)
+
+\medskip
+
+\textbf{Proof.} Suppose we need to choose \(k\) people out of \(n\). We know that the number of ways to do this is \(\binom{n}{k}\). Let us try to count the number of ways differently.
+Suppose we have a \guillemotleft{}special\guillemotright{} person. For convenience, let us call him Yarik. Now split all the ways into two types:
+\begin{enumerate}
+  \item Those in which Yarik is chosen
+  \item Those in which Yarik is not chosen
+\end{enumerate}
+Now let us count the ways of each type separately. In the first case we must choose Yarik. Then it remains to choose \(k-1\) more people from the remaining \(n-1\). And that is exactly \(\binom{n-1}{k-1}\).
+In the second case, on the contrary, we may not take Yarik, so we need to choose \(k\) people from the \(n-1\) people other than Yarik. And that, in turn, is exactly \(\binom{n-1}{k}\). Now, having counted both cases, it remains
+only to find the sum, which will equal the total number of ways to choose \(k\) people out of \(n\).
+
+\bigskip
+
+\textbf{Property 3.}  \(\binom{n}{0} + \binom{n}{1} + ... + \binom{n}{n} = 2^n\)
+
+\medskip
+
+\textbf{Proof.} Suppose we have \(n\) people. Suppose we want to choose some of these people. If we want to choose 0 people, there are \(\binom{n}{0}\)
+ways. If we want to choose 1 person, there are \(\binom{n}{1}\) ways. And so on. That is, if we want to choose some number of people out of \(n\) people, this can be done in
+\(\binom{n}{0} + \binom{n}{1} + ... + \binom{n}{n}\) ways. On the other hand, all the people are independent of each other. Each person we can either choose or not choose for our
+group. Then, by the multiplication principle, the number of ways to make the choice is \(2^n\).
+
+\bigskip
+
+We have considered the main properties of binomial coefficients, as well as the main ideas of their proofs. Therefore, in the following problems, you, the readers, are advised
+to test yourselves first and try to solve the problem, and only then read the solution.
+
+\bigskip
+
+\example
+
+\medskip
+
+\hspace{2mm}Prove that the identity holds:
+\begin{center}
+  \(0 \cdot \binom{n}{0} + 1 \cdot \binom{n}{1} + ... + n \cdot \binom{n}{n} = n \cdot 2^{n-1}\)
+\end{center}
+
+\medskip
+
+\textbf{Solution.} Suppose we have \(n\) people. Consider all possible ways to choose some of the people, and count the total number of people in all the chosen groups.
+If we chose \(k\) people out of \(n\), then the total number of people over all these ways is \(k \cdot \binom{n}{k}\), since each individual choice has \(k\) people in the group,
+and there are \(\binom{n}{k}\) groups in total. And since \(k\) takes every value from 0 to \(n\), the total number of people is exactly the left-hand side of the identity.
+Now let us count our people another way. Consider each person separately. We show that he enters our sum exactly \(2^{n-1}\) times.
+Besides this one person, we need to choose some number of people from the \(n-1\) remaining. Note that this is very similar to the \textbf{third property}. By this property
+there are \(2^{n-1}\) such selections in total. And since there are \(n\) people in total, the overall count is \(n \cdot 2^{n-1}\).
+
+\bigskip
+
+\example
+
+\medskip
+
+\hspace{2mm}Prove that the identity holds:
+\begin{center}
+  \(\binom{n}{k} \cdot \binom{n-k}{m-k} = \binom{n}{m} \cdot \binom{m}{k}\)
+\end{center}
+
+\medskip
+
+\textbf{Solution.} Suppose we have a group of \(n\) people from which we need to choose two subgroups so that the total number of people in them is \(m\). Now consider two ways of counting:
+\begin{enumerate}
+  \item Choose \(k\) people for the first subgroup, and then from the remaining \(n-k\) people choose \(m-k\) for the second subgroup. This can be done in \(\binom{n}{k} \cdot \binom{n-k}{m-k}\) ways.
+  \item First choose the \(m\) people who will form both subgroups. Then from them choose the \(k\) people who will go into the first subgroup(clearly, the remaining \(m-k\) go into the second subgroup).
+  This can be done in \(\binom{n}{m} \cdot \binom{m}{k}\) ways. The identity is proved.
+\end{enumerate}
+
+\bigskip
+
+\sect{Understanding the formula in more detail}
+
+\hypertarget{Binomial Theorem}{}Let us return to the formula that Newton found:
+
+\medskip
+
+\begin{center}
+  \((a+b)^n = \displaystyle \sum_{k=0}^{n} \textstyle \binom{n}{k}a^{n-k}b^k = \displaystyle \sum_{k=0}^{n}\mathrm{C}_n^ka^{n-k}b^k\)
+\end{center}
+
+\begin{center}
+  \((a-b)^n = \binom{n}{0}a^n - \binom{n}{1}a^{n-1}b + ... +(-1)^{n-1}\binom{n}{n-1}ab^{n-1} + (-1)^n\binom{n}{n}b^n\)
+\end{center}
+The only difference between these two formulas is that in the expansion of the difference the terms alternate between plus and minus signs.
+
+% Picture from Galberg's original (Fig. 2), restored at Kuanysh's request (T569-T584).
+% Source: Wikimedia Commons, File:Binomio_al_cubo.svg, author Drini, public domain.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{binom_cube.png}
+    \caption{The binomial theorem for \(n=3\)}
+\end{figure}
+
+Now let us figure out why the formula has exactly this form.
+The following reasoning applies equally to both the sum and the difference.\\
+So, consider the expression \((a + b)^n\). It means that we multiply \(n\) identical brackets:
+
+\begin{center}
+  \(\underbrace{(a + b) \cdot (a + b)\cdot ... \cdot (a + b)}_{n}\)
+\end{center}
+
+When the brackets are expanded, each term in the resulting sum arises from choosing one term from each bracket -- either \(a\) or \(b\). For example, if out of three brackets we choose \(a\) from the first and the third,
+and \(b\) from the second, then the term \(a^2b\) appears in the product.\\
+\textbf{Generalizing:} each term in the expansion has the form \(a^k b^{n-k}\), where \(k\) is the number of brackets from which we chose \(a\), and \(n - k\) are the remaining ones, where we chose \(b\). Now fix some
+value of \(k\). How many ways are there to choose the \(k\) brackets out of \(n\) in which we take \(a\)? Exactly \(\binom{n}{k}\) -- by the definition of combinations. Thus, the coefficient of \(a^k b^{n-k}\) equals \(\binom{n}{k}\),
+because that is how many different combinations lead to this term when the brackets are expanded.
+
+\bigskip
+
+\example
+
+\medskip
+
+\hspace{2mm}Expand the expression:
+\begin{center}
+  \((a-b)^7\)
+\end{center}
+
+\medskip
+
+\textbf{Solution.} We use the binomial theorem. Then:
+
+\begin{center}
+  \((a-b)^7 = \binom{7}{0}a^7 - \binom{7}{1}a^6b + \binom{7}{2}a^5b^2 - \binom{7}{3}a^4b^3 + \binom{7}{4}a^3b^4 - \binom{7}{5}a^2b^5 + \binom{7}{6}ab^6 - \binom{7}{7}b^7\)
+\end{center}
+
+It remains to recall that \(\binom{n}{k} = \frac{n!}{k!(n-k)!}\). Then:
+
+\begin{center}
+  \((a-b)^7 = a^7 - 7a^6b + 21a^5b^2 - 35a^4b^3 + 35a^3b^4 - 21a^2b^5 + 7ab^6 - b^7\)
+\end{center}
+
+\medskip
+
+\example
+
+\medskip
+
+\hspace{2mm}Find the coefficient of \(x^0\) in the expansion of:
+\begin{center}
+  \((x^2+\frac{1}{x})^9\)
+\end{center}
+
+\medskip
+
+\textbf{Solution.} Note that \((x^2 + \frac{1}{x})^9 = (x^2+ x^{-1})^9\). Then, for \(x\) to be in the zeroth power, we must use \(x^{-1}\) in the product twice as many times as \(x^2\).
+That is, \(x^2\) three times and \(x^{-1}\) six times. Then, by the binomial theorem, the coefficient we need equals the coefficient of the seventh term of the expansion (\(k=6\) in the binomial formula), that is, \(\binom{9}{6} = \binom{9}{3} = 84\).
+
+\problems
+
+\medskip
+
+\begin{problem}
+    Prove that \(k \cdot \binom{n}{k} = n \cdot \binom{n-1}{k-1}\)
+\end{problem}
+
+\medskip
+
+\begin{problem}[problems.ru 60412]
+    Compute \(2^0\cdot \binom{n}{0} + 2^1 \cdot \binom{n}{1} + ... + 2^n \cdot \binom{n}{n}\)
+\end{problem}
+
+\medskip
+
+\begin{problem}[problems.ru 60414]
+    Prove that \(\binom{n-1}{k-1} \cdot \binom{n}{k+1} \cdot \binom{n+1}{k} = \binom{n-1}{k} \cdot \binom{n+1}{k+1} \cdot \binom{n}{k-1}\)
+\end{problem}
+
+\medskip
+
+\begin{problem}[problems.ru 60416]
+    In the binomial expansion of \((x+y)^n\), the second term equals 240, the third 720, and the fourth 1080. Find \(x,y,n\).
+\end{problem}
+
+\medskip
+
+\begin{problem}[problems.ru 60413]
+    Prove that \(\binom{2n}{n} = \binom{n}{0}^2 + \binom{n}{1}^2 + ... + \binom{n}{n}^2\)
+\end{problem}
+
+\medskip
+
+\begin{problem}[Kazakhstan MO, regional round 2022/10/4]
+    There are \(n\) black points marked on a line. Arman chooses some of them
+    (at least one, possibly all) and erases the rest. He colors the leftmost of the remaining points
+    red, and colors each of the other non-erased points (if there are any)
+    either blue or green. Arman calculated that he can do this in 3280
+    different ways. How many black points were originally marked on the line?
+\end{problem}
+
+\medskip
+
+\begin{problem}
+    Compute \((-1)^0 \cdot \binom{n}{0}^2 + (-1)^1 \cdot \binom{n}{1}^2 + ... + (-1)^n \cdot \binom{n}{n}^2\)
+\end{problem}
+
+\medskip
+
+\begin{problem}
+    \textbf{Bernoulli's inequality:}
+
+    Prove that for any \(x \geq 0, n \in \mathbb{N}\):
+
+    \begin{center}
+        \((1+x)^n \geq 1+nx\)
+    \end{center}
+\end{problem}
+
+\medskip
+
+\begin{problem}[problems.ru 61477]
+    Find the first 1000 digits after the decimal point of the number \((4 + \sqrt{15})^{2022}\).
+\end{problem}
+
+\Square
+
+\solutions
+
+\medskip
+
+\begin{solution}
+    Write out the binomial coefficients using their formula:
+
+    \begin{center}
+        \(k \cdot \binom{n}{k} = k \cdot \frac{n!}{k!(n-k)!} = k \cdot \frac{n(n-1)!}{k(k-1)!(n-k)!} =
+        n \cdot \frac{(n-1)!}{(k-1)!((n-1)-(k-1))!} = n \cdot \binom{n-1}{k-1}\)
+    \end{center}
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Note that this sum strongly resembles a binomial expansion. Once we have noticed this,
+    it only remains to pick \(a\) and \(b\). One can also notice that all the terms of the form \(a^kb^{n-k}\) are powers of two.
+    Consider the following binomial:
+    \begin{center}
+        \((2+1)^n = 1^n \binom{n}{0} + 1^{n-1} 2^1 \binom{n}{1} + ... + 2^n \binom{n}{n} =
+        \binom{n}{0} + 2^1 \binom{n}{1} + ... + 2^n \binom{n}{n} = 3^n\)
+    \end{center}
+
+    It is easy to see that our example is correct, which means the whole sum equals \(3^n\)
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Write out the formulas for the binomial coefficients. Then:
+
+    \begin{center}
+        \(\binom{n-1}{k-1} \cdot \binom{n}{k+1} \cdot \binom{n+1}{k} =
+        \frac{(n-1)!}{(k-1)!(n-k)!} \cdot \frac{n!}{(k+1)!(n-k-1)!} \cdot \frac{(n+1)!}{k!(n-k+1)!} =\)\\[8pt]
+        \(\frac{(n-1)!}{k!(n-k-1)!} \cdot \frac{n!}{(k-1)!(n-k+1)!} \cdot \frac{(n+1)!}{(k+1)!(n-k)!} =
+        \binom{n-1}{k} \cdot \binom{n+1}{k+1} \cdot \binom{n}{k-1}\)
+    \end{center}
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Write out these terms. Then:
+
+    \begin{center}
+        \(\binom{n}{1}x^{n-1}y = 240 = nx^{n-1}y\)\\[8pt]
+        \(\binom{n}{2}x^{n-2}y^{2} = 720 = \frac{n(n-1)x^{n-2}y^{2}}{2} \implies n(n-1)x^{n-2}y^{2} = 1440\)\\[8pt]
+        \(\binom{n}{3}x^{n-3}y^{3} = 1080 = \frac{n(n-1)(n-2)x^{n-3}y^{3}}{6} \implies n(n-1)(n-2)x^{n-3}y^{3} = 6480\)
+    \end{center}
+
+    Divide the second equation by the first, and the third by the second, and set \(t = \frac{y}{x}\). We get
+
+    \begin{center}
+        \((n-1)t = \frac{1440}{240} = 6, \quad (n-2)t = \frac{6480}{1440} = 4.5\)
+    \end{center}
+
+    Subtracting, we find \(t = 1.5\), whence \(n-1 = 4\), that is, \(n = 5\). Substitute into the first equation: \(5x^4 \cdot 1.5x = 240\), that is, \(x^5 = 32\), \(x = 2\) and \(y = tx = 3\).
+
+    \medskip
+
+    A simple check easily confirms that the triple \(x = 2, y = 3, n = 5\) works.
+\end{solution}
+
+
+\begin{solution}
+    Suppose we have a group of \(2n\) people with equally many boys and girls. Then the number of ways to choose \(n\)
+    people from the group is \(\binom{2n}{n}\). Now let us count this number another way. Let us first choose \(k\) boys, and
+    then \(n-k\) girls. This can be done in \(\binom{n}{k} \cdot \binom{n}{n-k} = \binom{n}{k}^2\) ways for any \(k\) from \(0\) to \(n\).
+    Then the number we need equals:
+
+    \begin{center}
+        \(\binom{2n}{n} = \binom{n}{0}^2 + \binom{n}{1}^2 + ... + \binom{n}{n}^2\)
+    \end{center}
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Suppose Arman kept \(k\) points. The number of ways to do this is \(\binom{n}{k}\). Next, Arman colors all the points except the
+    leftmost one in one of two colors. The number of ways to do this is \(2^{k-1}\). \\Then for each \(k\) the number of options is \(2^{k-1}\binom{n}{k}\).
+    So the total sum is:
+
+    \begin{center}
+        \(2^0 \cdot \binom{n}{1} + 2^1 \cdot \binom{n}{2} + ... + 2^{n-1} \cdot \binom{n}{n}\)
+    \end{center}
+
+    Note that if we multiply by 2 and add \(2^0 \cdot \binom{n}{0}\), we get the sum from \textbf{Problem 2}. Hence our sum equals:
+
+    \begin{center}
+        \(\frac{3^n- 2^0 \cdot \binom{n}{0}}{2} = 3280 \implies 3^n = 6561 = 3^8 \implies n=8\)
+    \end{center}
+
+    This means that there were originally 8 black points.
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Consider the binomial expansions of \((1-x)^n\) and \((1+x)^n\). Now multiply them and try to compute the coefficient
+    of \(x^n\). To get this power, we must multiply \(x^k\) from the first expansion and \(x^{n-k}\) from the second expansion.
+    By the binomial theorem, the coefficients of these monomials are \((-1)^k\binom{n}{k}\) and \(\binom{n}{n-k} \implies\) the coefficient of \(x^n\)
+    equals \((-1)^k\binom{n}{k}\binom{n}{n-k} = (-1)^k\binom{n}{k}^2\) for every \(0 \leq k \leq n\). So the final coefficient of \(x^n\) equals:
+
+    \begin{center}
+        \((-1)^0\binom{n}{0}^2 + (-1)^1\binom{n}{1}^2 + ... + (-1)^n\binom{n}{n}^2\)
+    \end{center}
+
+    Now let us compute this coefficient another way. Note that \((1-x)^n(1+x)^n = (1-x^2)^n\). Now consider two cases:
+
+    \medskip
+
+    If \(2 \nmid n\):
+
+    \smallskip
+
+    Since every \(x\) enters \(1-x^2\) in an even power, in the binomial expansion \(x\) will everywhere
+    be in an even power. So the coefficient of \(x^n\) is 0.
+
+    \smallskip
+
+    If \(2 \mid n\):
+
+    \smallskip
+
+    Let \(n=2k\). Then in the binomial \((1-x^2)^{2k}\) we need to choose \(x^2\)  in \(k\) brackets to get the power \(n\). This can
+    be done in \(\binom{2k}{k}\) ways, and since in the binomial the coefficient of \(x^2\) is initially \(-1\), the final coefficient
+    is \((-1)^k\binom{2k}{k}\).
+
+    \medskip
+
+    Hence the answer:
+
+    \smallskip
+
+    If \(n\) is \textbf{even}, the answer is \((-1)^k\binom{2k}{k}\).
+
+    \smallskip
+
+    If \(n\) is \textbf{odd}, the answer is 0.
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Expand \((1+x)^n\) by the binomial theorem:
+
+    \begin{center}
+        \((1+x)^n = \binom{n}{0} + \binom{n}{1}x + ... + \binom{n}{n}x^n = 1 + nx + \binom{n}{2}x^2 + ... + \binom{n}{n}x^n\)
+    \end{center}
+
+    Note that \(\binom{n}{2}x^2 + ... + \binom{n}{n}x^n \geq 0\), since \(x \geq 0\) and all the binomial coefficients are
+    natural numbers. Then \((1+x)^n \geq 1 + nx + 0 = 1 + nx\).
+\end{solution}
+
+\medskip
+
+\begin{solution}
+    Note that \((4+\sqrt{15})^{2022} = a + b\sqrt{15}\), where \(a\), \(b\) are integers. Similarly, \((4-\sqrt{15})^{2022} = a - b\sqrt{15}\).
+    Therefore,
+
+    \begin{center}
+        \((4+\sqrt{15})^{2022} + (4-\sqrt{15})^{2022} = 2a\),
+    \end{center}
+
+    which is an integer. It remains to note that \((4-\sqrt{15})^{2022}\) is extremely small. For example, \((4-\sqrt{15})^{2022} < (0.1)^{1000}\)(easy to check; left to the reader).
+    This means that this number has more than 1000 zeros after the decimal point:
+
+    \begin{center}
+        \((4-\sqrt{15})^{2022} = 0.\underbrace{000...000}_{1000}...\)
+    \end{center}
+
+    Then at least the first 1000 digits after the decimal point of \((4+\sqrt{15})^{2022}\) are 9, so that the sum is an integer.
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Binomial Coefficients},title={Sources}]
+
+\end{document}

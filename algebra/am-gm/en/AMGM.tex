@@ -1,0 +1,237 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{document}
+
+\chap{Inequalities of Means}{Ualikhan Alnur}
+\begin{quote}
+A fair \textbf{inequality} exists only in mathematics
+\end{quote}
+
+To begin with, it is worth mentioning that these inequalities may appear under different names, such as the Cauchy inequality, AM-GM or, as we say, the inequalities of means. They involve 4 expressions, each of which is some kind of mean: quadratic, arithmetic, geometric or harmonic. It is important to always remember that all these inequalities hold only for positive numbers.
+
+Now let us dive into the theory and understand how they work. 
+
+\begin{center}
+    \hypertarget{Cauchy Inequality}{\textbf{Inequalities of Means}}    
+\end{center}
+
+For positive numbers \(a_1, a_2, \ldots, a_n\) the following inequalities hold:
+\[\begin{aligned} \sqrt{\frac{a_1^2 + a_2^2 + \ldots + a_n^2}{n}} &\geq \frac{a_1 + a_2 + \ldots + a_n}{n}\\ &\geq \sqrt[n]{a_1 a_2 \ldots a_n} \geq \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \ldots + \frac{1}{a_n}}\end{aligned}\]
+Here they are, from left to right: QM, AM, GM and HM respectively.
+The main inequality, as can be understood from the names shown earlier, is AM-GM.
+
+Let us move on to the proof:
+\[ \frac{a_1 + a_2 + \ldots + a_n}{n} \geq \sqrt[n]{a_1 a_2 \ldots a_n} \]
+\textbf{Proof of AM-GM:}
+
+WLOG let \(a_1\leq a_2\leq\cdots\leq a_n\). It follows that:
+\[ a_1 \leq \frac{a_1 + a_2 + \ldots + a_n}{n} \leq a_n\]
+We use proof by induction:
+
+For the case \(n=1\), \(\text{GM}=a_1=\text{AM}\), so the inequality is true. For \(n=2\), since \(\left(\sqrt{a}-\sqrt{b}\right)^2\geq 0\), we have \[a-2\sqrt{ab}+b\geq 0\,,\]\[\frac{a+b}{2}\geq \sqrt{ab}\,.\]
+Hence the GM-AM inequality is also true for \(n=2\).
+
+
+Suppose the inequality is true for \(n=k\); let us prove it for \(n=k+1\):
+\[\text{AM}=\frac{a_1+a_2+\cdots+a_{k+1}}{k+1}\,,\]\[\left(k+1\right)\text{AM}=a_1+a_2+\cdots+a_{k+1}\,,\]\[k\text{AM}=a_1+a_2+\cdots+a_{k+1}-\text{AM}=a_2+a_3+\cdots+a_k+\left(a_1+a_{k+1}-\text{AM}\right)\,,\]\[\text{AM}=\frac{a_2+a_3+\cdots+a_k+\left(a_1+a_{k+1}-\text{AM}\right)}{k}\,.\]
+
+By induction it follows that \[\frac{a_2+a_3+\cdots+a_k+\left(a_1+a_{k+1}-\text{AM}\right)}{k}\geq \sqrt[k]{a_2a_3\cdots a_k\left(a_1+a_{k+1}-\text{AM}\right)}\,.\]
+
+Now we need to prove a lemma to complete the induction. Recall that \(a_1\leq\text{AM}\leq a_{k+1}\), which gives us \[\left(\text{AM}-a_1\right)\left(a_{k+1}-\text{AM}\right)\geq 0\,.\]
+
+Hence, \[\text{AM}\left(a_1+a_{k+1}-\text{AM}\right)-a_1a_{k+1}\geq0\,,\]\[a_1+a_{k+1}-\text{AM}\geq\frac{a_1a_{k+1}}{\text{AM}}\,.\]
+
+Then, substituting this, we get \[\begin{aligned}\text{AM}&\geq \sqrt[k]{a_2a_3\cdots a_k\left(a_1+a_{k+1}-\text{AM}\right)}\\ &\geq \sqrt[k]{a_2a_3\cdots a_k\cdot \frac{a_1a_{k+1}}{\text{AM}}}=\sqrt[k]{\frac{a_1a_2\cdots a_{k+1}}{\text{AM}}}\,,\end{aligned}\]
+
+\[\text{AM}^k\geq\frac{a_1a_2\cdots a_{k+1}}{\text{AM}}\,,\]\[\text{AM}=\frac{a_1+a_2+\cdots+a_{k+1}}{k+1}\geq \sqrt[k+1]{a_1a_2\cdots a_{k+1}}\,.\]
+
+By mathematical induction, the statement is true for \(n=k+1\), since it was true for \(n=k\), and it was true starting from \(n=1\) and \(n=2\); so we can conclude that this statement is true for all \(n\in\mathbb{Z}^+\).
+
+
+\textbf{Proof of QM-AM:} 
+
+Base of induction \((n=2)\): \[\sqrt{\frac{x^2 + y^2}{2}} \geq \frac{x+y}{2} \Rightarrow 2(x^2 +y^2) \geq (x+y)^2\]
+Which is true.
+
+Suppose it is true for \(n = k\); let us prove it for \(n=k+1\):
+
+\[ \sqrt{\frac{a_1^2 + a_2^2 + \ldots + a_{n+1}^2}{n+1}} \geq \frac{a_1 + \ldots + a_{n+1}}{n+1} \Rightarrow \]
+\[ \Rightarrow (n+1)(a_1^2 + a_2^2 + \ldots + a_{n+1}^2)\geq (a_1 + \ldots + a_{n+1})^2\]
+\[\begin{aligned} (n+1)(a_1^2 + a_2^2 + \ldots + a_{n+1}^2) &= n(a_1^2 + a_2^2 + \ldots + a_n^2) + (a_1^2 + a_2^2 + \ldots + a_n^2)\\ &\quad + (n+1)a_{n+1}^2 \geq \end{aligned}\]
+\[ \geq (a_1 + a_2 + \ldots + a_n)^2 + 2(a_1 + a_2 + \ldots + a_n)a_{n+1} + a_{n+1}^2 = (a_1 + a_2 + \ldots + a_{n+1})^2\]
+
+As required.
+
+\textbf{Proof of GM-HM:} 
+
+\[\frac{a_1 + a_2 + \ldots + a_n}{n} \geq \sqrt[n]{a_1 a_2 \ldots a_{n}}\]
+Replace \(a_i\) with \(\frac{1}{x_i}\):
+\[\frac{\frac{1}{x_1} + \frac{1}{x_2} + \ldots + \frac{1}{x_n}}{n} \geq \sqrt[n]{\frac{1}{x_1} \cdot \frac{1}{x_2} \cdot \ldots \cdot \frac{1}{x_n}}\]
+Inverting the fractions, we get:
+\[\sqrt[n]{x_1 x_2 \ldots x_n} \geq \frac{n}{\frac{1}{x_1} + \frac{1}{x_2} + \ldots + \frac{1}{x_n}}\]
+
+As required.
+
+
+\example
+
+For any positive real numbers \(a, b, c\) prove the inequality \[a^2 + b^2 + c^2 \geq ab + bc + ac\]
+
+\textbf{Proof: } 
+
+By AM-GM, \[ a^2 + b^2 + c^2 = \frac{a^2 + b^2}{2} + \frac{a^2 + c^2}{2} + \frac{b^2 + c^2}{2} \geq ab + bc + ac\]  
+
+\example
+
+For any positive real numbers \(a, b, c\) prove the inequality \[ (a+b)(b+c)(a+c) \geq 8abc \]
+
+\textbf{Proof: } 
+
+By AM-GM, \[(a+b)(b+c)(a+c) = 8 \cdot \frac{a+b}{2} \cdot \frac{b+c}{2} \cdot \frac{a+c}{2} \geq 8 \cdot \sqrt{ab} \cdot \sqrt{bc} \cdot \sqrt{ac} = 8abc\] 
+
+\example
+
+For any positive real numbers \(a, b, c\) prove the inequality \[\frac{a}{b} + \frac{b}{c} + \frac{c}{a} \geq 3\]
+
+\textbf{Proof: } 
+
+By AM-GM, \[\frac{a}{b} + \frac{b}{c} + \frac{c}{a} \geq 3 \sqrt[3]{\frac{a}{b} \cdot \frac{b}{c} \cdot \frac{c}{a}} = 3\]
+
+\needspace{8\baselineskip}
+\problems
+
+\begin{problem}[Nesbitt's Inequality]
+For any positive real numbers \(a, b, c\) prove the inequality \[ \frac{a}{b+c} + \frac{b}{a+c} + \frac{c}{a+b} \geq \frac{3}{2}\]
+\end{problem}
+
+\begin{problem}
+For any positive real numbers \(x, y\) prove the inequality \[ \frac{x}{x^4 + y^2} + \frac{y}{x^2 + y^4} \leq \frac{1}{xy}\]
+\end{problem}
+
+\begin{note}
+Before solving the following problems, it is useful to know that sometimes it is better to make a substitution and simplify the inequality. For example, \textbf{(Careful, hint!)}, in the next problem one should replace \(ab + bc + ac\) with something, using the condition of the problem. The further problems will also require creativity.
+\end{note}
+
+\begin{problem}[All-Russian Olympiad, 2001-2002, 10.5]
+The sum of positive numbers \(a, b, c\) equals 3. Prove that \[ \sqrt{a} + \sqrt{b} + \sqrt{c} \geq ab + bc + ac\]
+\end{problem}
+
+\begin{problem}[Czech and Slovak, 2005]
+The product of positive numbers \(a, b, c\) equals 1. Prove that \[\frac{a}{(a+1)(b+1)}+\frac{b}{(b+1)(c+1)}+ \frac{c}{(c+1)(a+1)}\geq \frac{3}{4} \]
+\end{problem}
+
+\begin{problem}[IZhO, 2005, P4, Junior League]
+For any positive real numbers \(a, b, c\) prove the inequality \[\frac{c}{a+2b}+\frac{a}{b+2c}+\frac{b}{c+2a} \geq 1 \]
+\end{problem}
+
+\begin{problem}[JBMO, 2003]
+Let \(x, y, z > -1\). Prove that \[\frac{1+x^2}{1+y+z^2}+\frac{1+y^2}{1+z+x^2}+\frac{1+z^2}{1+x+y^2}\geq2\]
+\end{problem}
+
+\Square
+
+
+\begin{problem}[BMO, 2006]
+Let \(a,b,c > 0\) be positive real numbers. Prove that \[ \frac{1}{a(b+1)} + \frac{1}{b(c+1)} + \frac{1}{c(a+1)} \geq \frac{3}{1 + abc}\]
+\end{problem}
+
+\begin{problem}[Tuymaada Junior League 2016]
+Nonnegative numbers \(a,b \text{ and } c\) satisfy the condition \(a^2+b^2+c^2 \geq 3\). Prove the inequality \[(a+b+c)^3 \geq 9(ab+bc+ca)\]
+\end{problem}
+
+\begin{problem}[USAMO, 1997]
+Let \(a, b, c> 0\). Prove that \[\frac{1}{a^3+b^3+abc}+\frac{1}{b^3+c^3+abc}+\frac{1}{c^3+a^3+abc} \leq \frac{1}{abc}\]
+\end{problem}
+\Square
+
+\solutions
+
+\begin{solution}
+      \[ \frac{a}{b+c} + \frac{b}{a+c} + \frac{c}{a+b} + 3 = \frac{a+b+c}{b+c} + \frac{a+b+c}{a+c} + \frac{a+b+c}{a+b} = \]
+\[ = (a+b+c)(\frac{1}{b+c} + \frac{1}{a+c} + \frac{1}{a+b}) \geq (a+b+c)(\frac{9}{\frac{b+c}{1} + \frac{a+c}{1} + \frac{a+b}{1}}) = \frac{9}{2}\]
+Subtracting 3 from the first and the last expressions, we get the required inequality.
+\end{solution}
+
+\begin{solution} 
+      To begin with, by AM-GM, \(x^4+y^2 \geq 2x^2y\) and \(x^2 + y^4 \geq 2xy^2\). 
+
+Then:
+\[ \frac{x}{x^4 + y^2} + \frac{y}{x^2 + y^4} \leq \frac{x}{2x^2y} + \frac{y}{2xy^2} = \frac{1}{2xy} + \frac{1}{2xy}= \frac{1}{xy}\]
+\end{solution}
+
+\begin{solution}
+      From \(a+b+c = 3\) we have: \[(a+b+c)^2 = 9 \Rightarrow ab + bc+ ac = \frac{9 - a^2 - b^2 - c^2}{2}\]
+Substituting, we get:
+\[2\sqrt{a} + 2\sqrt{b} + 2\sqrt{c} + a^2 + b^2 + c^2 \geq 9 \Rightarrow\]
+\[\Rightarrow \frac{(\sqrt{a} + \sqrt{a} + a^2)}{3} + \frac{(\sqrt{b} + \sqrt{b} + b^2)}{3} + \frac{(\sqrt{c} + \sqrt{c} + c^2)}{3} \geq a + b + c = 3\]
+As required.
+\end{solution}
+
+\begin{solution}
+      Make the substitution \(a = \frac{x}{y}, b = \frac{y}{z}, c = \frac{z}{x}\):
+\[ \frac{a}{(a+1)(b+1)}+\frac{b}{(b+1)(c+1)}+ \frac{c}{(c+1)(a+1)} = \frac{xz}{(x+y)(y+z)}+ \] 
+\[ +\frac{xy}{(x+z)(y+z)}+\frac{yz}{(x+y)(x+z)} \geq \frac{3}{4}\]
+Multiply by \(4(x+y)(x+z)(y+z)\):
+\[4(xz(x+z) + xy(x+y) + yz(y+z)) \geq 3(x^2y + x^2z +y^2x + y^2z + z^2x +z^2y + 2xyz) \]
+\[ (x^2z + y^2z) + (x^2y + z^2y) + (y^2x + z^2x) \geq 6xyz\]
+The last one is true by AM-GM
+\end{solution}
+
+
+\begin{solution}
+ Let \(a + 2b = x, b+ 2c = y, c+ 2a = z\). Then it is easy to solve this system of linear equations for the “unknowns” \(a, b, c\).
+      \[a=\frac{4}{9}z+\frac{1}{9}x-\frac{2}{9}y,\] 
+      \[ b=\frac{4}{9}x+\frac{1}{9}y-\frac{2}{9}z,\] 
+      \[ c=\frac{4}{9}y+\frac{1}{9}z-\frac{2}{9}x\]
+Now the original inequality can be rewritten as:
+      \[\frac{4}{9}(\frac{y}{x}+\frac{z}{y}+\frac{x}{z})+\frac{1}{9}(\frac{z}{x}+\frac{x}{y}+\frac{y}{z})-3\cdot\frac{2}{9}\geq1\]
+The last inequality is true by the Cauchy inequality.
+\end{solution}
+
+\begin{solution}
+ We use the fact that \(2y \leq y^2 +1\):
+
+\[ \frac{1+x^2}{2(1+y+z^2)} \geq \frac{1+x^2}{(1+y^2) + 2(1+z^2)}\]
+
+Similarly for the other fractions; then make the substitution \(a = 1 + x^2, b = 1+y^2, c = 1 + z^2\), and we get:
+\[\frac{c}{a+2b}+\frac{a}{b+2c}+\frac{b}{c+2a} \geq 1 \]
+And this is true by the previous problem. 
+
+\textbf{Remark:} After the substitution, the numbers \(a,b,c\) are positive, so AM-GM can be applied
+\end{solution}
+
+\begin{solution}
+ \(\frac{1}{a(1+b)}+\frac{1}{b(1+c)}+\frac{1}{c(1+a)}\geq \frac{3}{1+abc} \Longleftrightarrow
+\)\allowbreak\((1+abc)\Bigg(\frac{1}{a(1+b)}+\frac{1}{b(1+c)}+\frac{1}{c(1+a)}\Bigg)\geq 3\Longleftrightarrow\)\allowbreak\(\frac{1+abc}{a(1+b)}+\frac{1+abc}{b(1+c)}+\frac{1+abc}{c(1+a)}\geq 3\) \(\Longleftrightarrow \frac{1+abc}{a(1+b)}+1+\frac{1+abc}{b(1+c)}+1+\frac{1+abc}{c(1+a)}+1\geq 6\Longleftrightarrow\)
+\(\Longleftrightarrow \frac{1+abc+a+ab}{a(1+b)}+\frac{1+abc+b+bc}{b(1+c)}+\frac{1+abc+c+ac}{c(1+a)}\geq 6\Longleftrightarrow\)\allowbreak\(\frac{1+a+ab(1+c)}{a(1+b)}+\frac{1+b+bc(1+a)}{b(1+c)}+\frac{1+c+ac(1+b)}{c(1+a)}\geq 6\Longleftrightarrow\)\allowbreak\(\frac{1+a}{a(1+b)}+\frac{ab(1+c)}{a(1+b)}+\frac{1+b}{b(1+c)}+\frac{bc(1+a)}{b(1+c)}+\frac{1+c}{c(1+a)}+\frac{ac(1+b)}{c(1+a)}\geq 6\Longleftrightarrow\)
+\(\Longleftrightarrow \frac{1+a}{a(1+b)}+\frac{b(1+c)}{(1+b)}+\frac{1+b}{b(1+c)}+\frac{c(1+a)}{(1+c)}+\frac{1+c}{c(1+a)}+\frac{a(1+b)}{(1+a)}\geq 6\Longleftrightarrow\)\allowbreak\(\frac{1+a}{a(1+b)}+\frac{b(1+c)}{(1+b)}+\frac{1+b}{b(1+c)}+\frac{c(1+a)}{(1+c)}+\frac{1+c}{c(1+a)}+\frac{a(1+b)}{(1+a)}\geq\)\allowbreak\(6\sqrt[6]{ \frac{1+a}{a(1+b)}\cdot\frac{b(1+c)}{(1+b)}\cdot\frac{1+b}{b(1+c)}\cdot\frac{c(1+a)}{(1+c)}\cdot\frac{1+c}{c(1+a)}\cdot\frac{a(1+b)}{(1+a)}}=6\)
+\end{solution}
+
+
+\begin{solution}
+ Replace \(a+b+c\) with \(\sqrt{(a+b+c)^2}\):
+\[(a+b+c)^3 =\sqrt{((a^2+b^2+c^2)+(ab+bc+ca)+(ab+bc+ca))^3} \geq\]
+\[\geq \sqrt{27(a^2+b^2+c^2)(ab+bc+ca)^2} \geq\]
+\[\geq \sqrt{81(ab+bc+ca)^2}= 9(ab+bc+ca)\]
+\end{solution}
+
+\begin{solution}
+ By AM-GM \(a^{2}+b^{2} \geq 2ab\), so \(a^{2}-ab+b^{2} \geq ab\) and \[a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2}) \geq ab(a+b)\]
+Hence, \[\frac{1}{a^{3}+b^{3}+abc} \leq \frac{1}{ab(a+b)+abc}=\frac{1}{ab(a+b+c)}=\frac{c}{abc(a+b+c)}\]
+Similarly for the other two fractions. Adding the three inequalities, we get:
+\[\frac{1}{a^{3}+b^{3}+abc}+\frac{1}{b^{3}+c^{3}+abc}+\frac{1}{c^{3}+a^{3}+abc} \leq \frac{a+b+c}{abc(a+b+c)}=\frac{1}{abc}\]
+Therefore, \(\frac{1}{a^{3}+b^{3}+abc}+\frac{1}{b^{3}+c^{3}+abc}+\frac{1}{c^{3}+a^{3}+abc} \leq \frac{1}{abc}\)
+\end{solution}
+
+\newpage
+
+\sect{Sources}
+
+\begin{enumerate}
+\item Inequalities Ozgur Kircak
+\item \href{https://artofproblemsolving.com/}{ArtofProblemSolving website}
+\end{enumerate}
+
+\end{document}

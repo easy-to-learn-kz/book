@@ -1,0 +1,417 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{filecontents*}{\jobname.bib}
+  @book{Induction-1,
+    author    = {Шень, Александр},
+    title     = {Математическая индукция},
+    edition   = {5},
+    publisher = {МЦНМО},
+    location  = {Москва},
+    date      = {2016},
+    pages     = {32},
+    isbn      = {978-5-4439-0654-6},
+    langid    = {russian},
+    keywords  = {Induction}
+  }
+\end{filecontents*}
+
+\addbibresource{Induction.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\hypertarget{Induction}{\chap{Induction in Number Theory}{Murat Timur}}
+
+\begin{quote}
+  How proving just one thing lets you prove everything.
+\end{quote}
+
+\EtoLcover{Induction-1-pixel.png}
+
+To understand what \textbf{induction} is, let us consider the \textit{domino principle}:
+
+If you stand dominoes on edge one after another and push the very first one, it will fall and hit the second, that one will knock over the third, and so on until all the dominoes fall.
+
+Now let us think about what the \textit{domino principle} needs in order to work:
+\begin{enumerate}
+  \item The first domino must fall (in induction this is called the \hypertarget{Base}{\textbf{base case}})
+  \item Each domino must hit the next one (the \hypertarget{Step}{\textbf{inductive step}})
+\end{enumerate}
+Let us look at induction in a couple of examples:
+
+
+\example
+
+\hspace{2mm} Let us prove that the sum of the first \(n\) odd numbers is a square: \[1+3+5+\ldots+(2n-1)=n^{2}\]
+
+Let us prove that the first domino falls (\hyperlink{Base}{\textbf{base case}}): \(n=1:\,1=1^2\) -- true
+
+Let us prove that each domino hits the next one (\hyperlink{Step}{\textbf{inductive step}}):
+
+Suppose that everything works for \(n=k\), that is, \[1+3+5+\ldots+(2k-1)=k^2\]
+Using this, let us prove that for \(n=k+1\): \[1+3+5+\ldots+(2k+1)=(k+1)^{2}\]
+
+\begin{wrapfigure}{r}{0.2\textwidth}
+  \centering
+  \vspace{-2em}
+  \includegraphics[width=0.2\textwidth]{Induction-2.png}
+\end{wrapfigure}
+
+Note that the left-hand sides of the last two equalities are very similar and differ only in that the second one contains \[(2k+1)\] By the \textbf{induction hypothesis} we know that the sum of the numbers without the last term equals \(k^{2}\). Substituting, we get: \[\underbrace{(1+3+5+\ldots+(2k-1))}_{k^{2}}+(2k+1)=(k+1)^2\]
+\[k^2+2k+1=(k+1)^2\]
+
+
+\hypertarget{Induction-2}{\example}
+
+\hspace{2mm} Now let us prove one of the \hyperlink{Algebraic Identitites}{algebraic identities}, namely the difference of \(n\)th powers: \[a^{n}-b^{n}=(a-b)(a^{n-1}+a^{n-2}b+\ldots+ab^{n-2}+b^{n-1})\] or, equivalently, \[\frac{a^{n}-b^{n}}{a-b}=a^{n-1}+a^{n-2}b+\ldots+ab^{n-2}+b^{n-1}\]
+
+\hyperlink{Base}{\textbf{Base case:}} \(n=2:\,\frac{a^2-b^2}{a-b}=a^{1}+b^{1}\) -- true
+
+\hyperlink{Base}{\textbf{Inductive step:}}
+
+We assume: \[n=k:\,\frac{a^{k}-b^{k}}{a-b}=a^{k-1}+a^{k-2}b+\ldots+ab^{k-2}+b^{k-1}\]
+and prove that \[n=k+1:\,\frac{a^{k+1}-b^{k+1}}{a-b}=a^{k}+a^{k-1}b+\ldots+ab^{k-1}+b^{k}\]
+Note that if we forget about \(b^{k}\) for a moment, the right-hand sides of the two expressions above become very similar, except that in the second one the power of \(a\) in each term is \(1\) greater than in the first, so it is a good idea to factor out \(a\): \[\frac{a^{k+1}-b^{k+1}}{a-b}=a(a^{k-1}+a^{k-2}b+\ldots+ab^{k-2}+b^{k-1})+b^{k}\]
+\[\frac{a^{k+1}-b^{k+1}}{a-b}=a\left(\frac{a^{k}-b^{k}}{a-b}\right)+b^{k}=\frac{a^{k+1}-ab^{k}+(a-b)b^{k}}{a-b}=\frac{a^{k+1}-b^{k+1}}{a-b}\]
+
+
+\example
+
+\begin{center}
+  \includegraphics[width=0.75\textwidth]{Induction-3.png}
+\end{center}
+
+\hspace{2mm} Now let us take a break from formulas. Imagine \(n\) cities and some number of two-way roads, each connecting \(2\) cities.
+
+\begin{fact}
+  In mathematics this is called a \hyperlink{Graph}{graph}; the cities are called the \textit{vertices} of the graph, and the roads are its \textit{edges}.
+\end{fact}
+
+You are an architect and need to build roads so that there is exactly one road between any two cities. How many roads will you need to build?
+
+Let us prove that the number of roads is given by the formula \(\frac{n(n-1)}{2}\), where \(n\) is the number of cities.
+
+\hyperlink{Base}{\textbf{Base case:}} \(n=2:\frac{2(2-1)}{2}=1\)
+
+To connect \(2\) cities, one road is needed.
+
+\hyperlink{Step}{\textbf{Inductive step:}} For \(n=k\) the number of roads is: \[\frac{k(k-1)}{2}\]
+
+Let us prove that for \(n=k+1\) the number of roads that need to be built is: \[\frac{(k+1)k}{2}\]
+
+
+Temporarily forget about the new city; then again there is a road between any two cities, i.e., there are \(\frac{k(k-1)}{2}\) of them. Now suddenly remember the city we forgot at the beginning: it must have a road to every other city. So \(k\) more roads are added, since that is exactly how many roads are needed to connect this city with the others, and we get: \[\frac{k(k-1)}{2}+k=\frac{k^2-k+2k}{2}=\frac{k^2+k}{2}=\frac{(k+1)k}{2}\]
+
+Thus we have proved the formula for the number of edges of a \textbf{complete graph}.
+
+\begin{note}
+  A \textbf{complete graph/clique} is a graph in which every pair of distinct vertices (cities) is joined by an edge (road).
+\end{note}
+
+\problems
+
+\begin{problem}[Shen, No.~9]
+  Prove that \[1+2+3+\ldots+n=\frac{n(n+1)}{2}\]
+\end{problem}
+
+\begin{problem}
+  Prove one of the algebraic identities: \[a^{2n-1}+b^{2n-1}=(a+b)(a^{2n-2}-a^{2n-3}b+\ldots-ab^{2n-3}+b^{2n-2})\]
+\end{problem}
+
+\begin{problem}[Shen, No.~16]
+  In the Fibonacci sequence \[1,\, 1,\, 2,\, 3,\, 5,\, 8,\, 13,\, 21,\, 34,\, 55,\, \ldots\] each term is the sum of the two preceding ones. Prove that two numbers divisible by \(7\) cannot be adjacent in it.
+\end{problem}
+
+\begin{problem}[Shen, No.~10]
+  Prove that \[1^{2}+2^{2}+3^{2}+\ldots+n^{2}=\frac{n(n+1)(2n+1)}{6}\]
+\end{problem}
+
+\begin{minipage}{\linewidth}
+\begin{wrapfigure}{r}{0.18\textwidth}
+  \centering
+  \vspace{-1.5em}
+  \begin{asy}
+    unitsize(0.7cm);
+    path p=(-1,-1)--(-1,1)--(0,1)--(0,0)--(1,0)--(1,-1)--cycle;
+    path[] pp=(0,-1)--(0,0)^^(-1,0)--(0,0);
+
+    filldraw(p, gray+opacity(0.5), linewidth(2bp));
+
+    draw(pp, dashed);
+  \end{asy}
+\end{wrapfigure}
+  \begin{problem}[Shen, No.~8]
+    Prove that each of the squares \(2\times2,\, 4\times4,\, 8\times8,\, \ldots,\, \\ 2^{n}\times2^{n}\) with a corner \(1\times1\) square removed can be cut into L-trominoes (three-cell corners).
+  \end{problem}
+\end{minipage}
+
+\hypertarget{Induction-6}{\begin{problem}[Shen, No.~29]
+  The number \[x+\frac{1}{x}\] is an integer. Prove that the numbers \[x^{2}+\frac{1}{x^{2}},\, x^{4}+\frac{1}{x^{4}},\, x^{8}+\frac{1}{x^{8}},\, x^{16}+\frac{1}{x^{16}},\, \ldots\] are also integers.
+\end{problem}}
+
+\begin{minipage}{\linewidth}
+  \begin{problem}[Euler Olympiad, Final/2021/2]
+    Koschei the Deathless opened an account at the bank ``Spyorbank''. Initially the account held \(0\) rubles. On the first day Koschei deposits \(k\) (\(k>0\)) rubles, and on each following day he deposits one ruble more than the day before (on the second day he deposits \(k+1\) rubles, on the third -- \(k+2\), and so on). Each time, immediately after Koschei deposits money, the bank halves the total balance of the account. Find all \(k\) for which the balance will always be a whole number of rubles.
+  \end{problem}
+\end{minipage}
+
+\Square
+
+\begin{problem}[Generalization of \hyperlink{Induction-6}{\textcolor{black}{No.~6.}}; Shen, No.~30]
+  Prove that \(x^{n}+\frac{1}{x^{n}}\) is an integer.
+\end{problem}
+
+\begin{problem}[Shen, No.~6]
+  One hundred digits -- zeros and ones (in any combination) -- are written on a board. Two operations are allowed: \begin{itemize}
+    \item [\((a)\)] change the first digit (zero to one and vice versa);
+    \item [\hypertarget{Induction-b}{\((b)\)}] change the digit immediately after the first one.
+  \end{itemize} (Example: in the sequence \(\underline{0}01\underline{1}001\ldots\) one may change the first digit or the fourth -- they are underlined.) Show that by several such changes one can obtain any combination of one hundred zeros and ones.
+\end{problem}
+
+\begin{problem}[IZhO 2019/1]
+  Prove that there are at least \(100!\) ways to write the number \(100!\) as a sum of terms from the set \(\{1!, 2!, 3!, \ldots, 99!\}\). (Partitions that differ only in the order of the terms are considered the same; any term may be used several times. Recall that \(n!=1\cdot2\cdot \ldots n\).)
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  \textbf{Base case:} \(n=1:\,1=\frac{1\cdot2}{2}\)
+  
+  \textbf{Inductive step:} \(n=k:\,1+2+3+\ldots+k=\frac{k(k+1)}{2}\)
+  
+  Let us prove it for \(n=k+1:\,1+2+3+\ldots+k+(k+1)=\frac{(k+1)(k+2)}{2}\)
+
+  \[\underbrace{1+2+3+\ldots+k}_{\frac{k(k+1)}{2}}+(k+1)=\frac{k(k+1)}{2}+(k+1)=\frac{(k+1)(k+2)}{2}\]
+
+  \begin{minipage}{\linewidth}
+  \begin{wrapfigure}{r}{0.4\textwidth}
+    \vspace{-1em}
+    \includegraphics[width=0.4\textwidth]{Induction-4.png}
+  \end{wrapfigure}
+    \textbf{It can also be proved without \hyperlink{Induction}{induction}:}
+
+    Picture the sum as a staircase pyramid (\textcolor{red}{red}) and add an identical pyramid to it (\textcolor{orange}{orange}): we get an \(n\times(n+1)\) rectangle, but since we took two pyramids, we divide by two.
+  \end{minipage}
+\end{solution}
+
+\vspace{3em}
+
+\begin{solution}
+  As in \hyperlink{Induction-2}{Example 2}, divide both sides by \(a+b\).
+  
+  \textbf{Base case:} \(n=2:\,\frac{a^{3}+b^{3}}{a+b}=a^{2}-ab+b^{2}\)
+
+  \textbf{Inductive step:} \[n=k:\frac{a^{2k-1}+b^{2k-1}}{a+b}=a^{2k-2}-a^{2k-3}b+\ldots-ab^{2k-3}+b^{2k-2}\]
+  We prove it for \(n=k+1:\)
+  \begin{align*}
+    a^{2k}-a^{2k-1}b+\ldots-ab^{2k-1}+b^{2k} &= \\
+    =a^{2}(a^{2k-2}-a^{2k-3}b+\ldots-ab^{2k-3}+b^{2k-2})-ab^{2k-1}+b^{2k} &= \\
+    =a^{2}\left(\frac{a^{2k-1}+b^{2k-1}}{a+b}\right)-ab^{2k-1}+b^{2k} &= \\
+    =\frac{a^{2k+1}+a^{2}b^{2k-1}-(a+b)(ab^{2k-1}-b^{2k})}{a+b} &= \\
+    &=\frac{a^{2k+1}+b^{2k+1}}{a+b}
+  \end{align*}
+\end{solution}
+
+
+\begin{solution}
+  Suppose this is not the case and there are \(2\) adjacent numbers divisible by \(7\). Moving from left to right, find the first such pair: \[\ldots,\,a,\,7k,\,7l,\,\ldots\]
+  Since the sequence begins with two ones, these numbers cannot be the first ones, so there is an \(a\) before them. By the condition, \[7l=a+7k \Leftrightarrow a=7(l-k) \Leftrightarrow 7 \mid a\]
+  Hence the pair \((7k,7l)\) was not the first -- contrary to the assumption. The contradiction shows that there is no pair of adjacent numbers divisible by \(7\).
+\end{solution}
+
+\begin{solution}
+  \textbf{Base case:} \(n=1:\,1^{2}=\frac{1\cdot2\cdot3}{6}\)
+
+  \textbf{Inductive step:} \(n=k:\,1^{2}+2^{2}+3^{2}+\ldots+k^{2}=\frac{k(k+1)(2k+1)}{6}\)
+  
+  We prove it for \(n=k+1:\) \[\underbrace{1^{2}+2^{2}+3^{2}+\ldots+k^{2}}_{\frac{k(k+1)(2k+1)}{6}}+(k+1)^{2}=\frac{k(k+1)(2k+1)}{6}+(k+1)^{2}=\]
+  \[\begin{aligned}&=\frac{(k+1)(k(2k+1)+6(k+1))}{6}=\frac{(k+1)(2k^{2}+7k+6)}{6}\\ &=\frac{(k+1)(k+2)(2k+3)}{6}\end{aligned}\]
+
+  \begin{center}
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \begin{asy}
+          import graph3;
+          unitsize(0.44cm);
+          currentprojection=perspective(5,10,7);
+
+          for(int k=0; k<4; ++k){
+            for(int i=0; i<4-k; ++i){
+              for(int j=0; j<4-k; ++j){
+                draw(surface((i+1,j+1,k)--(i+1,j,k)--(i+1,j,k+1)--(i+1,j+1,k+1)--cycle), white);
+                draw(surface((i+1,j+1,k)--(i,j+1,k)--(i,j+1,k+1)--(i+1,j+1,k+1)--cycle), white);
+                draw(surface((i,j,k+1)--(i+1,j,k+1)--(i+1,j+1,k+1)--(i,j+1,k+1)--cycle), white);
+                draw((i+1,j+1,k)--(i+1,j,k)--(i+1,j,k+1)--(i+1,j+1,k+1)--cycle);
+                draw((i+1,j+1,k)--(i,j+1,k)--(i,j+1,k+1)--(i+1,j+1,k+1)--cycle);
+                draw((i,j,k+1)--(i+1,j,k+1)--(i+1,j+1,k+1)--(i,j+1,k+1)--cycle);}}}
+        \end{asy}
+    \end{minipage} \hfill
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \begin{asy}
+          import graph3;
+          unitsize(0.44cm);
+          currentprojection=perspective(5,10,7);
+
+          for(int k=0; k<4; ++k){
+            for(int i=0; i<4-k; ++i){
+              for(int j=0; j<4-k; ++j){
+                draw(surface((i+1,j+1,k)--(i+1,j,k)--(i+1,j,k+1)--(i+1,j+1,k+1)--cycle), white);
+                draw(surface((i+1,j+1,k)--(i,j+1,k)--(i,j+1,k+1)--(i+1,j+1,k+1)--cycle), white);
+                draw(surface((i,j,k+1)--(i+1,j,k+1)--(i+1,j+1,k+1)--(i,j+1,k+1)--cycle), white);
+                draw((i+1,j+1,k)--(i+1,j,k)--(i+1,j,k+1)--(i+1,j+1,k+1)--cycle);
+                draw((i+1,j+1,k)--(i,j+1,k)--(i,j+1,k+1)--(i+1,j+1,k+1)--cycle);
+                draw((i,j,k+1)--(i+1,j,k+1)--(i+1,j+1,k+1)--(i,j+1,k+1)--cycle);}}}
+          for(int i=1; i<5; ++i){
+            for(int j=0; j<i; ++j){
+              for(int k=4-i; k<4; ++k){
+                draw(surface((i+1,j+1,k)--(i+1,j,k)--(i+1,j,k+1)--(i+1,j+1,k+1)--cycle), white);
+                draw(surface((i+1,j+1,k)--(i,j+1,k)--(i,j+1,k+1)--(i+1,j+1,k+1)--cycle), white);
+                draw(surface((i,j,k+1)--(i+1,j,k+1)--(i+1,j+1,k+1)--(i,j+1,k+1)--cycle), white);
+                draw((i+1,j+1,k)--(i+1,j,k)--(i+1,j,k+1)--(i+1,j+1,k+1)--cycle);
+                draw((i+1,j+1,k)--(i,j+1,k)--(i,j+1,k+1)--(i+1,j+1,k+1)--cycle);
+                draw((i,j,k+1)--(i+1,j,k+1)--(i+1,j+1,k+1)--(i,j+1,k+1)--cycle);}}}
+        \end{asy}
+    \end{minipage} \hfill
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \begin{asy}
+          import graph3;
+          unitsize(0.44cm);
+          currentprojection=perspective(5,10,7);
+
+          for(int i=0; i<5; ++i){
+            for(int j=0; j<4; ++j){
+              for(int k=0; k<4; ++k){
+                draw(surface((i+1,j+1,k)--(i+1,j,k)--(i+1,j,k+1)--(i+1,j+1,k+1)--cycle), white);
+                draw(surface((i+1,j+1,k)--(i,j+1,k)--(i,j+1,k+1)--(i+1,j+1,k+1)--cycle), white);
+                draw(surface((i,j,k+1)--(i+1,j,k+1)--(i+1,j+1,k+1)--(i,j+1,k+1)--cycle), white);
+                draw((i+1,j+1,k)--(i+1,j,k)--(i+1,j,k+1)--(i+1,j+1,k+1)--cycle);
+                draw((i+1,j+1,k)--(i,j+1,k)--(i,j+1,k+1)--(i+1,j+1,k+1)--cycle);
+                draw((i,j,k+1)--(i+1,j,k+1)--(i+1,j+1,k+1)--(i,j+1,k+1)--cycle);}}}
+          for(int j=0; j<4; ++j){
+            for(int i=0; i<j+1; ++i){
+              draw(surface((i+1,j+1,4)--(i+1,j,4)--(i+1,j,5)--(i+1,j+1,5)--cycle), white);
+              draw(surface((i+1,j+1,4)--(i,j+1,4)--(i,j+1,5)--(i+1,j+1,5)--cycle), white);
+              draw(surface((i,j,5)--(i+1,j,5)--(i+1,j+1,5)--(i,j+1,5)--cycle), white);
+              draw((i+1,j+1,4)--(i+1,j,4)--(i+1,j,5)--(i+1,j+1,5)--cycle);
+              draw((i+1,j+1,4)--(i,j+1,4)--(i,j+1,5)--(i+1,j+1,5)--cycle);
+              draw((i,j,5)--(i+1,j,5)--(i+1,j+1,5)--(i,j+1,5)--cycle);}}
+        \end{asy}
+    \end{minipage}
+  \end{center}
+
+  \textbf{This problem can also be proved \textit{geometrically}:}
+
+  Picture the sum of squares as a pyramid. If we take \(3\) such pyramids and put them together as shown in the figure, we get an \(n \times n \times (n+1)\) box with a triangular ``cap'' whose volume is \(\frac{n(n+1)}{2}\). Putting everything together, we get: \[1^{2}+2^{2}+3^{2}+\ldots+n^{2}=\frac{n^{2}(n+1)+\frac{n(n+1)}{2}}{3}=\frac{n(n+1)(2n+1)}{6}\]
+\end{solution}
+
+
+\begin{solution}
+  We will also prove that if a corner \(2^{n-1}\times2^{n-1}\) square is removed from a \(2^{n}\times2^{n}\) square, the resulting figure can also be tiled with L-trominoes.
+
+  \begin{minipage}{\linewidth}
+  \begin{wrapfigure}{r}{0.25\textwidth}
+    \centering
+    \vspace{-1em}
+    \begin{asy}
+      unitsize(0.6cm);
+      path p=(-1,-1)--(-1,1)--(0,1)--(0,0)--(1,0)--(1,-1)--cycle;
+      path[] pp=(0,-1)--(0,0)^^(-1,0)--(0,0);
+
+      filldraw(scale(2)*p, gray+opacity(0.5), linewidth(2bp));
+
+      draw(shift(-1,-1)*pp, dashed);
+      draw(pp, dashed);
+      draw(shift(-1,1)*rotate(-90)*pp, dashed);
+      draw(shift(1,-1)*rotate(90)*pp, dashed);
+      draw(shift(-1,-1)*p, linewidth(1.25bp));
+      draw(p, linewidth(1.25bp));
+      draw(shift(-1,1)*rotate(-90)*p, linewidth(1.25bp));
+      draw(shift(1,-1)*rotate(90)*p, linewidth(1.25bp));
+    \end{asy}
+  \end{wrapfigure}
+
+  \textbf{Base case:} \(n=1\) -- obvious
+
+    \textbf{Inductive step:} If we scale the picture up by a factor of two, then in the \(2^{n+1}\times2^{n+1}\) square the corner \(2^{n}\times2^{n}\) square is already tiled, so it only remains to tile the L-shaped part. This can be done as shown in the figure on the right.
+  \end{minipage}
+\end{solution}
+
+\vspace{1mm}
+
+\begin{solution}
+  \textbf{Base case:} \(n=0\) -- given in the statement.
+
+  \textbf{Inductive step:} \(n=k:\,x^{2^{k}}+\frac{1}{x^{2^{k}}}\) is an integer.
+
+  We prove it for \(n=k+1:\) \[\left(x^{2^{k}}+\frac{1}{x^{2^{k}}}\right)^{2}-2=x^{2^{k+1}}+2\cdot\underbrace{x^{2^{k}}\cdot\frac{1}{x^{2^{k}}}}_{1}+\frac{1}{x^{2^{k+1}}}-2=x^{2^{k+1}}+\frac{1}{x^{2^{k+1}}}\]
+
+  The left-hand side is an integer, hence so is the right-hand side.
+\end{solution}
+
+\begin{solution}
+  \textbf{Answer:} \(2\)
+  
+  We show by induction that if Koschei deposited \(2\) rubles on the first day, then on the \(n\)th day his account will hold \(n\) rubles.
+
+  \textbf{Base case:} \(n=1:\,\) on the first day the two rubles deposited by Koschei immediately turned into \(1\) ruble, thanks to the efforts of Spyorbank.
+
+  \textbf{Inductive step:} Suppose that on the \(k\)th day Koschei's account holds \(k\) rubles. Depositing \(k+2\) rubles on the \((k+1)\)th day, Koschei will have \(\frac{(k+k+2)}{2}=k+1\) rubles in the account, as required.
+
+  Now we prove that no answer other than \(2\) works. Suppose that on the first day Koschei deposited \(2+d\) rubles, where \(d\neq0\). We show that in this case on the \(n\)th day the \textbf{number of rubles} in Koschei's account will be \[n+\frac{d}{2}+\frac{d}{4}+\ldots+\frac{d}{2^{n}}\]
+  \textbf{Base case:} \(n=1\) -- obvious.
+
+  \textbf{Inductive step:} Suppose that on the \(k\)th day the number of \textbf{rubles} in Koschei's account is \[k+\frac{d}{2}+\frac{d}{4}+\ldots+\frac{d}{2^{k}}\]
+
+  On the \((k+1)\)th day \(k+2+d\) rubles are added, and Koschei's account will hold \[\frac{(k+2+d)+(k+\frac{d}{2}+\frac{d}{4}+\ldots+\frac{d}{2^{k}})}{2}=(k+1)+\frac{d}{2}+\frac{d}{4}+\ldots+\frac{d}{2^{k}}+\frac{d}{2^{k+1}}\]
+  But for \(n=\alpha+1\), where \(\alpha\) is the largest power of \(2\) dividing \(d\) (clearly \(k\) is an integer, hence so is \(d\)), the sum in the right bracket will not be an integer.
+\end{solution}
+
+\begin{solution}
+  \begin{minipage}[t]{0.41\textwidth}
+    \textbf{Base case:} \(n=1\) -- given in the statement.
+
+    \textbf{Inductive step:} \(n=k:\,x^{k}+\frac{1}{x^{k}}\) is an integer.
+  \end{minipage} \hfill
+  \begin{minipage}[t]{0.41\textwidth}
+    \(n=2\) -- by \hyperlink{Induction-6}{\textbf{\textcolor{black}{No.~6.}}}.
+
+    \(n=k-1:\,x^{k-1}+\frac{1}{x^{k-1}}\) is an integer.
+  \end{minipage}
+
+  We prove it for \(n=k+1:\) \[\left(x^{k}+\frac{1}{x^{k}}\right)\left(x+\frac{1}{x}\right)-\left(x^{k-1}+\frac{1}{x^{k-1}}\right)=x^{k+1}+\frac{1}{x^{k+1}}\]
+
+  The left-hand side is built from products of integers (i.e., it is an integer), so the right-hand side is also an integer.
+\end{solution}
+
+\begin{solution}
+  We prove by induction the following statement \(A_{n}:\) any digits can be obtained in the first \(n\) positions without touching the following digits.
+
+  \textbf{Base case:} \(n=1\) -- operation \((a)\).
+
+  \textbf{Inductive step:} Any sequence of digits can be obtained in the first \(k\) positions without touching the following ones. Then, in particular, one can obtain the sequence: \[\underbrace{000\ldots000}_{k-1}1\]
+  This allows us to change the digit in position \(k+1\) using operation \hyperlink{Induction-b}{\((b)\)}. After that we can again use the hypothesis \(A_{k}\) and obtain any digits we need in the first \(k\) positions. Clearly, the following digits were not touched.
+\end{solution}
+
+\begin{solution}
+  We prove that for all \(n\geq4\) there are at least \(n!\) ways to partition the number \(n!\) into terms from the set \(\{1!,\,2!,\,3!,\,\ldots,\,99!\}\)
+
+  \textbf{Base case:} \(n=4\) -- easy to count.
+
+  \textbf{Inductive step:} \(n=k\) -- true.
+
+  To partition \((k+1)!\), the term \(k!\) can be used \(i\) times \((0 \leq i \leq k)\). For each such \(i\), the remaining number \[(k+1)!-i \cdot k!=k!(k+1-i)\] can be partitioned as follows: write \(k+1-i\) times different partitions of \(k!\); then no two partitions coincide, by the hypothesis, and the \textbf{total number of partitions} is at least: \[\underbrace{k!+\ldots+k!}_{k+1}=(k+1)!\] The original problem follows for \(n=100\).
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+\printbibliography[heading=subbibintoc,keyword={Induction},title={Sources}]
+
+\end{document}

@@ -1,0 +1,256 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\begin{document}
+
+\chap{Knights and Knaves}{Bazarbay Miras}
+
+\begin{quote}
+  Knights and knaves is a very interesting topic.
+
+  We will set off on a journey to a mysterious island, \\ where we will meet strangers.
+
+  Using logical reasoning, we will be able to figure out \\ which of them is a knight and which is a knave.
+
+  Let's begin our adventure and explore this topic together!
+\end{quote}
+
+\EtoLcover{Knights and Knaves-1-pixel.png}
+
+First, let's meet the characters we will encounter:
+\begin{itemize}
+  \item \hypertarget{Knight}{\textbf{Knight}} -- a person who always tells the truth.
+  \item \hypertarget{Knave}{\textbf{Knave}} -- the complete opposite of a knight: he always lies.
+  \item \hypertarget{Normal}{\textbf{Normal (eccentric)}} -- the most mysterious character. He can tell either the truth or a lie, depending on his mood. (Normals appear in harder problems. Mostly we will deal only with knights and knaves.)
+\end{itemize}
+In most cases, the characters answer only ``Yes'' or ``No''.
+
+\begin{idea}
+  Case analysis that rules out contradictory options, that is, options in which one statement excludes another and they cannot both be true.
+\end{idea}
+
+
+\begin{note}
+  In problems of this type it is assumed that the characters know absolutely everything, and that knaves/normals do not want to give away that they are lying by saying something absurd, so all answers stay within reason.
+\end{note}
+
+\hypertarget{Knights and Knaves-1}{\example}
+
+\hspace{2mm} A traveler arrived on an island inhabited only by knights and knaves. He asked one of the inhabitants who he was. What will the inhabitant answer?
+
+Let's consider the cases:
+
+\textbf{Case 1:} The inhabitant is a \hyperlink{Knight}{knight}.
+
+Obviously, he will answer truthfully, since he does not lie.
+
+\textbf{The inhabitant's answer:} \hyperlink{Knight}{Knight}.
+
+\textbf{Case 2:} The inhabitant is a \hyperlink{Knave}{knave}.
+
+The inhabitant cannot say that he is a \hyperlink{Knave}{knave}, since that would contradict his rotten nature, so he has no other choice.
+
+\textbf{The inhabitant's answer:} \hyperlink{Knight}{Knight}.
+
+What a miracle! The answers in both cases are the same, which means we have found the final answer to the problem.
+
+\medskip
+
+\example
+
+\hspace{2mm} A traveler was passing by the prosecutor's office, where \(222\) people had gathered. He heard that the governor of the island wanted to find out the exact number of people on the island, and then everyone in the room said:
+
+\begin{quote}
+  There are so many knaves in this room that if I leave it now, exactly one knight will remain among the people left.
+\end{quote}
+
+\begingroup\emergencystretch=1em It is known that there is indeed at least one knight in the group. How many knaves are there among these \(222\) people?\par\endgroup
+
+Let's look at all this from the perspective of that very \hyperlink{Knight}{knight}: since he told the truth, there was one more \hyperlink{Knight}{knight} in the room, hence \textbf{the total number of \hyperlink{Knight}{knights} in the prosecutor's office is:} \(2\)
+
+From this it is already obvious that the number of \hyperlink{Knave}{knaves} is: \(\boxed{222-2=220}\)
+
+
+\example
+
+\hspace{2mm} Later the traveler met three islanders: Miras, Daniyal and Sanzhar. Then the following happened:
+
+\vspace{1em}
+
+\hfill \textit{``All three of us are knaves,''} said Miras.
+
+\hfill \textit{``There is exactly 1 knight among us,''} declared Daniyal.
+
+\vspace{1em}
+
+Which of them are knights and which are knaves?
+
+If Miras were a \hyperlink{Knight}{knight}, his statement would be false with respect to himself, so he is a \hyperlink{Knave}{knave}; hence his statement is false, and therefore there is a \hyperlink{Knight}{knight} among Daniyal and Sanzhar.
+
+Now to Daniyal's statement: if he were a \hyperlink{Knave}{knave}, this statement would be true, since Sanzhar would then be the \hyperlink{Knight}{knight} by the first statement; therefore Daniyal is a \hyperlink{Knight}{knight}, and the only one among the three.
+
+It immediately follows that Sanzhar is a \hyperlink{Knave}{knave}.
+
+Now on to the problems:
+
+\problems
+
+\begin{problem}[MCCME circle, grades 4-5, session 13, problem 1]
+  A tourist flew to an island inhabited only by knights, knaves and normals. Walking down the street, he met an inhabitant and asked who he was. The inhabitant answered:
+
+  \begin{quote}
+    I am a knave.
+  \end{quote}
+
+  Who is he?
+\end{problem}
+
+\begin{problem}
+  A demographer flew to an island inhabited only by knights and knaves. He asked \(2022\) inhabitants of the island who they were. Which answers were more numerous, ``Knight'' or ``Knave''?
+\end{problem}
+
+\begin{problem}[Euler 2021/Distance/1/1]
+  \(99\) people sat at a round table, each of whom is either a knight, who always tells the truth, or a knave, who always lies. Each of them said:
+
+  \begin{quote}
+    At least one of my two neighbors is a knave.
+  \end{quote}
+
+  Could there have been exactly \(60\) knights among them?
+\end{problem}
+
+\begin{problem}[City Zhautykov Olympiad 2008/8/3]
+  An island has \(1234\) inhabitants, each of whom is either a knight (who always tells the truth) or a knave (who always lies). One day, all the inhabitants of the island split into pairs, and each said about his partner either:
+
+  \vspace{1em}
+  
+  \hfill \textit{``He is a knight!''}, or \textit{``He is a knave!''}
+
+  \vspace{1em}
+  
+  Could it turn out that the two phrases were said equally often?
+\end{problem}
+
+\begin{problem}[Euler 2018/Regional/3]
+  \(100\) people sit in a circle. Some of them are knights, who always tell the truth, and the rest are knaves, who always lie. For some positive integer \(k<100\), each of the seated people said:
+
+  \begin{quote}
+    The next \(k\) people sitting after me clockwise are knaves.
+  \end{quote}
+
+  What could the number \(k\) be?
+\end{problem}
+
+\begin{problem}[Euler 2016/Final/1]
+  A village is inhabited by knights, who always tell the truth, and knaves, who always lie. A traveler asked each inhabitant of the village two questions:
+  \begin{enumerate}
+    \item \textit{``How many knights are there in the village?''}
+    \item \textit{``By how much do the numbers of knights and knaves differ?''}
+  \end{enumerate}
+
+  The traveler knows that there is at least one knight in the village. Can the traveler always determine from the answers he receives which inhabitants of the village are knights and which are knaves?
+\end{problem}
+
+\Square
+
+\begin{problem}[Euler 2016/Distance/2/2]
+  Three people gathered in a room. Each of them is either a knight, who always tells the truth, or a knave, who always lies, or a normal, who can either tell the truth or lie as he wishes.
+
+  \vspace{1em}
+
+  \hfill One of them said: \textit{``There is a knave among us.''}
+
+  \vspace{1em}
+
+  \hfill Another said: \textit{``Among any two of us there is a knave.''}
+
+  \vspace{1em}
+
+  \hfill The third said: \textit{``All of us are knaves.''}
+
+  \vspace{1em}
+
+  Prove that there is a normal among them.
+\end{problem}
+
+\begin{problem}[Euler 2019/Distance/1/2]
+  \(100\) people sit at a round table. Each of them is either a knight, a knave or an eccentric. A knight always tells the truth, a knave always lies. An eccentric tells the truth if a knave sits to his left; lies if a knight sits to his left; and says anything at all if an eccentric sits to his left. Each said:
+
+  \begin{quote}
+    A knave sits to my right.
+  \end{quote}
+
+  How many knaves are at the table? List all possible answers and prove that there are no others.
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+  In \hyperlink{Knights and Knaves-1}{Example \(1\)} we analyzed a similar scenario and saw that neither a \hyperlink{Knight}{knight} nor a \hyperlink{Knave}{knave} could answer this way, so only a \hyperlink{Normal}{normal} remains. Clearly this is possible, since the \hyperlink{Normal}{normal} lied by saying that he is a \hyperlink{Knave}{knave}.
+\end{solution}
+
+\begin{solution}
+  The situation in \hyperlink{Knights and Knaves-1}{Example \(1\)} was the same, so we know that both a \hyperlink{Knight}{knight} and a \hyperlink{Knave}{knave} will say that they are \hyperlink{Knight}{knights}, and \(2022>0\).
+\end{solution}
+
+\begin{solution}
+  Note that a \hyperlink{Knave}{knave} can have only \hyperlink{Knight}{knights} as neighbors, otherwise his statement would be true. Also, \(3\) \hyperlink{Knight}{knights} cannot sit in a row, otherwise the statement would be false; hence between \hyperlink{Knave}{knaves} there sit one or two \hyperlink{Knight}{knights}.
+  
+  From this we build an example: first seat \(39\) \hyperlink{Knave}{knaves}, then put one \hyperlink{Knight}{knight} into each gap between neighboring \hyperlink{Knave}{knaves}, and then one more into each; since there are fewer of them than \(39\cdot2\), no \(3\) \hyperlink{Knight}{knights} sit in a row, i.e.\ all the conditions are satisfied.
+\end{solution}
+
+\begin{solution}
+  Consider the different kinds of pairs:
+
+  \vspace{0.5em} \begin{tabularx}{\linewidth}{|C|C|} \hline
+    \textbf{Pair} & \textbf{Answers} \\ \hline
+    knight--knight & knight--knight \\ \hline
+    knight--knave & knave--knave \\ \hline
+    knave--knave & knight--knight \\ \hline
+  \end{tabularx} \vspace{0.5em}
+
+  Note that in each pair both people give the same answer, so if the numbers of answers are equal, the pairs split into two equal groups. But there are \(\frac{1234}{2}=617\) pairs, which is not divisible by \(2\).
+\end{solution}
+
+\begin{solution}
+  If everyone at the table were a \hyperlink{Knave}{knave}, each of them would have told the truth, so there is at least one \hyperlink{Knight}{knight}. Since he tells the truth, \(k\) \hyperlink{Knave}{knaves} sit after him; consider the one who sits right after this \hyperlink{Knight}{knight}: for him not to tell the truth, a \hyperlink{Knight}{knight} must sit after the \(k\)-th \hyperlink{Knave}{knave}, and we are back to the initial situation. Therefore all the people at the table split into blocks of \(k+1\) people of the form K\(\underbrace{\text{N}\ldots\text{N}}_{k}\); it follows that \(100\) is divisible by \(k+1\), that is, \(k+1\in\{2,4,5,10,20,25,50,100\}\). Each such \(k\) works: it is enough to seat the blocks K\(\underbrace{\text{N}\ldots\text{N}}_{k}\) one after another.
+
+  \textbf{Answer:} \(k\in\{1,3,4,9,19,24,49,99\}\)
+\end{solution}
+
+\begin{solution}
+  Here we can no longer rely on the answer of a particular \hyperlink{Knight}{knight} as before, because... well, the traveler does not know who is who, so here is a counterexample. Suppose \(6\) people live on the island and they give the following answers:
+
+  \vspace{0.5em} \begin{tabularx}{\linewidth}{|C|C|} \hline
+    \textbf{Question 1} & \textbf{Question 2} \\ \hline
+    \(1\) & \(4\) \\ \hline
+    \(2\) & \(2\) \\ \hline
+    \(2\) & \(2\) \\ \hline
+    \(3\) & \(0\) \\ \hline
+    \(3\) & \(0\) \\ \hline
+    \(3\) & \(0\) \\ \hline
+  \end{tabularx} \vspace{0.5em}
+
+  In principle, if we take all the people from any group that gave the same answers to both questions and make them \hyperlink{Knight}{knights}, and make the rest \hyperlink{Knave}{knaves}, everything will be consistent, but the answer cannot be determined uniquely.
+\end{solution}
+
+\begin{solution}
+  Suppose not.
+
+  If all three are \hyperlink{Knave}{knaves} or all three are \hyperlink{Knight}{knights}, then the third statement does not fit the definition of either of them; hence among them there is at least \(1\) \hyperlink{Knight}{knight} and at least one \hyperlink{Knave}{knave}.
+
+  Obviously, the first must be a \hyperlink{Knight}{knight}, and the third a \hyperlink{Knave}{knave}.
+
+  If the second is a \hyperlink{Knight}{knight}, then his statement is false for the first and the second, and if he is a \hyperlink{Knave}{knave}, then on the contrary it becomes true; a contradiction.
+\end{solution}
+
+\begin{solution}
+  If there are no \hyperlink{Knave}{knaves} at the table, then there are no \hyperlink{Knight}{knights} either, otherwise a knight's statement would require a \hyperlink{Knave}{knave}. Therefore only eccentrics sit at the table.
+
+  If there is at least one \hyperlink{Knave}{knave}, consider him. To his right sits either an eccentric or a \hyperlink{Knight}{knight}. Regardless of who the right neighbor is, he will tell the truth, i.e.\ a \hyperlink{Knave}{knave} sits to his right. We have seen this already, so a \hyperlink{Knave}{knave} sits in every other seat, i.e.\ there are \(50\) of them.
+\end{solution}
+
+\end{document}

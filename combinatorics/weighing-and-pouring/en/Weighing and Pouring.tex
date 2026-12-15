@@ -1,0 +1,781 @@
+\documentclass[10pt]{book}
+\usepackage[russian, english]{babel}
+\usepackage[english]{EtoL}
+
+\usepackage{multirow}
+
+\begin{filecontents*}{Weighing_and_Pouring.bib}
+  @online{Weighing_and_Pouring-1,
+    organization = {Олимпиада 2×2},
+    title        = {Задачи на переливания},
+    subtitle     = {Теория 2×2, 4 класс},
+    url          = {https://olimpiada2x2.ru/theory/20?class=4},
+    urldate      = {2025-12-15},
+    langid       = {russian},
+    keywords     = {Weighing and Pouring}
+  }
+
+  @online{Weighing_and_Pouring-2,
+    author   = {ВикипедиЯ},
+    title    = {Задачи на взвешивание},
+    url      = {https://ru.wikipedia.org/wiki/Задачи_на_взвешивание},
+    urldate  = {2025-12-15},
+    langid   = {russian},
+    keywords = {Weighing and Pouring}
+  }
+
+  @book{Weighing_and_Pouring-3,
+    author    = {Кноп, К.~А.},
+    editor    = {Гордеев, Е.~С.},
+    title     = {Взвешивания и алгоритмы: от головоломок к задачам},
+    series    = {Школьные математические кружки},
+    publisher = {МЦНМО},
+    location  = {Москва},
+    date      = {2013},
+    pages     = {104},
+    isbn      = {978-5-4439-0085-8},
+    langid    = {russian},
+    keywords  = {Weighing and Pouring}
+  }
+
+  @online{Weighing_and_Pouring-4,
+    organization = {Малый мехмат МГУ},
+    title        = {Задача из архива Малого мехмата МГУ},
+    date         = {2012-12-01},
+    url          = {http://mmmf.msu.ru/archive/20122013/z5/z5011212.html},
+    urldate      = {2025-12-15},
+    langid       = {russian},
+    note         = {Задача математического кружка Малого мехмата МГУ},
+    keywords     = {Weighing and Pouring}
+  }
+
+  @book{Weighing_and_Pouring-5,
+    author    = {Козлова, Е.~Г.},
+    editor    = {Котова, А.~Ю.},
+    title     = {Сказки и подсказки},
+    edition   = {2},
+    series    = {Школьные математические кружки},
+    publisher = {МЦНМО},
+    location  = {Москва},
+    date      = {2004},
+    pages     = {165},
+    isbn      = {5-94057-142-5},
+    langid    = {russian},
+    keywords  = {Weighing and Pouring}
+  }
+
+  @article{Weighing_and_Pouring-6,
+    author       = {Stong, C.~L.},
+    title        = {How to Make an Aerodynamic Smoke Tunnel and More about the Puzzle of the 12 Balls},
+    journaltitle = {Scientific American},
+    volume       = {192},
+    number       = {5},
+    date         = {1955-05},
+    pages        = {118--127},
+    publisher    = {Scientific American, Inc.},
+    location     = {New York},
+    issn         = {0036-8733},
+    langid       = {english},
+    keywords  = {Weighing and Pouring}
+  }
+
+  @inbook{Weighing_and_Pouring-7,
+    author    = {Перельман, Яков Исидорович},
+    title     = {\enquote{Умный} шарик},
+    booktitle = {Занимательная геометрия},
+    edition   = {7},
+    publisher = {ГИТТЛ},
+    location  = {Москва and Ленинград},
+    date      = {1950},
+    pages     = {233--238},
+    langid    = {russian},
+    keywords  = {Weighing and Pouring}
+  }
+\end{filecontents*}
+
+\addbibresource{Weighing_and_Pouring.bib}
+\addbibresource{sources.bib}
+
+\begin{document}
+
+\chap{Pouring and Weighing}{Yastremskiy Artemiy}
+
+\begin{quote}
+  It's a plane! No, it's just a new topic that will help you solve olympiad math problems.
+\end{quote}
+
+\EtoLcover{Weighing and Pouring-1-pixel.png}
+
+Hello, my dear reader! Today I want to introduce you to an interesting topic -- \textit{pouring} and, of course, \textit{weighing}. This topic is important because it comes up quite often at olympiads.
+
+\textbf{I assure you} that after you read this article, you will take «GOLD» at the IMO. (provided, of course, that all the problems there are on pouring or weighing:)
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{section}{Weighing}
+\sect{Weighing}
+
+But still, let's start our lesson with weighing. Here are a few problems; try to solve them.
+
+\medskip
+
+\example
+
+\hspace{2mm} You have a pile of nine coins, but one of them is counterfeit (who would have thought). It turns out that the counterfeit coin is lighter than the others, and by assumption the other coins all weigh the same. You, my dear friends, need to find it, but here's the catch: you have only two tries.
+
+\begin{quote}
+  solved it? you're a genius!
+\end{quote}
+
+I think you've already guessed the solution, but I'll write it out anyway.
+
+Let's split the coins into \(3\) piles of \(3\) coins and weigh any two of the piles; there are \(2\) possible outcomes:
+\begin{itemize}
+  \item \textbf{The scale balances.}
+  
+  Take the third pile and weigh any two coins from it; again there are \(2\) possible outcomes:
+  \begin{itemize}
+    \item \textbf{The scale balances.}
+    
+    Then the remaining coin is counterfeit.
+    \item \textbf{The scale does not balance.}
+    
+    The lighter one is counterfeit.
+  \end{itemize}
+  \item \textbf{The scale does not balance.}
+  
+  Take the lighter pile and do the same as in the previous case.
+\end{itemize}
+
+
+\example
+
+\hspace{2mm} There are \(27\) coins: some of them are silver, the rest are gold. It is known that one of them is counterfeit and the rest are genuine (a genuine silver coin may differ in weight from a genuine gold one). A counterfeit silver coin is lighter than a genuine silver one, and a counterfeit gold coin is the opposite. How can you find the counterfeit coin in \(3\) weighings?
+
+\begin{quote}
+  not so easy anymore, is it?
+\end{quote}
+
+Split the coins into pairs of the same metal. Choose any \(9\) pairs and place them on the pans so that the two coins of a pair are never on the same side; then there are \(2\) possibilities:
+\begin{itemize}
+  \item \textbf{The scale balances.}
+  
+  Then the counterfeit coin is among the nine remaining ones.
+  \item \textbf{The scale does not balance.}
+  
+  Then the counterfeit coin is either among the silver coins on the higher pan or among the gold coins on the lower pan.
+\end{itemize}
+In both cases the number of \textit{potential counterfeits} has decreased threefold. Repeating the same steps, we arrive at a single coin.
+
+
+In these problems we used the \textbf{splitting method}; it will help us a lot later on.
+
+Now let's single out the \hypertarget{Main Information in Weighing Problems}{\textbf{main information}} that we use:
+\begin{itemize}
+  \item A balance can be in one of three \textit{states}:
+  \begin{itemize}
+    \item Balance.
+    \item The left pan is heavier.
+    \item The right pan is heavier.
+  \end{itemize}
+  \item Genuine coins made of the same material weigh the same.
+  \item In \(2\) weighings it is impossible to be sure to find one counterfeit (lighter) coin among ten, since each weighing has \(3\) possible outcomes. Hence, \textbf{the total number of possible \textit{branches} is} \(3^{2}=9\), and there are more coins than that.
+  \item There are \(3\) popular types of weighing problems:
+  \begin{enumerate}
+    \item comparisons using a balance.
+    \item weighings on a balance with weights.
+    \item weighings on a balance without weights.
+  \end{enumerate}
+\end{itemize}
+
+\begin{quote}
+  well, friends (I think we know each other well enough to call you that:)
+\end{quote}
+
+\medskip
+
+\example
+
+\hspace{2mm} One of
+\begin{itemize}
+  \item [a)] \(27\) coins
+  \item [b)] \(26\) coins
+\end{itemize}
+is counterfeit, and it is lighter than a genuine one. How can you find the counterfeit coin in \(3\) weighings?  
+
+a) Put \(9\) coins on each pan of the balance. Whatever the outcome of this weighing, some \(9\) coins become \textit{potential counterfeits}. Repeating the same steps \(2\) more times, we arrive at a single coin.
+
+b) The first weighing is done as in part a). If the pans are unequal, we act on the same principle as before. If the scale balances, we add one coin to the eight \textit{potential counterfeits} and again solve the same problem.
+
+
+\example
+
+\begin{itemize}
+  \item [a)] Prove that in \(2\) weighings it is impossible to guarantee finding one light counterfeit coin if there are more than nine coins.
+  \item [b)] Prove that in the previous example, if the first weighing does not put \(9\) coins on each pan, then \(3\) weighings are not enough.
+\end{itemize}
+
+a) Earlier, when we wrote down the \hyperlink{Main Information in Weighing Problems}{\textbf{main information in weighing problems}}, we already noted that in \(2\) weighings one cannot determine for sure which of ten coins is counterfeit (lighter).
+
+b) First, there is no point in weighing different numbers of coins on the two pans, because the pan with more coins will always be heavier.
+
+Suppose that in the first weighing fewer than nine coins are put on each pan. Then, if the scale balances, the number of \textit{potential counterfeits} is at least ten, which contradicts part a). If more are weighed, the situation is similar.
+
+\medskip
+
+\example
+
+\hspace{2mm} There are \(10\) coins. One of them is counterfeit and lighter than a genuine one. How can you determine which coin is counterfeit using a pan balance without weights?
+
+Split the \(10\) coins into two equal piles of \(5\) coins and put them on the pans of the balance. This determines which pile contains the counterfeit coin. Then split the chosen pile into \(3\) parts: two with two coins each and a third with one. Weigh the two-coin piles against each other.
+\begin{itemize}
+  \item \textbf{The scale balances.}
+  
+  The remaining coin is counterfeit.
+  \item \textbf{The scale does not balance.}
+  
+  Take the lighter pile and weigh the coins in it against each other; the lighter one is counterfeit.
+\end{itemize}
+
+
+\example
+
+\hspace{2mm} Alice the Fox and Basilio the Cat are counterfeiters. Basilio makes coins heavier than genuine ones, and Alice makes them lighter. Pinocchio has \(15\) identical-looking coins, one of which is counterfeit. How can Pinocchio, using \(2\) weighings on a pan balance without weights, determine who made the counterfeit coin -- Basilio the Cat or Alice the Fox?
+
+Let Pinocchio split the coins into \(3\) piles of \(5\) coins. In the first weighing he weighs any two of them:
+\begin{itemize}
+  \item \textbf{The scale balances.}
+  
+  The counterfeit coin is in the remaining pile, and the coins on the scale are genuine. Replace one of the piles on the scale with the pile containing the counterfeit coin and determine whether it is lighter or heavier than the genuine ones.
+  \item \textbf{The scale does not balance.}
+  
+  Then the remaining pile consists of genuine coins. As before, replace one of the piles on the scale with the pile of genuine coins.  
+  \begin{itemize}
+    \item \textbf{The scale balances.}
+
+    Then the removed pile contained the counterfeit coin. From the result of the first weighing it is immediately clear who made this coin.  
+
+    \item \textbf{The scale does not balance.}
+
+    Then the counterfeit coin is in the pile that was not removed. Hence, this weighing also shows who made it.  
+  \end{itemize}
+\end{itemize}
+
+\problems
+
+\begin{problem}[problems.ru 102822]
+  Using four weights, a seller can weigh any whole number of kilograms from \(1\) to \(40\) inclusive. The total mass of the weights is \(40\) kg. Which weights does the seller have?
+\end{problem}
+
+\begin{problem}[problems.ru 88068]
+  Jack the gold digger has mined \(9\) kg of gold dust. Can he measure out \(2\) kg of dust in \(3\) weighings using a pan balance:
+  \begin{itemize}
+    \item [a)] with two weights -- \(200\)g and \(50\)g.
+    \addtocounter{square}{1} \item [b)] with one weight -- \(200\)g.
+  \end{itemize}
+\end{problem}
+
+\begin{problem}[problems.ru 88202]
+  How can you divide \(24\) kg of nails into two parts of \(9\) kg and \(15\) kg using a pan balance without weights?
+\end{problem}
+
+\begin{problem}[problems.ru 88127]
+  From a set of weights of masses \(1,\, 2,\, \ldots,\, 101\) g, the weight of mass \(19\) g has been lost. Can the remaining \(100\) weights be split into two piles of \(50\) each so that their masses are equal?
+\end{problem}
+
+\begin{problem}[problems.ru 35347]
+  A basket contains \(13\) apples. There is a scale that can tell the total weight of any two apples. How can you determine the total weight of all the apples in \(8\) weighings?
+\end{problem}
+
+\begin{problem}[Euler Final/2017/4]
+  Zeus has a scale that shows the weight of the load placed on it, and a bag of \(100\) coins, some of which weigh \(10\) grams and some \(9\) grams. Zeus knows the total number \(N\) of \(10\)-gram coins in the bag, but does not know which coins weigh how much. He would like to make four weighings on the scale and, as a result, be guaranteed to find at least one \(9\)-gram coin. For what largest \(N\) is this possible?
+\end{problem}
+
+\Square
+
+\hints
+
+\begin{hint}
+  Try to solve the problem for the case where the seller can weigh everything up to \(1\) kg with \(1\) weight; what about two weights and \(4\) kg, and three weights and \(13\) kg?
+\end{hint}
+
+\begin{hint}
+  Try starting by dividing the dust into two equal parts.
+\end{hint}
+
+\begin{hint}
+  Try weighing out \(12\) kg first, then \(6\) kg, then \(3\) kg.
+\end{hint}
+
+\begin{hint}
+  Try splitting into equal piles.
+\end{hint}
+
+\begin{hint}
+  Try to find the weight of \(10\) apples.
+\end{hint}
+
+\begin{hint}
+  Note that after a weighing, Zeus can determine the number of \(10\)-gram coins both in the pile that was weighed and in the one that was not.
+\end{hint}
+
+\solutions
+
+\begin{solution}
+  % removed draft note (TG 8693)
+  % \textbf{Comment from the editor-in-chief (Erik):} Originally this problem was not meant to be so hard, but its statement leaves unsaid whether the answer is unique, so I found it interesting how this version is solved. I did not figure out the solution myself, so I turned to my friend Abdirov Omar, who in turn asked for help in the \textbf{IMO Kazakhstan} chat, which has more than \(1000\) members; there a great olympiad student -- \textit{Kuralov Adi} -- helped us. Many thanks to him! Below you will see his solution and mine combined into one.
+  Each weight either lies on one of the pans or does not take part in the weighing, i.e.\ it has \(3\) positions. Therefore \textbf{the number of possible weighings is} \(3^{4}=81\)
+  
+  Among them there is \(0\), and if in one weighing we swap the weights on the left and right pans, we get \(2\) opposite answers, so \textbf{the total number of positive weights that can be weighed is} \[\frac{3^{4}-1}{2}=40\]
+  Hence each weighing leads to a unique result.
+  
+  Let the \(4\) weights be \(w_{4} \geqslant w_{3} \geqslant w_{2} \geqslant w_{1}\). Suppose that with \(w_{1},\, w_{2},\, w_{3}\) one can weigh \(x_{1}>\ldots>x_{13}\) kg (why \(13\)? by the same reasoning as above).
+  
+  Adding \(w_{4}\) makes it possible to weigh \(w_{4},\, |x_{1} \pm w_{4}|,\, \ldots,\, |x_{13} \pm w_{4}|\).
+  
+  Clearly, \[4w_{4} \geqslant w_{1}+w_{2}+w_{3}+w_{4}=40 \Leftrightarrow w_{4}\geqslant10\]
+  Suppose \(w_{4}\leqslant20\); then \[\left[\begin{aligned}
+    & x_{i} \geqslant w_{4} \\
+    & x_{i} \leqslant w_{4}
+  \end{aligned}\right.\Leftrightarrow\left[\begin{aligned}
+    & x_{i}-w_{4} \leqslant x_{1}-w_{4}=40-2w_{4}\leqslant40-2\cdot10=20 \\
+    & w_{4}-x_{i}<w_{4}\leqslant20
+  \end{aligned}\right.\]
+  Hence at most \(7\) of \(x_{1},\, \ldots,\, x_{13}\) do not exceed \(20\), but there are the numbers \[w_{1},\, w_{2},\, w_{3},\, w_{3}-w_{1},\, w_{3}-w_{2},\, w_{2}-w_{1},\, w_{3}+w_{1}-w_{2}\]
+  And \(w_{4}\) itself also weighs at most \(20\), which leads to a contradiction. Hence \[w_{4}>20 \Leftrightarrow x_{1}<20 \Rightarrow w_{4}+x_{1}>\ldots>w_{4}+x_{13}>w_{4}>w_{4}-x_{i},\, w_{4}>x_{1}>x_{i}\]
+
+
+  Therefore the following equalities make sense: \[\left\{\begin{aligned}
+    & w_{4}+x_{1}=40 \\
+    & w_{4}+x_{2}=39 \\
+    & \ldots \\
+    & w_{4}=27
+  \end{aligned}\right. \Leftrightarrow \left\{\begin{aligned}
+    & x_{1}=13 \\
+    & x_{2}=12 \\
+    & \ldots \\
+    & w_{4}=27
+  \end{aligned}\right.\]
+  A similar idea proves that \(w_{3}=9\), and then \(w_{2}=3,\, w_{1}=1\) are easily derived.
+\end{solution}
+
+\begin{solution}
+  \begin{center}
+    a) \begin{tabularx}{0.45\textwidth}{|C|C|} \hline
+      \textbf{Left pan} & \textbf{Right pan} \\ \hline
+      \(4.5\)kg & \(4.5\)kg \\ \hline
+      \(2.25\)kg & \(2.25\)kg \\ \hline
+      \(2.25\)kg & \(2\)kg+\(200\)g+\(50\)g \\ \hline
+    \end{tabularx} \hfill
+    b) \begin{tabularx}{0.45\textwidth}{|C|C|} \hline
+      \textbf{Left pan} & \textbf{Right pan} \\ \hline
+      \(4.6\)kg & \(4.4\)kg+\(200\)g \\ \hline
+      \(2.2\)kg & \(2.2\)kg \\ \hline
+      \(2.2\)kg & \(2\)kg+\(200\)g \\ \hline
+    \end{tabularx}
+  \end{center}
+\end{solution}
+
+\begin{solution}
+  \begin{center}
+    \begin{tabularx}{\linewidth}{|C|C|} \hline
+      \textbf{Left pan} & \textbf{Right pan} \\ \hline
+      \(12\)kg & \(12\)kg \\ \hline
+      \(6\)kg & \(6\)kg \\ \hline
+      \(3\)kg & \(3\)kg \\ \hline
+      \(9\)kg & \(6\)kg+\(3\)kg \\ \hline
+    \end{tabularx}
+  \end{center}
+\end{solution}
+
+\begin{solution}
+  \begin{center}
+    \begin{tabularx}{\linewidth}{|C|C|} \hline
+      \textbf{Pile I} & \textbf{Pile II} \\ \hline
+      \(1\)g+\(101\)g & \(2\)g+\(100\)g \\ \hline
+      \(3\)g+\(99\)g & \(4\)g+\(98\)g \\ \hline
+      \ldots & \ldots \\ \hline
+      \(17\)g+\(85\)g & \(18\)g+\(84\)g \\ \hline
+      \(20\)g+\(83\)g & \(21\)g+\(82\)g \\ \hline
+      \(22\)g+\(81\)g & \(23\)g+\(80\)g \\ \hline
+      \ldots & \ldots \\ \hline
+      \(50\)g+\(53\)g & \(51\)g+\(52\)g \\ \hline
+    \end{tabularx}
+  \end{center}
+\end{solution}
+
+
+\begin{solution}
+  After five weighings we know the total weight of ten apples. Now we need the total weight of the remaining three. To do this, weigh them in pairs: the first with the second, the second with the third, and the third with the first. Adding the results of these three weighings gives twice the total weight of the three apples, and hence the total weight of all of them.
+\end{solution}
+
+\begin{solution}
+  Note that by weighing a pile of coins, Zeus can determine the number of \(10\)-gram coins in it, since he knows the total weight of all the coins. We show that the largest \(N\) for which this is possible is \(15\).
+
+  \textbf{Example:} In the first weighing Zeus weighs a pile of \(50\) coins. After that he can pick out a pile containing at most seven \(10\)-gram coins, choosing it either from the weighed or from the unweighed coins. Then, splitting this pile into two piles of \(25\) coins, Zeus obtains a pile of \(25\) coins with at most three \(10\)-gram coins. Next he removes one coin and splits the remaining \(24\) into two piles of \(12\) coins. One of them contains at most one \(10\)-gram coin. Repeating this operation once more, Zeus can find a pile of coins with no \(10\)-gram coins at all.
+
+  \textbf{Bound:} Assume the contrary. Let \(N\geqslant16\). Note that the \(10\)-gram coins can be arranged so that after the first weighing Zeus cannot find a pile with fewer than eight \(10\)-gram coins. If he weighed fewer than eight coins, we assume they are all \(10\)-gram coins. We act the same way at the next step: either every pile has at least four \(10\)-gram coins, or in a pile of fewer than four coins they are all \(10\)-gram coins. Repeating the argument two more times, we see that after the fourth weighing every pile still contains at least one \(10\)-gram coin. Hence Zeus cannot single out even one \(9\)-gram coin with certainty.
+\end{solution}
+
+\needspace{8\baselineskip}
+\addcontentsline{toc}{subsection}{Saladin's Riddle}
+\sect{Saladin's Riddle}
+
+This story happened long ago, in the time of the Crusades. One of the knights was taken prisoner by the Muslims and was brought before their leader -- \textbf{\textit{Sultan Saladin}}. \textbf{\textit{Saladin}} announced that he would release the prisoner together with his horse if he received a ransom of \(100\) thousand gold coins.
+
+\begin{quote}
+  -- O great Saladin,
+\end{quote}
+
+-- said the knight, who did not have a penny to his name.
+
+\begin{quote}
+  -- You are taking away my last hope. In my homeland a wise and resourceful prisoner is given a chance to win his freedom: if he solves the puzzle offered to him, he is free to go wherever he pleases. If not, the ransom is doubled!
+\end{quote}
+
+\textit{-- So be it,}
+
+\vspace{1em}
+
+-- replied Saladin, who loved riddles himself.
+
+\vspace{1em}
+
+\textit{-- Listen carefully. You will be given 12 gold coins and a simple balance with two pans but no weights. Among these coins there is one counterfeit, but it is unknown whether it is lighter or heavier than the genuine ones. You must find it in just three weighings. If you fail by morning, you have only yourself to blame!}
+
+\begin{quote}
+  \textbf{could you have gotten out of such a situation?}
+\end{quote}
+
+This problem was brilliantly analyzed by \textbf{\textit{C. L. Stong}} in the May \(1955\) issue of \textbf{\textit{Scientific American}}. One of its solutions (and there are many) uses the ternary \hyperlink{Numeral System}{numeral system}.
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{section}{Pouring}
+\sect{Pouring}
+
+\textbf{Pouring} is an interesting topic that appears at olympiads mainly for middle school (just like \textbf{weighing}). I would say that pouring problems can be roughly divided into two types:
+\begin{enumerate}
+  \item When we have \textit{a lot} of liquid (for example, a lake or a sea), and we can fill the vessels to the top as many times as we like. Excess water can simply be poured out.
+  \item When the amount of liquid is \textit{limited} to what has already been poured into the vessels. Sometimes authors use juice or milk instead of water. In such problems it is often forbidden to pour out (or drink) the liquid.
+\end{enumerate}
+
+\begin{quote}
+  unclear?
+\end{quote}
+
+At first this may seem a bit confusing, but now I will give examples of problems of both types.
+
+\medskip
+
+\example
+
+\hspace{2mm} To make compote, Mom needs to pour \(4\) liters of water into a \(5\)-liter pot. How can Mom do this if, besides this pot, she has a \(3\)-liter jar, a water tap, and a sink into which water can be poured out?
+
+\vspace{0.5em} \begin{tabularx}{\linewidth}{|l|C|C|C|C|C|C|C|C|} \hline
+  \textbf{Pot} & \(0\)l & \(3\)l \(\uparrow\) & \(3\)l & \(5\)l \(\uparrow\) & \(0\)l \(\downarrow\) & \(1\)l \(\uparrow\) & \(1\)l & \(4\)l \(\uparrow\) \\ \hline
+  \textbf{Jar} & \(3\)l \(\uparrow\) & \(0\)l \(\downarrow\) & \(3\)l \(\uparrow\) & \(1\)l \(\downarrow\) & \(1\)l & \(0\)l \(\downarrow\) & \(3\)l \(\uparrow\) & \(0\)l \(\downarrow\) \\ \hline
+\end{tabularx}
+
+\medskip
+
+\example
+
+\hspace{2mm} Marya has \(2\) jugs with volumes of \(8\) and \(3\) liters. The \(8\)-liter jug holds all the kissel Marya has. How can she measure out \(2\) liters of kissel? All the excess kissel can be given to Bayun the Cat, who simply adores this treat.
+
+\vspace{0.5em} \begin{tabularx}{\linewidth}{|l|C|C|C|C|} \hline
+  \textbf{3-liter jug} & \(0\)l & \(3\)l \(\uparrow\) & \(0\)l \(\downarrow\) & \(3\)l \(\uparrow\) \\ \hline
+  \textbf{8-liter jug} & \(8\)l & \(5\)l \(\downarrow\) & \(5\)l & \(2\)l \(\downarrow\) \\ \hline
+\end{tabularx}
+
+
+In \textbf{pouring} problems one has to give a sequence of actions that achieves the required condition. Unless the problem says otherwise, we assume that: \begin{itemize}
+  \item The vessels have no markings.
+  \item Liquid cannot be poured «by eye».
+  \item Liquid cannot be added from anywhere or poured out anywhere.
+  \item We can know the exact \textit{amount of liquid} in a vessel only in the following cases:
+  \begin{itemize}
+    \item The vessel is known to be empty.
+    \item The vessel is known to be full, and its capacity is given in the problem.
+    \item The problem states how much liquid is in the vessel, and no \textbf{pourings} have yet been done with it.
+    \item A \textbf{pouring} involved two vessels with known amounts of liquid, and after the \textbf{pouring} all the liquid ended up in one of them.
+    \item A \textbf{pouring} involved two vessels with known amounts of liquid, the capacity of the vessel being poured into is given, and it is known that not all of the liquid fit into it. In this case one can compute how much liquid remained in the other vessel.
+  \end{itemize}
+\end{itemize}
+
+Most often pouring problems are solved in one of two ways: \begin{enumerate}
+  \item \textbf{In words} -- as a description of the sequence of actions.
+  \item \hypertarget{Table Method}{\textbf{With a table}}, where the first column (or row) lists the volumes of the vessels, and each subsequent one shows the result of the next pouring. The number of columns (other than the first) then shows the number of pourings made.
+\end{enumerate}
+
+Both approaches let you follow the process clearly, and this way most pouring problems can be solved.
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{subsection}{Mathematical Billiards}
+\sect{Mathematical Billiards}
+
+You might well ask:
+
+\vspace{1em}
+
+\textbf{\textit{so what? is there only one way to solve them?}}
+
+\begin{quote}
+  no, of course not!
+\end{quote}
+
+The \hyperlink{Table Method}{table method} has a significant drawback: there is no clear algorithm, and you cannot foresee the next steps in advance. You can spend a long time building such tables and never reach the desired result.
+
+And this is where the method of \textbf{\textit{mathematical billiards}} comes to the rescue!
+
+\begin{center}
+  \begin{asy}
+    import geometry;
+    unitsize(0.75cm);
+    defaultpen(0.75bp);
+    currentcoordsys=cartesiansystem((0,0),(1,0),dir(60));
+    point O=(0,0), A=(7,0), B=(0,3), C=(5,3), D=(7,1);
+    
+    for (int i=0; i<7; ++i){
+      for (int j=0; j<3; ++j){
+        if(i!=6 || j!=2){
+          draw(locate((i,j))--locate((i,j+1))--locate((i+1,j))--cycle, linewidth(0.1));}
+        if(i!=0 && j==0){
+          label("\(a_{"+string(i)+"}\)", locate((i,j)), dir(-90), fontsize(8pt));}
+        if(i==0 && j!=0){
+          label("\(b_{"+string(j)+"}\)", locate((i,j)), dir(150), fontsize(8pt));}
+        if((i>0 && i<5) && j==2){
+          label("\(c_{"+string(i)+"}\)", locate((i,j+1)), dir(90), fontsize(8pt));}
+        if(i==6 && j==2){
+          label("\(d_{1}\)", locate((i,j)), dir(30), fontsize(8pt));}}}
+
+    draw(O--A, Arrow(size=3));
+    draw(A--locate((4,3)), Arrow(size=3));
+    draw(locate((4,3))--locate((4,0)), Arrow(size=3));
+    draw(locate((4,0))--locate((1,3)), Arrow(size=3));
+    draw(locate((1,3))--locate((1,0)), Arrow(size=3));
+    draw(locate((1,0))--locate((0,1)), Arrow(size=3));
+    draw(locate((0,1))--D, Arrow(size=3));
+    draw(D--C, Arrow(size=3));
+    draw(C--locate((5,0)), Arrow(size=3));
+    draw(locate((5,0))--locate((2,3)), Arrow(size=3));
+    draw(locate((2,3))--locate((2,0)), Arrow(size=3));
+    draw(locate((2,0))--locate((0,2)), Arrow(size=3));
+    draw(locate((0,2))--locate((6,2)), Arrow(size=3));
+    draw(locate((6,2))--locate((6,0)), Arrow(size=3));
+    draw(locate((6,0))--locate((3,3)), Arrow(size=3));
+    draw(locate((3,3))--locate((3,0)), Arrow(size=3));
+    draw(locate((3,0))--B, Arrow(size=3));
+    draw(B--O, Arrow(size=3));
+    draw(O--A--D--C--B--cycle, linewidth(1bp));
+
+    label("\(O\)", O, dir(-150));
+    label("\(A\)", A, dir(-30));
+    label("\(B\)", B, dir(150));
+    label("\(C\)", C, dir(30));
+    label("\(D\)", D, dir(0));
+  \end{asy}
+\end{center}
+
+But first let's turn to the history of this method. The idea of \textit{mechanizing} the solution of pouring problems with the help of a «Smart» ball was proposed by \textbf{\textit{Ya.I. Perelman}} in the book \textbf{\textit{«Geometry for Entertainment»}}.
+
+For each problem with a limited amount of water, he proposed building a \textbf{billiard table} of a special shape.
+
+Consider the example in the figure above: we have an \(8\)-liter bucket of water, and we will measure water from it using buckets of \(7\) and \(3\) liters respectively. Take the unit of length to be the unit of volume; let \(OA\) correspond to the volume of the first bucket, \(OB\) to the second, \(AD\) to the difference between the total volume and the volume of the first bucket, and \(BC\) similarly.
+
+Then a ball is launched from \(O\) along one of the sides. Moving according to the rule \textit{the angle of incidence equals the angle of reflection}, it bounces off the cushions of the table and thereby indicates the sequence of pourings.
+
+In the end the ball either hits the required point on a cushion or never does, and accordingly the problem either has a solution or does not.
+
+Moreover, this method helps to \textit{reach} the answer visually, since each hit corresponds to a point with coordinates, where the \(x\)-value is the volume in the first flask and the \(y\)-value is the volume in the second.
+
+\begin{quote}
+  interesting, right? I think so too.
+\end{quote}
+
+\needspace{8\baselineskip}
+
+\addcontentsline{toc}{subsection}{Vector Method}
+\sect{Vector Method}
+
+There is one more way to solve such problems -- the \textbf{vector} method. For this we set up a rectangular coordinate system \(xOy\) (we will need only the first quadrant).
+
+\begin{center}
+  \begin{asy}
+    unitsize(0.75cm);
+    pair A1=(0,4), A2=(3,1), A3=(4,0), A4=(4,4), A5=(6,2), A6=(8,0), A7=(8,4), A8=(9,3), A9=(12,0);
+
+    coordinates(-1,14,-1,6);
+    draw((-1,4)--(14,4), dashed);
+    draw((3,-1)--(3,6), linewidth(1bp));
+    draw((6,-1)--(6,6), linewidth(1bp));
+    draw((9,-1)--(9,6), linewidth(1bp));
+    draw((12,-1)--(12,6), linewidth(1bp));
+    draw(A1--A2, linewidth(0.75bp), Arrow(size=5));
+    draw(A2--A3, linewidth(0.75bp), Arrow(size=5));
+    draw(A3--A4, linewidth(0.75bp), Arrow(size=5));
+    draw(A4--A5, linewidth(0.75bp), Arrow(size=5));
+    draw(A5--A6, linewidth(0.75bp), Arrow(size=5));
+    draw(A6--A7, linewidth(0.75bp), Arrow(size=5));
+    draw(A7--A8, linewidth(0.75bp), Arrow(size=5));
+    draw(A8--A9, linewidth(0.75bp), Arrow(size=5));
+
+    dot(A1);
+    dot(A2);
+    dot(A3);
+    dot(A4);
+    dot(A5);
+    dot(A6);
+    dot(A7);
+    dot(A8);
+    dot(A9);
+
+    label("\(4\)", (0,4), dir(135));
+    label("\(3\)", (0,3), dir(135));
+    label("\(2\)", (0,2), dir(135));
+    label("\(1\)", (0,1), dir(135));
+    label("\(3\)", (A2.x,0), dir(-45));
+    label("\(3\)", (A5.x,0), dir(-45));
+    label("\(3\)", (A8.x,0), dir(-45));
+    label("\(3\)", (A9.x,0), dir(-45));
+    label("\(1\)", A3, dir(-45));
+    label("\(2\)", A6, dir(-45));
+  \end{asy}
+\end{center}
+
+
+On the \(Ox\) axis, mark the points whose coordinates are multiples of the volume \(a\) of one of the two smaller vessels. Through these points draw the dashed lines: \[x=a,\, x=2a,\, \ldots,\, x=ka\]
+These lines show the moments when the vessel of volume \(a\) becomes completely full and has to be emptied.
+
+On the \(Oy\) axis, mark the point whose coordinate equals the volume \(b\) of the second vessel. Through it draw the dashed line \(y=b\). It helps to determine the moments when the second vessel has to be refilled.
+
+The remainder of the point's \(Ox\) coordinate upon division by \(a\) corresponds to the volume of liquid in the first vessel, and similarly for the second vessel along the \(Oy\) axis.
+
+Thus, the constructed \textbf{vectors} successively represent the steps of the solution.
+
+And now let's move on to practice!
+
+\problems
+
+\begin{problem}
+  Tsepustrolis has an insoluble flask containing \(12\) milliliters of sulfuric acid, as well as two insoluble beakers with volumes of \(5\) and \(7\) milliliters. How can he obtain two portions of \(6\) milliliters of sulfuric acid needed for an experiment? (The acid will dissolve any other vessel in the lab.)
+\end{problem}
+
+\begin{problem}
+  A rushing river flows near a village. How can you measure out exactly \(4\) gallons of river water using two barrels with volumes of \(3\) and \(5\) gallons?
+\end{problem}
+
+\begin{problem}
+  There is a \(12\)-bucket jar full of water. How can its contents be divided equally using barrels of \(9\) and \(5\) buckets?
+\end{problem}
+
+\Square
+
+\solutions
+
+\begin{solution}
+
+  \vspace{0.5em} \begin{tabularx}{\linewidth}{|l|C|C|C|C|C|C|} \hline
+    \textbf{5-ml flask} & \(0\)ml & \(0\)ml & \(5\)ml \(\uparrow\) & \(0\)ml \(\downarrow\) & \(2\)ml \(\uparrow\) & \(2\)ml  \\ \hline
+    \textbf{7-ml flask} & \(0\)ml & \(7\)ml \(\uparrow\) & \(2\)ml \(\downarrow\) & \(2\)ml & \(0\)ml \(\downarrow\) & \(7\)ml \(\uparrow\) \\ \hline
+    \textbf{12-ml flask} & \(12\)ml & \(5\)ml \(\downarrow\) & \(5\)ml & \(10\)ml \(\uparrow\) & \(10\)ml & \(3\)ml \(\downarrow\) \\ \hline
+    \textbf{5-ml flask} & \(5\)ml \(\uparrow\) & \(0\)ml \(\downarrow\) & \(4\)ml \(\uparrow\) & \(4\)ml & \(5\)ml \(\uparrow\) & \(0\)ml \(\downarrow\)  \\ \hline
+    \textbf{7-ml flask} & \(4\)ml \(\downarrow\) & \(4\)ml & \(0\)ml \(\downarrow\) & \(7\)ml \(\uparrow\) & \(6\)ml \(\downarrow\) & \(6\)ml \\ \hline
+    \textbf{12-ml flask} & \(3\)ml & \(8\)ml \(\uparrow\) & \(8\)ml & \(1\)ml \(\downarrow\) & \(1\)ml & \(6\)ml \(\uparrow\) \\ \hline
+  \end{tabularx}
+\end{solution}
+
+\begin{solution}
+  \begin{center}
+    \begin{asy}
+      unitsize(0.75cm);
+      pair A1=(0,5), A2=(3,2), A3=(5,0), A4=(5,5), A5=(6,4);
+
+      coordinates(-1,7,-1,7);
+      draw((-1,5)--(7,5), dashed);
+      draw((3,-1)--(3,7), linewidth(1bp));
+      draw((6,-1)--(6,7), linewidth(1bp));
+      draw(A1--A2, linewidth(0.75bp), Arrow(size=5));
+      draw(A2--A3, linewidth(0.75bp), Arrow(size=5));
+      draw(A3--A4, linewidth(0.75bp), Arrow(size=5));
+      draw(A4--A5, linewidth(0.75bp), Arrow(size=5));
+
+      dot(A1);
+      dot(A2);
+      dot(A3);
+      dot(A4);
+      dot(A5);
+
+      label("\(5\)", A1, dir(135));
+      label("\(3\)", (A2.x,0), dir(-45));
+      label("\(3\)", (A5.x,0), dir(-45));
+      label("\(2\)", A3, dir(-45));
+      label("\(4\)", (0,A5.y), dir(135));
+    \end{asy}
+  \end{center}
+\end{solution}
+
+\needspace{11\baselineskip}
+\begin{solution}
+  \begin{center}
+    \begin{asy}
+      import geometry;
+      unitsize(0.75cm);
+      defaultpen(0.75bp);
+      currentcoordsys=cartesiansystem((0,0),(1,0),dir(60));
+      point O=(0,0), A=(9,0), B=(0,5), C=(7,5), D=(9,3);
+      
+      for (int i=0; i<9; ++i){
+        for (int j=0; j<5; ++j){
+          if(i!=8 || j!=4){
+            draw(locate((i,j))--locate((i,j+1))--locate((i+1,j))--cycle, linewidth(0.1));}
+          if(i!=0 && j==0){
+            label("\(a_{"+string(i)+"}\)", locate((i,j)), dir(-90), fontsize(8pt));}
+          if(i==0 && j!=0){
+            label("\(b_{"+string(j)+"}\)", locate((i,j)), dir(150), fontsize(8pt));}
+          if((i>0 && i<7) && j==4){
+            label("\(c_{"+string(i)+"}\)", locate((i,j+1)), dir(90), fontsize(8pt));}
+          if(i==8 && (j>0 && j<3)){
+            label("\(d_{"+string(j)+"}\)", locate((i+1,j)), dir(-30), fontsize(8pt));}
+          if(i==8 && j==4){
+            label("\(d_{3}\)", locate((i,j)), dir(30), fontsize(8pt));}}}
+
+      draw(O--A, Arrow(size=3));
+      draw(A--locate((4,5)), Arrow(size=3));
+      draw(locate((4,5))--locate((4,0)), Arrow(size=3));
+      draw(locate((4,0))--locate((0,4)), Arrow(size=3));
+      draw(locate((0,4))--locate((8,4)), Arrow(size=3));
+      draw(locate((8,4))--locate((8,0)), Arrow(size=3));
+      draw(locate((8,0))--locate((3,5)), Arrow(size=3));
+      draw(locate((3,5))--locate((3,0)), Arrow(size=3));
+      draw(locate((3,0))--locate((0,3)), Arrow(size=3));
+      draw(locate((0,3))--D, Arrow(size=3));
+      draw(D--C, Arrow(size=3));
+      draw(C--locate((7,0)), Arrow(size=3));
+      draw(locate((7,0))--locate((2,5)), Arrow(size=3));
+      draw(locate((2,5))--locate((2,0)), Arrow(size=3));
+      draw(locate((2,0))--locate((0,2)), Arrow(size=3));
+      draw(locate((0,2))--locate((9,2)), Arrow(size=3));
+      draw(locate((9,2))--locate((6,5)), Arrow(size=3));
+      draw(locate((6,5))--locate((6,0)), Arrow(size=3));
+      draw(O--A--D--C--B--cycle, linewidth(1bp));
+
+      label("\(O\)", O, dir(-150));
+      label("\(A\)", A, dir(-30));
+      label("\(B\)", B, dir(150));
+      label("\(C\)", C, dir(30));
+      label("\(D\)", D, dir(0));
+    \end{asy}
+  \end{center}
+\end{solution}
+
+\newpage
+
+
+\nocite{*}
+{\emergencystretch=3em
+\printbibliography[heading=subbibintoc,keyword={Weighing and Pouring},title={Sources}]
+}
+
+\end{document}
