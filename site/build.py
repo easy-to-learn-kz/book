@@ -1109,6 +1109,8 @@ def main():
     hold_pdfs()
     write('CNAME', DOMAIN + '\n')
     write('.nojekyll', '')
+    # site ownership files for Yandex Webmaster / Google Search Console (TG 9864, 9868)
+    write('yandex_f7b117af5e394161.html', '<html>\n    <head>\n        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n    </head>\n    <body>Verification: f7b117af5e394161</body>\n</html>\n')
     write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://%s/sitemap.xml\n' % DOMAIN)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           ''.join('<url><loc>https://%s/%s</loc></url>\n' % (DOMAIN, u) for u in urls) + '</urlset>\n')
