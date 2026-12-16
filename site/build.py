@@ -315,8 +315,7 @@ def page(path, title, body, active='', desc='', extra_head='', math=False, body_
 <link rel="apple-touch-icon" href="{r}img/logo-180.png">
 {fu}<link rel="stylesheet" href="{r}assets/style.css?v={v}">
 <script>try{{localStorage.removeItem('etol-theme')}}catch(e){{}}</script>
-{mj}{eh}
-</head>
+{mj}{eh}{ym}</head>
 <body class="{bc}">
 <div class="pl" aria-hidden="true"></div>
 <a class="skip" href="#main">{skip}</a>
@@ -346,7 +345,7 @@ def page(path, title, body, active='', desc='', extra_head='', math=False, body_
 </body>
 </html>
 '''.format(t=ESC(full_title), d=ESC(desc or t('desc')), lang=LANG, loc=OG_LOCALE[LANG], head=head,
-           dom=DOMAIN, r=R, lr=LR, v=VERSION, fu=fu, mj=mathjs, eh=extra_head, bc=body_class, logo=LOGO % R, nav=''.join(nav),
+           dom=DOMAIN, r=R, lr=LR, v=VERSION, fu=fu, mj=mathjs, eh=extra_head, ym=YM, bc=body_class, logo=LOGO % R, nav=''.join(nav),
            switch=switch, langlabel=t('lang_label'), skip=t('skip'), menu=t('menu'), close=t('close'),
            f_book=t('f_book'), f_toc=t('f_toc'), f_authors=t('nav_authors'), f_pdf=t('f_pdf'), bookpdf=book_pdf(), f_together=t('f_together'),
            f_repo=t('f_repo'), f_issues=t('f_issues'), f_help=t('f_help'), f_lic=t('f_lic'), cc=t('cc'),
@@ -361,6 +360,13 @@ GH_ICON = ('<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><
            '0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 '
            '2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 '
            '1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
+YM = (  # Yandex Metrika 115142903, private: no informer on the page; trackLinks counts PDF downloads (TG 9864, 10055)
+    '<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};'
+    'm[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}'
+    'k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})'
+    '(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115142903","ym");'
+    'ym(115142903,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>\n'
+    '<noscript><div><img src="https://mc.yandex.ru/watch/115142903" style="position:absolute;left:-9999px;" alt=""></div></noscript>\n')
 MJ_CONF = {   # MathJax 3 config, inlined on pages with math (chapters, interludes); the landing has no MathJax (TG 8907)
     'loader': {'load': ['[tex]/textmacros', '[tex]/color', '[tex]/cancel']},
     'tex': {
