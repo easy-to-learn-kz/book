@@ -33,6 +33,8 @@ In the first book, he listed axioms and basic geometry figures, then used them t
 
 Mathematical proof. (2023, June 30). In Wikipedia. https://en.wikipedia.org/wiki/Mathematical_proof
 
+Wikipedia text, licensed under CC BY-SA 4.0
+
 In science, proof is needed for a community to function. This principle saves the community from scammers and mistakes. The community of science people decided to work together and agreed on rules for everyone in the community: we agree that axioms are true, and anything else should be proved using them. If you don't want to prove everything, good news for you: you don't have to, but in that case, you can't be part of this community.
 
 ---
