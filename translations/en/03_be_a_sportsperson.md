@@ -5,9 +5,13 @@ Did you know that your brain actually relies on your body to function properly? 
 ### 1. Do some exercises
 
 
+<img src="../ru/img/03_plato.jpg" style="width:35%" alt="Marble bust of Plato">
+
 This is Plato, an ancient Greek philosopher; he founded a philosophical school. He taught the philosophical doctrines that would later become known as Platonism. Plato is a central figure in the history of philosophy. Seems like he was some smart nerd.
 
 Plato practiced wrestling.
+
+<img src="../ru/img/03_wrestlers.jpg" style="width:80%" alt="Ancient relief: wrestlers">
 
 
 We don't need big muscles to win math olympiads,
